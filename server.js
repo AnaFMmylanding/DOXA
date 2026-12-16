@@ -38,6 +38,7 @@ if (fs.existsSync(envFilePath)) {
 // Claves y configuración de Stripe
 const STRIPE_SECRET_KEY = process.env.STRIPE_SECRET_KEY || '';
 const PORT = process.env.PORT || 3000;
+const HOST = '127.0.0.1';
 
 // Tipos MIME para servir archivos estáticos
 const MIME_TYPES = {
@@ -242,11 +243,16 @@ const server = http.createServer(async (req, res) => {
     });
 });
 
-server.listen(PORT, () => {
+server.on('error', (err) => {
+    console.error(`No se pudo iniciar el servidor en ${HOST}:${PORT}:`, err.message);
+    process.exitCode = 1;
+});
+
+server.listen(PORT, HOST, () => {
     console.log('=====================================================');
     console.log(` DOXA Atelier — Servidor Local Iniciado`);
-    console.log(` URL de compra: http://localhost:${PORT}/compra.html`);
-    console.log(` Web principal: http://localhost:${PORT}/index.html`);
+    console.log(` URL de compra: http://${HOST}:${PORT}/compra.html`);
+    console.log(` Web principal: http://${HOST}:${PORT}/index.html`);
     console.log(` Pasarela: Stripe Checkout (Modo Test Activo)`);
     console.log('=====================================================');
 });

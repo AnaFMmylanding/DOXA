@@ -48,6 +48,10 @@ debes pegar o modificar los textos reales:
   - ID / Hash: #mision
   - Contiene: Concepto de repostería nutricosmética, apto para keto/deporte, arte contemporáneo y botón a mision.html.
 
+• APARTADO 11: I+D PRÓXIMAS CREACIONES (ESTADO OFF POR DEFECTO)
+  - ID / Hash: #proximas-creaciones
+  - Contiene: Vista editorial "EN DESARROLLO" con votación de prototipos y sugerencia abierta (140 caracteres).
+
 ----------------------------------------------------------------------------------------
 [COLUMNA 5 DEL FOOTER: AVISO LEGAL]
 ----------------------------------------------------------------------------------------
@@ -308,10 +312,10 @@ debes pegar o modificar los textos reales:
             }
         }
 
-        /* RECUADRO AMARILLO PLANO (MÓVIL) */
+        /* RECUADRO AMARILLO PLANO (SISTEMA UNIFICADO PC Y MÓVIL) */
         .navbar-menu-square-btn {
             position: relative;
-            display: none;
+            display: inline-flex !important;
             width: 26px;
             height: 26px;
             min-width: 26px;
@@ -569,13 +573,21 @@ debes pegar o modificar los textos reales:
             border-color: #FFFFFF;
         }
 
-        /* MENÚ EN PC */
-        .navbar-menu {
-            display: flex;
+        /* =========================================================================
+           ACCIONES DERECHA EN NAVBAR (SISTEMA UNIFICADO PC Y MÓVIL):
+           - CESTA: SÓLO SE MUESTRA CON SU NÚMERO CUANDO HAY PRODUCTOS SELECCIONADOS
+           - CUADRADO AMARILLO: CONGLOMERADO CON TODO EL MENÚ DENTRO
+           ========================================================================= */
+        .navbar-mobile-actions {
+            position: absolute;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex !important;
             align-items: center;
-            gap: 35px;
-            margin-left: auto;
-            justify-content: flex-end;
+            gap: 16px;
+            margin: 0;
+            z-index: 1002;
         }
 
         .navbar-link {
@@ -594,27 +606,6 @@ debes pegar o modificar los textos reales:
             cursor: pointer;
             text-decoration: none;
             border: none;
-        }
-
-                .navbar-link.active,
-        .navbar.scrolled .navbar-link.active {
-            color: #FFFFFF !important;
-            background: transparent !important;
-            background-color: transparent !important;
-            opacity: 1 !important;
-            font-weight: 600 !important;
-            transform: none !important;
-            box-shadow: none !important;
-        }
-
-        .navbar-link:not(.active):hover,
-        .navbar.scrolled .navbar-link:not(.active):hover {
-            color: #FFFFFF !important;
-            background: transparent !important;
-            background-color: transparent !important;
-            opacity: 1 !important;
-            transform: none !important;
-            box-shadow: none !important;
         }
 
         .navbar-overlay {
@@ -638,29 +629,193 @@ debes pegar o modificar los textos reales:
             visibility: visible;
         }
 
-        @media (min-width: 769px) {
-            .navbar-mobile-actions {
-                display: none !important;
-            }
-            .navbar-menu-square-btn {
-                display: none !important;
-            }
-            .navbar-cart-pc {
-                display: none !important;
-            }
-            .navbar-cart-pc.has-items {
-                display: inline-flex !important;
-            }
-            .navbar-cart-mobile {
-                display: none !important;
-            }
-            .navbar-menu {
-                display: flex !important;
-                align-items: center;
-                gap: 16px;
-                margin-left: auto;
-                justify-content: flex-end;
-            }
+        /* =========================================================================
+           PERSIANA DE BOTONES DEL CUADRO AMARILLO (SISTEMA UNIFICADO PC Y MÓVIL)
+           Recuadro rectangular vertical y esbelto, textos alineados a la derecha.
+           Todo el menú reside dentro de este panel al pulsar el cuadrado amarillo.
+           ========================================================================= */
+        .navbar-menu {
+            position: fixed;
+            top: 75px;
+            right: 50px;
+            width: 185px;
+            max-width: calc(100% - 32px);
+            height: auto;
+            background: rgba(30, 20, 16, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-end;
+            gap: 26px;
+            padding: 36px 24px 40px 24px;
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+            border: none;
+            border-radius: 0;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(-8px);
+            transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1), transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.3s ease, background 0.35s ease;
+            display: flex !important;
+        }
+
+        .navbar.scrolled .navbar-menu {
+            top: 70px;
+            background: rgba(38, 26, 20, 0.65) !important;
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+        }
+
+        .navbar-menu.active {
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+            transform: translateY(0) !important;
+        }
+
+        /* TEXTOS DENTRO DE LA PERSIANA DESPLEGABLE */
+        div.navbar-menu a.navbar-link:not(.navbar-menu-cart-link),
+        div.navbar-menu a.navbar-link:not(.navbar-menu-cart-link):visited,
+        .navbar-menu .navbar-link:not(.navbar-menu-cart-link),
+        .navbar-menu .navbar-link:not(.navbar-menu-cart-link):visited,
+        .navbar.scrolled .navbar-menu .navbar-link:not(.navbar-menu-cart-link),
+        .navbar.scrolled .navbar-menu .navbar-link:not(.navbar-menu-cart-link):visited {
+            font-family: 'Lato', 'Lexend', -apple-system, sans-serif !important;
+            font-size: 13.5px !important;
+            font-weight: 400 !important;
+            letter-spacing: 2px !important;
+            text-transform: uppercase !important;
+            white-space: nowrap !important;
+            color: #FFFFFF !important;
+            opacity: 0.7 !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            width: 100% !important;
+            text-align: right !important;
+            display: block !important;
+            line-height: 1.4 !important;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+            transition: opacity 0.25s ease, font-weight 0.2s ease;
+            border-radius: 0 !important;
+            transform: none !important;
+        }
+
+        div.navbar-menu a.navbar-link:hover,
+        div.navbar-menu a.navbar-link:focus,
+        div.navbar-menu a.navbar-link:active,
+        .navbar-menu .navbar-link:hover,
+        .navbar-menu .navbar-link:focus,
+        .navbar-menu .navbar-link:active,
+        .navbar.scrolled .navbar-menu .navbar-link:hover,
+        .navbar.scrolled .navbar-menu .navbar-link:focus,
+        .navbar.scrolled .navbar-menu .navbar-link:active {
+            color: #FFFFFF !important;
+            opacity: 1 !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            outline: none !important;
+            box-shadow: none !important;
+            transform: none !important;
+        }
+
+        div.navbar-menu a.navbar-link.active,
+        .navbar-menu .navbar-link.active,
+        .navbar.scrolled .navbar-menu .navbar-link.active {
+            color: #FFFFFF !important;
+            opacity: 1 !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            font-weight: 600 !important;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        div.navbar-menu a.navbar-link:not(.navbar-menu-cart-link)[data-visible="off" i],
+        .navbar-menu .navbar-link[data-visible="off" i],
+        .navbar-link[data-visible="off" i] {
+            display: none !important;
+            pointer-events: none !important;
+        }
+
+        /* CESTA DENTRO DEL MENÚ DESPLEGABLE */
+        div.navbar-menu a.navbar-menu-cart-link,
+        .navbar-menu a.navbar-menu-cart-link,
+        .navbar-menu .navbar-menu-cart-link,
+        div.navbar-menu a.navbar-menu-cart-link.has-items,
+        .navbar-menu a.navbar-menu-cart-link.has-items,
+        .navbar-menu .navbar-menu-cart-link.has-items {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+            gap: 10px !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            border-top: none !important;
+            text-align: right !important;
+            text-decoration: none !important;
+            line-height: 1 !important;
+        }
+
+        div.navbar-menu a.navbar-menu-cart-link .navbar-menu-cart-text,
+        .navbar-menu .navbar-menu-cart-link .navbar-menu-cart-text {
+            font-family: 'Lato', 'Lexend', -apple-system, sans-serif !important;
+            font-size: 13.5px !important;
+            font-weight: 500 !important;
+            letter-spacing: 2px !important;
+            text-transform: uppercase !important;
+            color: #FFFFFF !important;
+            opacity: 0.85;
+            line-height: 1 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            vertical-align: middle !important;
+            transition: opacity 0.2s ease;
+        }
+
+        div.navbar-menu a.navbar-menu-cart-link:hover .navbar-menu-cart-text,
+        .navbar-menu .navbar-menu-cart-link:hover .navbar-menu-cart-text {
+            opacity: 1 !important;
+        }
+
+        div.navbar-menu a.navbar-menu-cart-link .cart-icon-wrapper,
+        .navbar-menu .navbar-menu-cart-link .cart-icon-wrapper {
+            width: 22px !important;
+            height: 22px !important;
+            position: relative !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            vertical-align: middle !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            transform: none !important;
+        }
+
+        div.navbar-menu a.navbar-menu-cart-link .navbar-cart-icon,
+        .navbar-menu .navbar-menu-cart-link .navbar-cart-icon {
+            width: 20px !important;
+            height: 20px !important;
+            filter: brightness(0) invert(1) !important;
+            display: block !important;
+        }
+
+        div.navbar-menu a.navbar-menu-cart-link .navbar-cart-badge,
+        .navbar-menu .navbar-menu-cart-link .navbar-cart-badge {
+            color: #FFFFFF !important;
+            opacity: 0.95 !important;
+            font-size: 10px !important;
+            top: -3px !important;
+            right: -2px !important;
         }
 
         @media (max-width: 768px) {
@@ -685,18 +840,15 @@ debes pegar o modificar los textos reales:
                 max-width: calc(100% - 90px);
             }
 
+            /* ACCIONES DERECHA EN MÓVIL: B) CESTA POR DEBAJO DEL CUADRADO AMARILLO */
             .navbar-mobile-actions {
-                position: absolute;
                 right: 16px;
                 top: 50% !important;
                 transform: translateY(-13px) !important;
-                display: inline-flex !important;
                 flex-direction: column !important;
                 align-items: center !important;
                 justify-content: flex-start !important;
                 gap: 10px !important;
-                margin: 0;
-                z-index: 1002;
             }
 
             .navbar-menu-square-btn {
@@ -730,24 +882,9 @@ debes pegar o modificar los textos reales:
                 right: -2px !important;
             }
 
+            /* Al abrir el menú desplegable en móvil, la cesta exterior se oculta */
             body.menu-open .navbar-mobile-actions .navbar-cart-btn {
                 display: none !important;
-            }
-
-            .navbar-cart-mobile {
-                display: none !important;
-            }
-
-            .navbar-cart-mobile.has-items {
-                display: inline-flex !important;
-            }
-
-            .navbar-cart-pc {
-                display: none !important;
-            }
-
-            .navbar-menu-square-btn {
-                display: inline-flex !important;
             }
 
             .navbar-cart-dropdown {
@@ -761,102 +898,20 @@ debes pegar o modificar los textos reales:
             }
 
             .navbar-menu {
-                position: fixed;
                 top: 66px;
                 right: 16px;
                 width: 185px;
-                max-width: calc(100% - 32px);
-                height: auto;
-                background: rgba(30, 20, 16, 0.88);
-                backdrop-filter: blur(16px);
-                -webkit-backdrop-filter: blur(16px);
-                flex-direction: column;
-                justify-content: flex-start;
-                align-items: flex-end;
-                gap: 26px;
                 padding: 36px 24px 40px 24px;
-                box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
-                border: none;
-                border-radius: 0;
-                z-index: 999;
-                opacity: 0;
-                visibility: hidden;
-                pointer-events: none;
-                transform: translateY(-8px);
-                transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1), transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.3s ease, background 0.35s ease;
+                gap: 26px;
             }
 
             .navbar.scrolled .navbar-menu {
                 top: 62px;
-                background: rgba(38, 26, 20, 0.65) !important;
-                backdrop-filter: blur(22px);
-                -webkit-backdrop-filter: blur(22px);
-                box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+                right: 16px;
+                width: 185px;
+                padding: 36px 24px 40px 24px;
+                gap: 26px;
             }
-
-            .navbar-menu.active {
-                opacity: 1;
-                visibility: visible;
-                pointer-events: auto;
-                transform: translateY(0);
-            }
-
-            div.navbar-menu a.navbar-link,
-            div.navbar-menu a.navbar-link:visited,
-            .navbar-menu .navbar-link,
-            .navbar-menu .navbar-link:visited,
-            .navbar.scrolled .navbar-menu .navbar-link,
-            .navbar.scrolled .navbar-menu .navbar-link:visited {
-                font-family: 'Lato', 'Lexend', -apple-system, sans-serif !important;
-                font-size: 13.5px !important;
-                font-weight: 400 !important;
-                letter-spacing: 2px !important;
-                text-transform: uppercase !important;
-                line-height: 1.4 !important;
-                white-space: nowrap !important;
-                color: #FFFFFF !important;
-                opacity: 0.7 !important;
-                background: transparent !important;
-                background-color: transparent !important;
-                border: none !important;
-                outline: none !important;
-                box-shadow: none !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                width: 100% !important;
-                text-align: right !important;
-                display: block !important;
-                text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
-                transition: opacity 0.25s ease, font-weight 0.2s ease;
-                border-radius: 0 !important;
-                transform: none !important;
-            }
-
-            .navbar-menu .navbar-link:hover,
-            .navbar-menu .navbar-link:focus,
-            .navbar-menu .navbar-link:active,
-            .navbar.scrolled .navbar-menu .navbar-link:hover,
-            .navbar.scrolled .navbar-menu .navbar-link:focus,
-            .navbar.scrolled .navbar-menu .navbar-link:active {
-                color: #FFFFFF !important;
-                opacity: 1 !important;
-                background: transparent !important;
-                background-color: transparent !important;
-                outline: none !important;
-                box-shadow: none !important;
-                transform: none !important;
-            }
-
-            .navbar-menu .navbar-link.active,
-        .navbar.scrolled .navbar-menu .navbar-link.active {
-            color: #FFFFFF !important;
-            opacity: 1 !important;
-            background: transparent !important;
-            background-color: transparent !important;
-            font-weight: 600 !important;
-            transform: none !important;
-            box-shadow: none !important;
-        }
         }
 
         /* =========================================
@@ -1239,6 +1294,180 @@ debes pegar o modificar los textos reales:
         }
 
         /* =========================================
+           INTERRUPTOR VISIBILIDAD & PANEL I+D
+           ========================================= */
+        .footer-column-links .footer-link[data-visible="off" i],
+        .footer-link[data-visible="off" i],
+        .faq-nav-link[data-visible="off" i] {
+            display: none !important;
+            pointer-events: none !important;
+        }
+
+        .rd-vote-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 32px;
+        }
+
+        .rd-proto-card {
+            appearance: none;
+            -webkit-appearance: none;
+            background-color: rgba(255, 255, 255, 0.14);
+            border: 1px solid var(--border-subtle);
+            border-radius: 3px;
+            padding: 16px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+            color: var(--text-main);
+            font-family: 'Lexend', sans-serif;
+        }
+
+        .rd-proto-card:hover {
+            border-color: var(--border-active);
+            background-color: rgba(255, 255, 255, 0.24);
+        }
+
+        .rd-proto-card.selected {
+            border-color: var(--text-main);
+            background-color: rgba(255, 255, 255, 0.34);
+            box-shadow: inset 0 0 0 1px var(--text-main);
+        }
+
+        .rd-proto-media {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background-color: rgba(60, 51, 42, 0.06);
+            border: 1px dashed rgba(60, 51, 42, 0.24);
+            border-radius: 2px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .rd-proto-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .rd-proto-placeholder-label {
+            font-family: 'Lato', sans-serif;
+            font-size: 9.5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .rd-proto-title {
+            font-family: 'Lato', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .rd-proto-desc {
+            font-family: 'Lexend', sans-serif;
+            font-size: 13px;
+            font-weight: 300;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .rd-proto-function {
+            margin-bottom: 18px;
+            flex-grow: 1;
+        }
+
+        .rd-proto-subtitle {
+            font-family: 'Lato', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .rd-proto-func-desc {
+            margin-bottom: 0;
+        }
+
+        .rd-proto-selector {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+            font-family: 'Lato', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            transition: color 0.25s ease;
+        }
+
+        .rd-proto-card.selected .rd-proto-selector {
+            color: var(--text-main);
+        }
+
+        .rd-proto-check {
+            width: 14px;
+            height: 14px;
+            border: 1px solid var(--border-active);
+            border-radius: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            line-height: 1;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .rd-proto-card.selected .rd-proto-check {
+            background-color: var(--text-main);
+            border-color: var(--text-main);
+            color: #caccc3;
+        }
+
+        .rd-form-card {
+            max-width: 100%;
+            margin-top: 0;
+        }
+
+        .rd-char-counter {
+            margin-top: 6px;
+            text-align: right;
+            font-family: 'Lexend', sans-serif;
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 900px) {
+            .rd-vote-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+        }
+
+        /* =========================================
            BLOQUE HERMÈS: "¿MÁS PREGUNTAS?"
            ========================================= */
         .faq-contact-hero-banner {
@@ -1592,7 +1821,99 @@ debes pegar o modificar los textos reales:
             transition: color 0.2s ease;
         }
         .cookie-btn-settings:hover { color: #FFFFFF; }
+
+        /* =========================================
+           TARJETAS DE VALORES (SECCIÓN LA MISIÓN)
+           ========================================= */
+        .valores-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px 26px;
+        }
+        .valores-card {
+            display: flex;
+            flex-direction: column;
+        }
+        .valores-card-link-wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+        .valores-media-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background-color: #dcded8;
+            border-radius: 2px;
+            margin-bottom: 18px;
+        }
+        .valores-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .valores-card-link-wrapper:hover .valores-img {
+            transform: scale(1.04);
+        }
+        .valores-content {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+        .valores-card-title {
+            font-family: 'Lexend', sans-serif;
+            font-size: clamp(14px, 1.15vw, 17px);
+            font-weight: 400;
+            line-height: 1.45;
+            color: var(--text-main);
+            margin: 0 0 14px 0;
+            transition: color 0.3s ease;
+        }
+        .valores-card-link-wrapper:hover .valores-card-title {
+            color: #000000;
+        }
+        .valores-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Lexend', sans-serif;
+            font-size: 10.5px;
+            font-weight: 500;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: #3C332A;
+            margin-top: auto;
+            padding-top: 4px;
+            transition: color 0.3s ease;
+        }
+        .valores-cta-arrow {
+            display: inline-block;
+            transition: transform 0.3s ease;
+            font-size: 14px;
+            line-height: 1;
+        }
+        .valores-card-link-wrapper:hover .valores-cta {
+            color: #000000;
+        }
+        .valores-card-link-wrapper:hover .valores-cta-arrow {
+            transform: translateX(4px);
+        }
+        @media (max-width: 600px) {
+            .valores-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+        }
     </style>
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="navbar.css">
 </head>
 
 <body>
@@ -1605,14 +1926,36 @@ debes pegar o modificar los textos reales:
             </a>
         </div>
 
-        <div class="navbar-menu" id="navbarMenu">
-            <a href="index.html#menu-productos" class="navbar-link btn-productos">Productos</a>
-            <a href="index.html#reservasProductsNav" class="navbar-link btn-reservas">Reservas</a>
-            <a href="coleccion.html" class="navbar-link btn-coleccion" data-visible="on">La Colección</a>
-            <a href="galeria.html" class="navbar-link btn-gallery" data-visible="on">Galería</a>
-            <a href="articulos.html" class="navbar-link btn-blog" data-visible="on">Blog</a>
+        
+<div class="navbar-menu" id="navbarMenu">
+            <!--=========================================================================
+               [BOTÓN Y SUBMENÚ HORIZONTAL DE PRODUCTOS]
+               ========================================================================= -->
+            <!-- [EDITABLE] Botón de menú: "Variedades" (desplaza al menú horizontal de presentación / rueda) -->
+            <a href="index.html#menu-productos" class="navbar-link btn-productos">Variedades</a>
 
-            <a href="compra.html" class="navbar-cart-btn navbar-cart-pc" id="navbarCartBtnPC" aria-label="Cesta de la compra">
+            <!-- [EDITABLE] Botón de menú: "Reservas" (desplaza directamente a la sección de Reservas) -->
+            <a href="index.html#reservasProductsNav" class="navbar-link btn-reservas">Reservas</a>
+
+            <!-- =========================================================================
+               [INTERRUPTORES DE BOTONES DEL MENÚ]
+               Para MOSTRAR un botón en la web: pon data-visible="on"
+               Para OCULTAR un botón de la web: pon data-visible="off"
+               ========================================================================= -->
+            <!-- [EDITABLE] Botón de menú: "La Colección" (data-visible="on" / "off") -->
+            <a href="coleccion.html" class="navbar-link btn-coleccion" data-visible="on"
+                style="display: none !important;">La Colección</a>
+            <!-- [EDITABLE] Botón de menú: "Galería" (data-visible="on" / "off") -->
+            <a href="galeria.html" class="navbar-link btn-gallery" data-visible="on"
+                style="display: none !important;">Galería</a>
+            <!-- [EDITABLE] Botón de menú: "Blog" (data-visible="on" / "off") -->
+            <a href="articulos.html" class="navbar-link btn-blog" data-visible="on"
+                style="display: none !important;">Blog</a>
+
+            <!-- [EDITABLE] Botón de menú: "Cesta" (dentro del menú desplegado) -->
+            <a href="reservas.html" class="navbar-link navbar-menu-cart-link" id="navbarMenuCartBtn"
+                aria-label="Cesta de la compra">
+                <span class="navbar-menu-cart-text">Cesta</span>
                 <div class="cart-icon-wrapper">
                     <img src="Icono cesta.png" alt="Cesta" class="navbar-cart-icon">
                     <span class="navbar-cart-badge">0</span>
@@ -1620,25 +1963,42 @@ debes pegar o modificar los textos reales:
             </a>
         </div>
 
+        <!-- =========================================================================
+           [EDITABLE] Acciones de cabecera: Cesta exterior y Menú cuadrado amarillo
+           ========================================================================= -->
         <div class="navbar-mobile-actions" id="navbarMobileActions">
-            <a href="compra.html" class="navbar-cart-btn navbar-cart-mobile" id="navbarCartBtnMobile" aria-label="Cesta de la compra">
+            <!-- [EDITABLE] Botón Cesta exterior (aparece automáticamente cuando hay productos en la cesta) -->
+            <a href="reservas.html" class="navbar-cart-btn navbar-cart-mobile navbar-cart-pc"
+                id="navbarCartBtnMobile" aria-label="Cesta de la compra">
                 <div class="cart-icon-wrapper">
+                    <!-- [EDITABLE] Icono de la cesta: "Icono cesta.png" -->
                     <img src="Icono cesta.png" alt="Cesta" class="navbar-cart-icon">
                     <span class="navbar-cart-badge">0</span>
                 </div>
             </a>
+            <!-- [EDITABLE] Botón Cuadrado Amarillo (despliega el menú principal con todos los botones) -->
             <button class="navbar-menu-square-btn" id="mobileToggle" aria-label="Desplegar menú"></button>
         </div>
 
-        <!-- DESPLEGABLE RESUMEN DE LA CESTA -->
+        <!-- DESPLEGABLE RESUMEN DE LA CESTA (HOJA DE PEDIDO RESUMIDA) -->
         <div class="navbar-cart-dropdown" id="navbarCartDropdown">
-            <div class="cart-dropdown-items-wrap" id="cartDropdownItemsWrap"></div>
+            <div class="cart-dropdown-items-wrap" id="cartDropdownItemsWrap">
+                <!-- Filas añadidas dinámicamente -->
+            </div>
             <div class="cart-dropdown-total-row">
                 <span class="cart-dropdown-total-label">TOTAL:</span>
                 <span class="cart-dropdown-total-value" id="cartDropdownTotal">0.00€</span>
             </div>
-            <a href="compra.html" class="cart-dropdown-checkout-btn">
+            <!-- [EDITABLE] Desplegable Cesta: Botón "IR A LA HOJA DE PAGO" (data-visible="off") -->
+            <a href="compras.html" class="cart-dropdown-checkout-btn cart-btn-pago"
+                name="Botón ir a la hoja de pago" data-button-name="Botón ir a la hoja de pago" data-visible="off"
+                style="display: none;">
                 IR A LA HOJA DE PAGO &rarr;
+            </a>
+            <!-- [EDITABLE] Desplegable Cesta: Botón "HACER MI RESERVA" (data-visible="on") -->
+            <a href="reservas.html" class="cart-dropdown-checkout-btn cart-btn-reserva"
+                name="Ir a la hoja de reservas" data-button-name="Ir a la hoja de reservas" data-visible="on">
+                HACER MI RESERVA &rarr;
             </a>
         </div>
     </nav>
@@ -1699,6 +2059,8 @@ debes pegar o modificar los textos reales:
                         <span>La Maison</span>
                     </div>
                     <a href="#mision" class="faq-nav-link" data-section="mision">La Misión & Filosofía</a>
+                    <!-- [EDITABLE] Interruptor ON/OFF: cambia data-visible="off" a "on" para mostrar -->
+                    <a href="#proximas-creaciones" class="faq-nav-link" data-section="proximas-creaciones" data-visible="on">I+D Próximas Creaciones</a>
                 </div>
 
                 <!-- GRUPO: AVISO LEGAL -->
@@ -2160,68 +2522,79 @@ debes pegar o modificar los textos reales:
                 <article class="faq-section-panel" id="panel-mision">
                     <!-- ENCABEZADO DE LA SECCIÓN -->
                     <div class="faq-section-header">
-                        <div class="faq-section-category">La Maison</div>
+                        <div class="faq-section-category"><span style="white-space: nowrap;">ESTADO DEL ARTE</span>, la Misión</div>
                         <!-- COPY: TÍTULO PRINCIPAL DE LA SECCIÓN -->
-                        <h1 class="faq-section-title">La Misión DOXA</h1>
+                        <h1 class="faq-section-title">Estado del Arte. Valores</h1>
                         <!-- COPY: INTRODUCCIÓN / SUBTÍTULO -->
                         <p class="faq-section-intro">
                             Donde la alta repostería y la nutricosmética celular encuentran un mismo lenguaje.
                         </p>
                     </div>
 
-                    <!-- LISTA DE PREGUNTAS Y RESPUESTAS DESPLEGABLES (ACORDEÓN) -->
-                    <div class="faq-accordion-group">
-
-                        <!-- [PREGUNTA 6.1] Definición de repostería nutricosmética -->
-                        <div class="faq-item open">
-                            <button class="faq-question-btn" type="button">
-                                <!-- COPY: TEXTO DE LA PREGUNTA -->
-                                <span>¿Qué define a la Repostería Nutricosmética?</span>
-                                <div class="faq-icon-wrapper"></div>
-                            </button>
-                            <div class="faq-answer-panel">
-                                <!-- COPY: TEXTO DE LA RESPUESTA -->
-                                <div class="faq-answer-inner">
-                                    <p>DOXA nació de una pregunta esencial: ¿por qué el momento de mayor placer gastronómico del día tiene que comprometer tu energía, generar picos de glucosa o inflamación celular?</p>
-                                    <p>Cada una de nuestras galletas sustituye las harinas refinadas por almendra molida en frío, los azúcares industriales por eritritol puro no glucémico, e incorpora dosis biodisponibles de activos clave: colágeno hidrolizado, creatina, biotina, vitamina C, vitamina D3 y triglicéridos de cadena media (MCT).</p>
+                    <div class="valores-grid">
+                        <!-- ==================== APARTADO 1 ==================== -->
+                        <article class="valores-card">
+                            <a href="#" onclick="event.preventDefault();" class="valores-card-link-wrapper" aria-label="Garantía de Satisfacción y Frescura">
+                                <div class="valores-media-box">
+                                    <img src="amazona.jpg" alt="Garantía de Satisfacción y Frescura" class="valores-img" loading="lazy">
                                 </div>
-                            </div>
-                        </div>
-
-                        <!-- [PREGUNTA 6.2] Compatibilidad nutricional y deportistas -->
-                        <div class="faq-item">
-                            <button class="faq-question-btn" type="button">
-                                <!-- COPY: TEXTO DE LA PREGUNTA -->
-                                <span>¿Son aptas para deportistas y dietas cetogénicas o bajas en carbohidratos?</span>
-                                <div class="faq-icon-wrapper"></div>
-                            </button>
-                            <div class="faq-answer-panel">
-                                <!-- COPY: TEXTO DE LA RESPUESTA -->
-                                <div class="faq-answer-inner">
-                                    <p>Sí. Con apenas ~2.2g de carbohidratos netos por pieza y 20g de proteína de máxima asimilación celular, DOXA está específicamente formulada para quienes cuidan su salud metabólica sin renunciar al lujo de una gran galleta de autor.</p>
+                                <div class="valores-content">
+                                    <h3 class="valores-card-title">Garantía de Máxima Calidad y Frescura Inalterable</h3>
+                                    <span class="valores-cta">
+                                        <span class="valores-cta-arrow" aria-hidden="true">&rarr;</span>
+                                        <span class="valores-cta-text">VER GARANTÍA</span>
+                                    </span>
                                 </div>
-                            </div>
-                        </div>
+                            </a>
+                        </article>
 
-                        <!-- [PREGUNTA 6.3] Diálogo con el arte contemporáneo -->
-                        <div class="faq-item">
-                            <button class="faq-question-btn" type="button">
-                                <!-- COPY: TEXTO DE LA PREGUNTA -->
-                                <span>El diálogo con el arte contemporáneo</span>
-                                <div class="faq-icon-wrapper"></div>
-                            </button>
-                            <div class="faq-answer-panel">
-                                <!-- COPY: TEXTO DE LA RESPUESTA -->
-                                <div class="faq-answer-inner">
-                                    <p>En DOXA concebimos cada receta como una obra matérica. Nos inspiramos en la fuerza plástica de artistas como Anselm Kiefer, Miquel Barceló o Antonio García Villarán, reivindicando la textura, la materia noble y la verdad en los procesos.</p>
-                                    <div style="margin-top:20px;">
-                                        <!-- COPY: ENLACE / BOTÓN AL MANIFIESTO COMPLETO -->
-                                        <a href="mision.html" class="faq-contact-btn">Leer el Manifiesto Completo</a>
-                                    </div>
+                        <!-- ==================== APARTADO 2 ==================== -->
+                        <article class="valores-card">
+                            <a href="#" onclick="event.preventDefault();" class="valores-card-link-wrapper" aria-label="Transporte Refrigerado y Envíos Preferentes">
+                                <div class="valores-media-box">
+                                    <img src="cabecera_galeria.jpg" alt="Transporte Refrigerado y Envíos Preferentes" class="valores-img" loading="lazy">
                                 </div>
-                            </div>
-                        </div>
+                                <div class="valores-content">
+                                    <h3 class="valores-card-title">Transporte y Envíos Preferentes</h3>
+                                    <span class="valores-cta">
+                                        <span class="valores-cta-arrow" aria-hidden="true">&rarr;</span>
+                                        <span class="valores-cta-text">POLÍTICA DE ENVÍO</span>
+                                    </span>
+                                </div>
+                            </a>
+                        </article>
 
+                        <!-- ==================== APARTADO 3 ==================== -->
+                        <article class="valores-card">
+                            <a href="#" onclick="event.preventDefault();" class="valores-card-link-wrapper" aria-label="Cacao Noble de Biodiversidad y Agricultura Consciente">
+                                <div class="valores-media-box">
+                                    <img src="respeto.jpg" alt="Cacao Noble de Biodiversidad y Agricultura Consciente" class="valores-img" loading="lazy">
+                                </div>
+                                <div class="valores-content">
+                                    <h3 class="valores-card-title">Cacao Noble de Biodiversidad y Agricultura Consciente</h3>
+                                    <span class="valores-cta">
+                                        <span class="valores-cta-arrow" aria-hidden="true">&rarr;</span>
+                                        <span class="valores-cta-text">SOBRE LA MISIÓN</span>
+                                    </span>
+                                </div>
+                            </a>
+                        </article>
+
+                        <!-- ==================== APARTADO 4 ==================== -->
+                        <article class="valores-card">
+                            <a href="#" onclick="event.preventDefault();" class="valores-card-link-wrapper" aria-label="Comercio Directo y Valor Justo para los Productores">
+                                <div class="valores-media-box">
+                                    <img src="articulaciones.jpg" alt="Comercio Directo y Valor Justo para los Productores" class="valores-img" loading="lazy">
+                                </div>
+                                <div class="valores-content">
+                                    <h3 class="valores-card-title">Comercio Directo y Valor Justo para los Productores</h3>
+                                    <span class="valores-cta">
+                                        <span class="valores-cta-arrow" aria-hidden="true">&rarr;</span>
+                                        <span class="valores-cta-text">COMERCIO DIRECTO</span>
+                                    </span>
+                                </div>
+                            </a>
+                        </article>
                     </div>
                 </article>
                 <!-- FIN [SECCIÓN 6: LA MISIÓN DOXA] -->
@@ -2567,6 +2940,95 @@ debes pegar o modificar los textos reales:
 
 
                 <!-- =====================================================================
+                     [SECCIÓN 11] I+D PRÓXIMAS CREACIONES
+                     Enlace del Footer: DOXA, la Misión -> I+D Próximas Creaciones
+                     URL directa: ayuda.html#proximas-creaciones
+                     ===================================================================== -->
+                <article class="faq-section-panel" id="panel-proximas-creaciones">
+                    <div class="faq-section-header">
+                        <div class="faq-section-category">DOXA, la Misión</div>
+                        <h1 class="faq-section-title">EN DESARROLLO</h1>
+                        <p class="faq-section-intro">
+                            Nuestro obrador trabaja sobre lotes limitados. Selecciona qué fórmula o matriz de sabor capta más tu atención para una próxima producción.
+                        </p>
+                    </div>
+
+                    <form id="rdForm" onsubmit="handleRdSubmit(event)">
+                        <!-- [EDITABLE] Cuadrícula de votación de 3 prototipos -->
+                        <div class="rd-vote-grid" role="radiogroup" aria-label="Selección de prototipos en desarrollo">
+
+                            <!-- [EDITABLE] PROTOTIPO 01 -->
+                            <button type="button" class="rd-proto-card" data-prototype="Prototipo 01" aria-pressed="false" onclick="selectRdPrototype(this)">
+                                <div class="rd-proto-media">
+                                    <!-- Para insertar foto, sustituye el span inferior por: <img src="tu_foto_prototipo_01.jpg" alt="Prototipo 01"> -->
+                                    <span class="rd-proto-placeholder-label">Imagen de estudio · Prototipo 01<br>(Proporción 4:3)</span>
+                                </div>
+                                <h2 class="rd-proto-title">Prototipo 01</h2>
+                                <p class="rd-proto-desc">Cacao crudo al 85 % con matriz botánica seca y notas tostadas.</p>
+                                <div class="rd-proto-function">
+                                    <h3 class="rd-proto-subtitle">Objetivo</h3>
+                                    <p class="rd-proto-desc rd-proto-func-desc">Claridad cognitiva sostenida y protección celular frente al estrés diario.</p>
+                                </div>
+                                <div class="rd-proto-selector">
+                                    <span class="rd-proto-selector-text">Seleccionar</span>
+                                    <span class="rd-proto-check" aria-hidden="true"></span>
+                                </div>
+                            </button>
+
+                            <!-- [EDITABLE] PROTOTIPO 02 -->
+                            <button type="button" class="rd-proto-card" data-prototype="Prototipo 02" aria-pressed="false" onclick="selectRdPrototype(this)">
+                                <div class="rd-proto-media">
+                                    <!-- Para insertar foto, sustituye el span inferior por: <img src="tu_foto_prototipo_02.jpg" alt="Prototipo 02"> -->
+                                    <span class="rd-proto-placeholder-label">Imagen de estudio · Prototipo 02<br>(Proporción 4:3)</span>
+                                </div>
+                                <h2 class="rd-proto-title">Prototipo 02</h2>
+                                <p class="rd-proto-desc">Ganache de pistacho verde tostado sobre cobertura mineral sin azúcar.</p>
+                                <div class="rd-proto-function">
+                                    <h3 class="rd-proto-subtitle">Objetivo</h3>
+                                    <p class="rd-proto-desc rd-proto-func-desc">Soporte metabólico, saciedad limpia y energía celular equilibrada.</p>
+                                </div>
+                                <div class="rd-proto-selector">
+                                    <span class="rd-proto-selector-text">Seleccionar</span>
+                                    <span class="rd-proto-check" aria-hidden="true"></span>
+                                </div>
+                            </button>
+
+                            <!-- [EDITABLE] PROTOTIPO 03 -->
+                            <button type="button" class="rd-proto-card" data-prototype="Prototipo 03" aria-pressed="false" onclick="selectRdPrototype(this)">
+                                <div class="rd-proto-media">
+                                    <!-- Para insertar foto, sustituye el span inferior por: <img src="tu_foto_prototipo_03.jpg" alt="Prototipo 03"> -->
+                                    <span class="rd-proto-placeholder-label">Imagen de estudio · Prototipo 03<br>(Proporción 4:3)</span>
+                                </div>
+                                <h2 class="rd-proto-title">Prototipo 03</h2>
+                                <p class="rd-proto-desc">Gelée cítrica ácida con cobertura crujiente de algarroba y avena.</p>
+                                <div class="rd-proto-function">
+                                    <h3 class="rd-proto-subtitle">Objetivo</h3>
+                                    <p class="rd-proto-desc rd-proto-func-desc">Hidratación tisular, recuperación tras el esfuerzo y confort digestivo.</p>
+                                </div>
+                                <div class="rd-proto-selector">
+                                    <span class="rd-proto-selector-text">Seleccionar</span>
+                                    <span class="rd-proto-check" aria-hidden="true"></span>
+                                </div>
+                            </button>
+
+                        </div>
+
+                        <!-- [EDITABLE] Campo de sugerencia abierta (máx. 140 caracteres) -->
+                        <div class="faq-form-card rd-form-card">
+                            <div class="faq-form-row" style="margin-bottom: 10px;">
+                                <label class="faq-form-label" for="rdSuggestionInput">¿Qué diana biológica o combinación te gustaría ver en el futuro?</label>
+                                <textarea id="rdSuggestionInput" class="faq-textarea" rows="3" maxlength="140" placeholder="Escribe tu propuesta en un máximo de 140 caracteres..." oninput="updateRdCharCount(this)"></textarea>
+                                <div class="rd-char-counter"><span id="rdCharCount">0</span> / 140</div>
+                            </div>
+                            <button type="submit" class="faq-btn-submit">ENVIAR SELECCIÓN</button>
+                            <div class="faq-feedback-msg" id="rdFeedbackMsg">Registro guardado en el obrador.</div>
+                        </div>
+                    </form>
+                </article>
+                <!-- FIN [SECCIÓN 11: I+D PRÓXIMAS CREACIONES] -->
+
+
+                <!-- =====================================================================
                      [BLOQUE COMÚN INFERIOR] ¿NECESITAS MÁS INFORMACIÓN?
                      Visible al final de cualquier sección
                      ===================================================================== -->
@@ -2592,73 +3054,79 @@ debes pegar o modificar los textos reales:
        PIE DE PÁGINA DE LUJO (FOOTER)
        ========================================================================= -->
     <footer class="gallery-footer">
-        <div class="footer-grid-container">
+            <div class="footer-grid-container">
 
-            <div class="footer-columns-row">
+                <!-- Fila única con las 5 columnas en la misma banda -->
+                <div class="footer-columns-row">
 
-                <!-- [COLUMNA 1] CONTACTO -->
-                <div class="footer-column">
-                    <h4 class="footer-column-title">Contacto</h4>
-                    <div class="footer-column-links">
-                        <a href="ayuda.html#contacto" class="footer-link-underline">Envíanos un correo</a>
-                        <div class="footer-social-icons">
-                            <a href="https://instagram.com" class="social-icon" target="_blank" aria-label="Instagram">
-                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                                </svg>
-                            </a>
+                    <!-- [EDITABLE] Columna 1: Contacto (email y redes sociales) — Interruptor on/off en columna y cada elemento -->
+                    <div class="footer-column" data-visible="on">
+                        <h4 class="footer-column-title" data-visible="on">Contacto</h4>
+                        <div class="footer-column-links">
+                            <a href="ayuda.html#contacto" class="footer-link-underline" data-visible="on">Envíanos un correo</a>
+                            <div class="footer-social-icons" data-visible="on">
+                                <a href="https://instagram.com" class="social-icon" target="_blank"
+                                    aria-label="Instagram" data-visible="on">
+                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                    </svg>
+                                </a>
+                            </div>
                         </div>
                     </div>
+
+                    <!-- [EDITABLE] Columna 2: Mis Pedidos (enlaces de ayuda) — Interruptor on/off en columna y cada botón -->
+                    <div class="footer-column" data-visible="on">
+                        <h4 class="footer-column-title" data-visible="on">Mis Pedidos</h4>
+                        <div class="footer-column-links">
+                            <a href="ayuda.html#pagos" class="footer-link" data-visible="on">Opciones de pago</a>
+                            <a href="ayuda.html#entregas" class="footer-link" data-visible="on">Opciones de entrega</a>
+                            <a href="ayuda.html#seguimiento" class="footer-link" data-visible="on">Seguimiento de pedidos</a>
+                            <a href="ayuda.html#devoluciones" class="footer-link" data-visible="on">Cambios y devoluciones</a>
+                        </div>
+                    </div>
+
+                    <!-- [EDITABLE] Columna 3: Newsletter (suscripción) — Interruptor on/off en columna y cada elemento -->
+                    <div class="footer-column newsletter-col" data-visible="on">
+                        <h4 class="footer-column-title" data-visible="on">Newsletter</h4>
+                        <div class="footer-newsletter-info">
+                            <p data-visible="on">Mantente en contacto con<br><span style="white-space: nowrap;">ESTADO DEL ARTE</span></p>
+                            <a href="ayuda.html#newsletter" class="btn-newsletter-subscribe" data-visible="on">Suscríbete</a>
+                        </div>
+                    </div>
+
+                    <!-- [EDITABLE] Columna 4: ESTADO DEL ARTE, la Misión — Interruptor on/off en columna y cada botón -->
+                    <div class="footer-column" data-visible="on">
+                        <h4 class="footer-column-title" data-visible="on"><span style="white-space: nowrap;">ESTADO DEL ARTE</span>, la Misión</h4>
+                        <div class="footer-column-links">
+                            <a href="ayuda.html#mision" class="footer-link" data-visible="on">La Misión</a>
+                            <!-- [EDITABLE] Botón "I+D Próximas Creaciones" (cambia data-visible="on" / "off") -->
+                            <a href="ayuda.html#proximas-creaciones" class="footer-link" data-visible="on">I+D Próximas Creaciones</a>
+                            <a href="mision.html" class="footer-link" data-visible="on">Carta de la Creadora</a>
+                        </div>
+                    </div>
+
+                    <!-- [EDITABLE] Columna 5: Aviso Legal (política de privacidad, cookies) — Interruptor on/off en columna y cada botón -->
+                    <div class="footer-column" data-visible="on">
+                        <h4 class="footer-column-title" data-visible="on">Aviso Legal</h4>
+                        <div class="footer-column-links">
+                            <a href="ayuda.html#condiciones-venta" class="footer-link" data-visible="on">Condiciones generales de
+                                venta</a>
+                            <a href="ayuda.html#privacidad" class="footer-link" data-visible="on">Política de privacidad</a>
+                            <a href="ayuda.html#cookies" class="footer-link" data-visible="on">Cookies</a>
+                        </div>
+                    </div>
+
                 </div>
 
-                <!-- [COLUMNA 2] MIS PEDIDOS -->
-                <div class="footer-column">
-                    <h4 class="footer-column-title">Mis Pedidos</h4>
-                    <div class="footer-column-links">
-                        <a href="ayuda.html#pagos" class="footer-link">Opciones de pago</a>
-                        <a href="ayuda.html#entregas" class="footer-link">Opciones de entrega</a>
-                        <a href="ayuda.html#seguimiento" class="footer-link">Seguimiento de pedidos</a>
-                        <a href="ayuda.html#devoluciones" class="footer-link">Cambios y devoluciones</a>
-                    </div>
-                </div>
-
-                <!-- [COLUMNA 3] NEWSLETTER -->
-                <div class="footer-column newsletter-col">
-                    <h4 class="footer-column-title">Newsletter</h4>
-                    <div class="footer-newsletter-info">
-                        <p>Mantente en contacto con nuestro ecosistema</p>
-                        <a href="ayuda.html#newsletter" class="btn-newsletter-subscribe">Suscríbete</a>
-                    </div>
-                </div>
-
-                <!-- [COLUMNA 4] DOXA, LA MISIÓN -->
-                <div class="footer-column">
-                    <h4 class="footer-column-title">DOXA, la Misión</h4>
-                    <div class="footer-column-links">
-                        <a href="mision.html" class="footer-link">La Misión</a>
-                    </div>
-                </div>
-
-                <!-- [COLUMNA 5] AVISO LEGAL -->
-                <div class="footer-column">
-                    <h4 class="footer-column-title">Aviso Legal</h4>
-                    <div class="footer-column-links">
-                        <a href="ayuda.html#condiciones-venta" class="footer-link">Condiciones generales de venta</a>
-                        <a href="ayuda.html#privacidad" class="footer-link">Política de privacidad</a>
-                        <a href="ayuda.html#cookies" class="footer-link">Cookies</a>
-                    </div>
+                <!-- [EDITABLE] Fila inferior: Copyright — Interruptor on/off -->
+                <div class="footer-bottom-row" data-visible="on">
+                    <p class="footer-copy" data-visible="on">© 2026 DOXA | Alta Repostería Funcional. Todos los derechos reservados.</p>
                 </div>
 
             </div>
-
-            <!-- Fila inferior: copyright alineado a la derecha -->
-            <div class="footer-bottom-row">
-                <p class="footer-copy">© 2026 DOXA | Alta Repostería Funcional. Todos los derechos reservados.</p>
-            </div>
-
-        </div>
-    </footer>
+        </footer>
 
     <!-- =========================================================================
        SCRIPTS: LÓGICA DE NAVEGACIÓN Y ACORDEÓN
@@ -2672,6 +3140,7 @@ debes pegar o modificar los textos reales:
             'devoluciones': 'Cambios y devoluciones',
             'newsletter': 'Newsletter & Comunidad',
             'mision': 'La Misión DOXA',
+            'proximas-creaciones': 'I+D Próximas Creaciones',
             'condiciones-venta': 'Condiciones de venta',
             'privacidad': 'Política de privacidad',
             'cookies': 'Política de cookies',
@@ -2709,10 +3178,10 @@ debes pegar o modificar los textos reales:
                 breadcrumbEl.textContent = sectionTitles[sectionId];
             }
 
-            // Si se activa contacto o newsletter, podemos ajustar la visibilidad del banner
+            // Si se activa contacto o I+D, ocultamos el banner inferior de soporte
             const banner = document.getElementById('bannerMasPreguntas');
             if (banner) {
-                banner.style.display = (sectionId === 'contacto') ? 'none' : 'block';
+                banner.style.display = (sectionId === 'contacto' || sectionId === 'proximas-creaciones') ? 'none' : 'block';
             }
 
             // Actualizar URL hash si procede
@@ -2788,19 +3257,19 @@ debes pegar o modificar los textos reales:
             });
         });
 
-        // Click en enlaces del footer dentro de esta página
-        document.querySelectorAll('.footer-link, .btn-newsletter-subscribe, .footer-link-underline').forEach(link => {
-            link.addEventListener('click', (e) => {
-                const href = link.getAttribute('href');
-                if (href && href.includes('#')) {
-                    const hash = href.split('#')[1];
-                    if (sectionTitles[hash] || hash === 'newsletter') {
-                        e.preventDefault();
-                        activateSection(hash === 'newsletter-signup' ? 'newsletter' : hash, true);
-                        window.scrollTo({ top: 100, behavior: 'smooth' });
-                    }
+        // Click en enlaces del footer dentro de esta página (delegado para soportar sincronización dinámica)
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('footer.gallery-footer .footer-link, footer.gallery-footer .btn-newsletter-subscribe, footer.gallery-footer .footer-link-underline');
+            if (!link) return;
+            const href = link.getAttribute('href');
+            if (href && href.includes('#')) {
+                const hash = href.split('#')[1];
+                if (sectionTitles[hash] || hash === 'newsletter') {
+                    e.preventDefault();
+                    activateSection(hash === 'newsletter-signup' ? 'newsletter' : hash, true);
+                    window.scrollTo({ top: 100, behavior: 'smooth' });
                 }
-            });
+            }
         });
 
         // --- CONTROL DE NAVEGACIÓN Y MENÚ (UNIFICADO) ---
@@ -2847,11 +3316,10 @@ debes pegar o modificar los textos reales:
                 document.querySelectorAll('.navbar-cart-btn').forEach(btn => {
                     if (count > 0) {
                         btn.classList.add('has-items');
-                        btn.style.setProperty('display', 'inline-flex', 'important');
                     } else {
                         btn.classList.remove('has-items');
-                        btn.style.setProperty('display', 'none', 'important');
                     }
+                    btn.style.removeProperty('display');
                 });
                 if (typeof renderCartDropdownPreview === 'function') {
                     renderCartDropdownPreview();
@@ -3023,6 +3491,57 @@ debes pegar o modificar los textos reales:
             }
         }
 
+        // Votación y sugerencias de I+D Próximas Creaciones
+        function selectRdPrototype(card) {
+            if (!card) return;
+            const wasSelected = card.classList.contains('selected');
+            document.querySelectorAll('#panel-proximas-creaciones .rd-proto-card').forEach(btn => {
+                btn.classList.remove('selected');
+                btn.setAttribute('aria-pressed', 'false');
+                const txt = btn.querySelector('.rd-proto-selector-text');
+                const chk = btn.querySelector('.rd-proto-check');
+                if (txt) txt.textContent = 'Seleccionar';
+                if (chk) chk.textContent = '';
+            });
+            if (!wasSelected) {
+                card.classList.add('selected');
+                card.setAttribute('aria-pressed', 'true');
+                const txt = card.querySelector('.rd-proto-selector-text');
+                const chk = card.querySelector('.rd-proto-check');
+                if (txt) txt.textContent = 'Seleccionado';
+                if (chk) chk.textContent = '✓';
+            }
+        }
+
+        function updateRdCharCount(el) {
+            if (!el) return;
+            if (el.value.length > 140) {
+                el.value = el.value.slice(0, 140);
+            }
+            const counter = document.getElementById('rdCharCount');
+            if (counter) {
+                counter.textContent = String(el.value.length);
+            }
+        }
+
+        function handleRdSubmit(e) {
+            e.preventDefault();
+            const selectedCard = document.querySelector('#panel-proximas-creaciones .rd-proto-card.selected');
+            const input = document.getElementById('rdSuggestionInput');
+            const suggestion = input ? input.value.slice(0, 140).trim() : '';
+            try {
+                localStorage.setItem('doxa_rd_feedback', JSON.stringify({
+                    prototype: selectedCard ? selectedCard.getAttribute('data-prototype') : null,
+                    suggestion: suggestion,
+                    timestamp: new Date().toISOString()
+                }));
+            } catch (err) { }
+            const msg = document.getElementById('rdFeedbackMsg');
+            if (msg) {
+                msg.style.display = 'block';
+            }
+        }
+
         // Inicializar al cargar
         window.addEventListener('DOMContentLoaded', () => {
             initAccordions();
@@ -3083,6 +3602,8 @@ debes pegar o modificar los textos reales:
             }
         })();
     </script>
+    <script src="footer-sync.js" defer></script>
+    <script src="navbar-sync.js" defer></script>
 </body>
 
 </html>

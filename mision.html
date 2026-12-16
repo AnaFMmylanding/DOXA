@@ -296,10 +296,10 @@
             }
         }
 
-        /* RECUADRO AMARILLO PLANO (MÓVIL) */
+        /* RECUADRO AMARILLO PLANO (SISTEMA UNIFICADO PC Y MÓVIL) */
         .navbar-menu-square-btn {
             position: relative;
-            display: none;
+            display: inline-flex !important;
             width: 26px;
             height: 26px;
             min-width: 26px;
@@ -562,13 +562,21 @@
             border-color: #FFFFFF;
         }
 
-        /* MENÚ EN PC */
-        .navbar-menu {
-            display: flex;
+        /* =========================================================================
+           ACCIONES DERECHA EN NAVBAR (SISTEMA UNIFICADO PC Y MÓVIL):
+           - CESTA: SÓLO SE MUESTRA CON SU NÚMERO CUANDO HAY PRODUCTOS SELECCIONADOS
+           - CUADRADO AMARILLO: CONGLOMERADO CON TODO EL MENÚ DENTRO
+           ========================================================================= */
+        .navbar-mobile-actions {
+            position: absolute;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex !important;
             align-items: center;
-            gap: 35px;
-            margin-left: auto;
-            justify-content: flex-end;
+            gap: 16px;
+            margin: 0;
+            z-index: 1002;
         }
 
         .navbar-link {
@@ -587,27 +595,6 @@
             cursor: pointer;
             text-decoration: none;
             border: none;
-        }
-
-        .navbar-link.active,
-        .navbar.scrolled .navbar-link.active {
-            color: #FFFFFF !important;
-            background: transparent !important;
-            background-color: transparent !important;
-            opacity: 1 !important;
-            font-weight: 600 !important;
-            transform: none !important;
-            box-shadow: none !important;
-        }
-
-        .navbar-link:not(.active):hover,
-        .navbar.scrolled .navbar-link:not(.active):hover {
-            color: #FFFFFF !important;
-            background: transparent !important;
-            background-color: transparent !important;
-            opacity: 1 !important;
-            transform: none !important;
-            box-shadow: none !important;
         }
 
         .navbar-overlay {
@@ -631,34 +618,193 @@
             visibility: visible;
         }
 
-        @media (min-width: 769px) {
-            .navbar-mobile-actions {
-                display: none !important;
-            }
+        /* =========================================================================
+           PERSIANA DE BOTONES DEL CUADRO AMARILLO (SISTEMA UNIFICADO PC Y MÓVIL)
+           Recuadro rectangular vertical y esbelto, textos alineados a la derecha.
+           Todo el menú reside dentro de este panel al pulsar el cuadrado amarillo.
+           ========================================================================= */
+        .navbar-menu {
+            position: fixed;
+            top: 75px;
+            right: 50px;
+            width: 185px;
+            max-width: calc(100% - 32px);
+            height: auto;
+            background: rgba(30, 20, 16, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-end;
+            gap: 26px;
+            padding: 36px 24px 40px 24px;
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+            border: none;
+            border-radius: 0;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(-8px);
+            transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1), transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.3s ease, background 0.35s ease;
+            display: flex !important;
+        }
 
-            .navbar-menu-square-btn {
-                display: none !important;
-            }
+        .navbar.scrolled .navbar-menu {
+            top: 70px;
+            background: rgba(38, 26, 20, 0.65) !important;
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+        }
 
-            .navbar-cart-pc {
-                display: none !important;
-            }
+        .navbar-menu.active {
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+            transform: translateY(0) !important;
+        }
 
-            .navbar-cart-pc.has-items {
-                display: inline-flex !important;
-            }
+        /* TEXTOS DENTRO DE LA PERSIANA DESPLEGABLE */
+        div.navbar-menu a.navbar-link:not(.navbar-menu-cart-link),
+        div.navbar-menu a.navbar-link:not(.navbar-menu-cart-link):visited,
+        .navbar-menu .navbar-link:not(.navbar-menu-cart-link),
+        .navbar-menu .navbar-link:not(.navbar-menu-cart-link):visited,
+        .navbar.scrolled .navbar-menu .navbar-link:not(.navbar-menu-cart-link),
+        .navbar.scrolled .navbar-menu .navbar-link:not(.navbar-menu-cart-link):visited {
+            font-family: 'Lato', 'Lexend', -apple-system, sans-serif !important;
+            font-size: 13.5px !important;
+            font-weight: 400 !important;
+            letter-spacing: 2px !important;
+            text-transform: uppercase !important;
+            white-space: nowrap !important;
+            color: #FFFFFF !important;
+            opacity: 0.7 !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            width: 100% !important;
+            text-align: right !important;
+            display: block !important;
+            line-height: 1.4 !important;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+            transition: opacity 0.25s ease, font-weight 0.2s ease;
+            border-radius: 0 !important;
+            transform: none !important;
+        }
 
-            .navbar-cart-mobile {
-                display: none !important;
-            }
+        div.navbar-menu a.navbar-link:hover,
+        div.navbar-menu a.navbar-link:focus,
+        div.navbar-menu a.navbar-link:active,
+        .navbar-menu .navbar-link:hover,
+        .navbar-menu .navbar-link:focus,
+        .navbar-menu .navbar-link:active,
+        .navbar.scrolled .navbar-menu .navbar-link:hover,
+        .navbar.scrolled .navbar-menu .navbar-link:focus,
+        .navbar.scrolled .navbar-menu .navbar-link:active {
+            color: #FFFFFF !important;
+            opacity: 1 !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            outline: none !important;
+            box-shadow: none !important;
+            transform: none !important;
+        }
 
-            .navbar-menu {
-                display: flex !important;
-                align-items: center;
-                gap: 16px;
-                margin-left: auto;
-                justify-content: flex-end;
-            }
+        div.navbar-menu a.navbar-link.active,
+        .navbar-menu .navbar-link.active,
+        .navbar.scrolled .navbar-menu .navbar-link.active {
+            color: #FFFFFF !important;
+            opacity: 1 !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            font-weight: 600 !important;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        div.navbar-menu a.navbar-link:not(.navbar-menu-cart-link)[data-visible="off" i],
+        .navbar-menu .navbar-link[data-visible="off" i],
+        .navbar-link[data-visible="off" i] {
+            display: none !important;
+            pointer-events: none !important;
+        }
+
+        /* CESTA DENTRO DEL MENÚ DESPLEGABLE */
+        div.navbar-menu a.navbar-menu-cart-link,
+        .navbar-menu a.navbar-menu-cart-link,
+        .navbar-menu .navbar-menu-cart-link,
+        div.navbar-menu a.navbar-menu-cart-link.has-items,
+        .navbar-menu a.navbar-menu-cart-link.has-items,
+        .navbar-menu .navbar-menu-cart-link.has-items {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+            gap: 10px !important;
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            border-top: none !important;
+            text-align: right !important;
+            text-decoration: none !important;
+            line-height: 1 !important;
+        }
+
+        div.navbar-menu a.navbar-menu-cart-link .navbar-menu-cart-text,
+        .navbar-menu .navbar-menu-cart-link .navbar-menu-cart-text {
+            font-family: 'Lato', 'Lexend', -apple-system, sans-serif !important;
+            font-size: 13.5px !important;
+            font-weight: 500 !important;
+            letter-spacing: 2px !important;
+            text-transform: uppercase !important;
+            color: #FFFFFF !important;
+            opacity: 0.85;
+            line-height: 1 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            vertical-align: middle !important;
+            transition: opacity 0.2s ease;
+        }
+
+        div.navbar-menu a.navbar-menu-cart-link:hover .navbar-menu-cart-text,
+        .navbar-menu .navbar-menu-cart-link:hover .navbar-menu-cart-text {
+            opacity: 1 !important;
+        }
+
+        div.navbar-menu a.navbar-menu-cart-link .cart-icon-wrapper,
+        .navbar-menu .navbar-menu-cart-link .cart-icon-wrapper {
+            width: 22px !important;
+            height: 22px !important;
+            position: relative !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            vertical-align: middle !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            transform: none !important;
+        }
+
+        div.navbar-menu a.navbar-menu-cart-link .navbar-cart-icon,
+        .navbar-menu .navbar-menu-cart-link .navbar-cart-icon {
+            width: 20px !important;
+            height: 20px !important;
+            filter: brightness(0) invert(1) !important;
+            display: block !important;
+        }
+
+        div.navbar-menu a.navbar-menu-cart-link .navbar-cart-badge,
+        .navbar-menu .navbar-menu-cart-link .navbar-cart-badge {
+            color: #FFFFFF !important;
+            opacity: 0.95 !important;
+            font-size: 10px !important;
+            top: -3px !important;
+            right: -2px !important;
         }
 
         @media (max-width: 768px) {
@@ -683,18 +829,15 @@
                 max-width: calc(100% - 90px);
             }
 
+            /* ACCIONES DERECHA EN MÓVIL: B) CESTA POR DEBAJO DEL CUADRADO AMARILLO */
             .navbar-mobile-actions {
-                position: absolute;
                 right: 16px;
                 top: 50% !important;
                 transform: translateY(-13px) !important;
-                display: inline-flex !important;
                 flex-direction: column !important;
                 align-items: center !important;
                 justify-content: flex-start !important;
                 gap: 10px !important;
-                margin: 0;
-                z-index: 1002;
             }
 
             .navbar-menu-square-btn {
@@ -728,24 +871,9 @@
                 right: -2px !important;
             }
 
+            /* Al abrir el menú desplegable en móvil, la cesta exterior se oculta */
             body.menu-open .navbar-mobile-actions .navbar-cart-btn {
                 display: none !important;
-            }
-
-            .navbar-cart-mobile {
-                display: none !important;
-            }
-
-            .navbar-cart-mobile.has-items {
-                display: inline-flex !important;
-            }
-
-            .navbar-cart-pc {
-                display: none !important;
-            }
-
-            .navbar-menu-square-btn {
-                display: inline-flex !important;
             }
 
             .navbar-cart-dropdown {
@@ -759,101 +887,19 @@
             }
 
             .navbar-menu {
-                position: fixed;
                 top: 66px;
                 right: 16px;
                 width: 185px;
-                max-width: calc(100% - 32px);
-                height: auto;
-                background: rgba(30, 20, 16, 0.88);
-                backdrop-filter: blur(16px);
-                -webkit-backdrop-filter: blur(16px);
-                flex-direction: column;
-                justify-content: flex-start;
-                align-items: flex-end;
-                gap: 26px;
                 padding: 36px 24px 40px 24px;
-                box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
-                border: none;
-                border-radius: 0;
-                z-index: 999;
-                opacity: 0;
-                visibility: hidden;
-                pointer-events: none;
-                transform: translateY(-8px);
-                transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1), transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.3s ease, background 0.35s ease;
+                gap: 26px;
             }
 
             .navbar.scrolled .navbar-menu {
                 top: 62px;
-                background: rgba(38, 26, 20, 0.65) !important;
-                backdrop-filter: blur(22px);
-                -webkit-backdrop-filter: blur(22px);
-                box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
-            }
-
-            .navbar-menu.active {
-                opacity: 1;
-                visibility: visible;
-                pointer-events: auto;
-                transform: translateY(0);
-            }
-
-            div.navbar-menu a.navbar-link,
-            div.navbar-menu a.navbar-link:visited,
-            .navbar-menu .navbar-link,
-            .navbar-menu .navbar-link:visited,
-            .navbar.scrolled .navbar-menu .navbar-link,
-            .navbar.scrolled .navbar-menu .navbar-link:visited {
-                font-family: 'Lato', 'Lexend', -apple-system, sans-serif !important;
-                font-size: 13.5px !important;
-                font-weight: 400 !important;
-                letter-spacing: 2px !important;
-                text-transform: uppercase !important;
-                white-space: nowrap !important;
-                color: #FFFFFF !important;
-                opacity: 0.7 !important;
-                background: transparent !important;
-                background-color: transparent !important;
-                border: none !important;
-                outline: none !important;
-                box-shadow: none !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                width: 100% !important;
-                text-align: right !important;
-                display: block !important;
-                line-height: 1.4 !important;
-                text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
-                transition: opacity 0.25s ease, font-weight 0.2s ease;
-                border-radius: 0 !important;
-                transform: none !important;
-            }
-
-            .navbar-menu .navbar-link:hover,
-            .navbar-menu .navbar-link:focus,
-            .navbar-menu .navbar-link:active,
-            .navbar.scrolled .navbar-menu .navbar-link:hover,
-            .navbar.scrolled .navbar-menu .navbar-link:focus,
-            .navbar.scrolled .navbar-menu .navbar-link:active {
-                color: #FFFFFF !important;
-                opacity: 1 !important;
-                background: transparent !important;
-                background-color: transparent !important;
-                outline: none !important;
-                box-shadow: none !important;
-                transform: none !important;
-            }
-
-            .navbar-menu .navbar-link.active,
-            .navbar.scrolled .navbar-menu .navbar-link.active {
-                color: #FFFFFF !important;
-                opacity: 1 !important;
-                background: transparent !important;
-                background-color: transparent !important;
-                font-weight: 600 !important;
-                transform: none !important;
-                box-shadow: none !important;
+                right: 16px;
+                width: 185px;
+                padding: 36px 24px 40px 24px;
+                gap: 26px;
             }
         }
 
@@ -1421,6 +1467,8 @@
             color: #FFFFFF;
         }
     </style>
+    <link rel="stylesheet" href="footer.css">
+    <link rel="stylesheet" href="navbar.css">
 </head>
 
 <body>
@@ -1433,15 +1481,36 @@
             </a>
         </div>
 
-        <div class="navbar-menu" id="navbarMenu">
-            <a href="index.html#menu-productos" class="navbar-link btn-productos">Productos</a>
-            <a href="index.html#reservasProductsNav" class="navbar-link btn-reservas">Reservas</a>
-            <a href="coleccion.html" class="navbar-link btn-coleccion" data-visible="on">La Colección</a>
-            <a href="galeria.html" class="navbar-link btn-gallery" data-visible="on">Galería</a>
-            <a href="articulos.html" class="navbar-link btn-blog" data-visible="on">Blog</a>
+        
+<div class="navbar-menu" id="navbarMenu">
+            <!--=========================================================================
+               [BOTÓN Y SUBMENÚ HORIZONTAL DE PRODUCTOS]
+               ========================================================================= -->
+            <!-- [EDITABLE] Botón de menú: "Variedades" (desplaza al menú horizontal de presentación / rueda) -->
+            <a href="index.html#menu-productos" class="navbar-link btn-productos">Variedades</a>
 
-            <a href="compra.html" class="navbar-cart-btn navbar-cart-pc" id="navbarCartBtnPC"
+            <!-- [EDITABLE] Botón de menú: "Reservas" (desplaza directamente a la sección de Reservas) -->
+            <a href="index.html#reservasProductsNav" class="navbar-link btn-reservas">Reservas</a>
+
+            <!-- =========================================================================
+               [INTERRUPTORES DE BOTONES DEL MENÚ]
+               Para MOSTRAR un botón en la web: pon data-visible="on"
+               Para OCULTAR un botón de la web: pon data-visible="off"
+               ========================================================================= -->
+            <!-- [EDITABLE] Botón de menú: "La Colección" (data-visible="on" / "off") -->
+            <a href="coleccion.html" class="navbar-link btn-coleccion" data-visible="on"
+                style="display: none !important;">La Colección</a>
+            <!-- [EDITABLE] Botón de menú: "Galería" (data-visible="on" / "off") -->
+            <a href="galeria.html" class="navbar-link btn-gallery" data-visible="on"
+                style="display: none !important;">Galería</a>
+            <!-- [EDITABLE] Botón de menú: "Blog" (data-visible="on" / "off") -->
+            <a href="articulos.html" class="navbar-link btn-blog" data-visible="on"
+                style="display: none !important;">Blog</a>
+
+            <!-- [EDITABLE] Botón de menú: "Cesta" (dentro del menú desplegado) -->
+            <a href="reservas.html" class="navbar-link navbar-menu-cart-link" id="navbarMenuCartBtn"
                 aria-label="Cesta de la compra">
+                <span class="navbar-menu-cart-text">Cesta</span>
                 <div class="cart-icon-wrapper">
                     <img src="Icono cesta.png" alt="Cesta" class="navbar-cart-icon">
                     <span class="navbar-cart-badge">0</span>
@@ -1449,26 +1518,42 @@
             </a>
         </div>
 
+        <!-- =========================================================================
+           [EDITABLE] Acciones de cabecera: Cesta exterior y Menú cuadrado amarillo
+           ========================================================================= -->
         <div class="navbar-mobile-actions" id="navbarMobileActions">
-            <a href="compra.html" class="navbar-cart-btn navbar-cart-mobile" id="navbarCartBtnMobile"
-                aria-label="Cesta de la compra">
+            <!-- [EDITABLE] Botón Cesta exterior (aparece automáticamente cuando hay productos en la cesta) -->
+            <a href="reservas.html" class="navbar-cart-btn navbar-cart-mobile navbar-cart-pc"
+                id="navbarCartBtnMobile" aria-label="Cesta de la compra">
                 <div class="cart-icon-wrapper">
+                    <!-- [EDITABLE] Icono de la cesta: "Icono cesta.png" -->
                     <img src="Icono cesta.png" alt="Cesta" class="navbar-cart-icon">
                     <span class="navbar-cart-badge">0</span>
                 </div>
             </a>
+            <!-- [EDITABLE] Botón Cuadrado Amarillo (despliega el menú principal con todos los botones) -->
             <button class="navbar-menu-square-btn" id="mobileToggle" aria-label="Desplegar menú"></button>
         </div>
 
-        <!-- DESPLEGABLE RESUMEN DE LA CESTA -->
+        <!-- DESPLEGABLE RESUMEN DE LA CESTA (HOJA DE PEDIDO RESUMIDA) -->
         <div class="navbar-cart-dropdown" id="navbarCartDropdown">
-            <div class="cart-dropdown-items-wrap" id="cartDropdownItemsWrap"></div>
+            <div class="cart-dropdown-items-wrap" id="cartDropdownItemsWrap">
+                <!-- Filas añadidas dinámicamente -->
+            </div>
             <div class="cart-dropdown-total-row">
                 <span class="cart-dropdown-total-label">TOTAL:</span>
                 <span class="cart-dropdown-total-value" id="cartDropdownTotal">0.00€</span>
             </div>
-            <a href="compra.html" class="cart-dropdown-checkout-btn">
+            <!-- [EDITABLE] Desplegable Cesta: Botón "IR A LA HOJA DE PAGO" (data-visible="off") -->
+            <a href="compras.html" class="cart-dropdown-checkout-btn cart-btn-pago"
+                name="Botón ir a la hoja de pago" data-button-name="Botón ir a la hoja de pago" data-visible="off"
+                style="display: none;">
                 IR A LA HOJA DE PAGO &rarr;
+            </a>
+            <!-- [EDITABLE] Desplegable Cesta: Botón "HACER MI RESERVA" (data-visible="on") -->
+            <a href="reservas.html" class="cart-dropdown-checkout-btn cart-btn-reserva"
+                name="Ir a la hoja de reservas" data-button-name="Ir a la hoja de reservas" data-visible="on">
+                HACER MI RESERVA &rarr;
             </a>
         </div>
     </nav>
@@ -1534,73 +1619,79 @@
 
     <!-- PIE DE PÁGINA (FOOTER) -->
     <footer class="gallery-footer">
-        <div class="footer-grid-container">
+            <div class="footer-grid-container">
 
-            <div class="footer-columns-row">
+                <!-- Fila única con las 5 columnas en la misma banda -->
+                <div class="footer-columns-row">
 
-                <!-- [COLUMNA 1] CONTACTO -->
-                <div class="footer-column">
-                    <h4 class="footer-column-title">Contacto</h4>
-                    <div class="footer-column-links">
-                        <a href="ayuda.html#contacto" class="footer-link-underline">Envíanos un correo</a>
-                        <div class="footer-social-icons">
-                            <a href="https://instagram.com" class="social-icon" target="_blank" aria-label="Instagram">
-                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                                    <path
-                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                                </svg>
-                            </a>
+                    <!-- [EDITABLE] Columna 1: Contacto (email y redes sociales) — Interruptor on/off en columna y cada elemento -->
+                    <div class="footer-column" data-visible="on">
+                        <h4 class="footer-column-title" data-visible="on">Contacto</h4>
+                        <div class="footer-column-links">
+                            <a href="ayuda.html#contacto" class="footer-link-underline" data-visible="on">Envíanos un correo</a>
+                            <div class="footer-social-icons" data-visible="on">
+                                <a href="https://instagram.com" class="social-icon" target="_blank"
+                                    aria-label="Instagram" data-visible="on">
+                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                    </svg>
+                                </a>
+                            </div>
                         </div>
                     </div>
+
+                    <!-- [EDITABLE] Columna 2: Mis Pedidos (enlaces de ayuda) — Interruptor on/off en columna y cada botón -->
+                    <div class="footer-column" data-visible="on">
+                        <h4 class="footer-column-title" data-visible="on">Mis Pedidos</h4>
+                        <div class="footer-column-links">
+                            <a href="ayuda.html#pagos" class="footer-link" data-visible="on">Opciones de pago</a>
+                            <a href="ayuda.html#entregas" class="footer-link" data-visible="on">Opciones de entrega</a>
+                            <a href="ayuda.html#seguimiento" class="footer-link" data-visible="on">Seguimiento de pedidos</a>
+                            <a href="ayuda.html#devoluciones" class="footer-link" data-visible="on">Cambios y devoluciones</a>
+                        </div>
+                    </div>
+
+                    <!-- [EDITABLE] Columna 3: Newsletter (suscripción) — Interruptor on/off en columna y cada elemento -->
+                    <div class="footer-column newsletter-col" data-visible="on">
+                        <h4 class="footer-column-title" data-visible="on">Newsletter</h4>
+                        <div class="footer-newsletter-info">
+                            <p data-visible="on">Mantente en contacto con<br><span style="white-space: nowrap;">ESTADO DEL ARTE</span></p>
+                            <a href="ayuda.html#newsletter" class="btn-newsletter-subscribe" data-visible="on">Suscríbete</a>
+                        </div>
+                    </div>
+
+                    <!-- [EDITABLE] Columna 4: ESTADO DEL ARTE, la Misión — Interruptor on/off en columna y cada botón -->
+                    <div class="footer-column" data-visible="on">
+                        <h4 class="footer-column-title" data-visible="on"><span style="white-space: nowrap;">ESTADO DEL ARTE</span>, la Misión</h4>
+                        <div class="footer-column-links">
+                            <a href="ayuda.html#mision" class="footer-link" data-visible="on">La Misión</a>
+                            <!-- [EDITABLE] Botón "I+D Próximas Creaciones" (cambia data-visible="on" / "off") -->
+                            <a href="ayuda.html#proximas-creaciones" class="footer-link" data-visible="on">I+D Próximas Creaciones</a>
+                            <a href="mision.html" class="footer-link" data-visible="on">Carta de la Creadora</a>
+                        </div>
+                    </div>
+
+                    <!-- [EDITABLE] Columna 5: Aviso Legal (política de privacidad, cookies) — Interruptor on/off en columna y cada botón -->
+                    <div class="footer-column" data-visible="on">
+                        <h4 class="footer-column-title" data-visible="on">Aviso Legal</h4>
+                        <div class="footer-column-links">
+                            <a href="ayuda.html#condiciones-venta" class="footer-link" data-visible="on">Condiciones generales de
+                                venta</a>
+                            <a href="ayuda.html#privacidad" class="footer-link" data-visible="on">Política de privacidad</a>
+                            <a href="ayuda.html#cookies" class="footer-link" data-visible="on">Cookies</a>
+                        </div>
+                    </div>
+
                 </div>
 
-                <!-- [COLUMNA 2] MIS PEDIDOS -->
-                <div class="footer-column">
-                    <h4 class="footer-column-title">Mis Pedidos</h4>
-                    <div class="footer-column-links">
-                        <a href="ayuda.html#pagos" class="footer-link">Opciones de pago</a>
-                        <a href="ayuda.html#entregas" class="footer-link">Opciones de entrega</a>
-                        <a href="ayuda.html#seguimiento" class="footer-link">Seguimiento de pedidos</a>
-                        <a href="ayuda.html#devoluciones" class="footer-link">Cambios y devoluciones</a>
-                    </div>
-                </div>
-
-                <!-- [COLUMNA 3] NEWSLETTER -->
-                <div class="footer-column newsletter-col">
-                    <h4 class="footer-column-title">Newsletter</h4>
-                    <div class="footer-newsletter-info">
-                        <p>Mantente en contacto con nuestro ecosistema</p>
-                        <a href="ayuda.html#newsletter" class="btn-newsletter-subscribe">Suscríbete</a>
-                    </div>
-                </div>
-
-                <!-- [COLUMNA 4] DOXA, LA MISIÓN -->
-                <div class="footer-column">
-                    <h4 class="footer-column-title">DOXA, la Misión</h4>
-                    <div class="footer-column-links">
-                        <a href="mision.html" class="footer-link">La Misión</a>
-                    </div>
-                </div>
-
-                <!-- [COLUMNA 5] AVISO LEGAL -->
-                <div class="footer-column">
-                    <h4 class="footer-column-title">Aviso Legal</h4>
-                    <div class="footer-column-links">
-                        <a href="ayuda.html#condiciones-venta" class="footer-link">Condiciones generales de venta</a>
-                        <a href="ayuda.html#privacidad" class="footer-link">Política de privacidad</a>
-                        <a href="ayuda.html#cookies" class="footer-link">Cookies</a>
-                    </div>
+                <!-- [EDITABLE] Fila inferior: Copyright — Interruptor on/off -->
+                <div class="footer-bottom-row" data-visible="on">
+                    <p class="footer-copy" data-visible="on">© 2026 DOXA | Alta Repostería Funcional. Todos los derechos reservados.</p>
                 </div>
 
             </div>
-
-            <!-- Fila inferior: copyright alineado a la derecha -->
-            <div class="footer-bottom-row">
-                <p class="footer-copy">© 2026 DOXA | Alta Repostería Funcional. Todos los derechos reservados.</p>
-            </div>
-
-        </div>
-    </footer>
+        </footer>
 
     <script>
         // CONTROL DE NAVEGACIÓN Y MENÚ (UNIFICADO)
@@ -1647,11 +1738,10 @@
                 document.querySelectorAll('.navbar-cart-btn').forEach(btn => {
                     if (count > 0) {
                         btn.classList.add('has-items');
-                        btn.style.setProperty('display', 'inline-flex', 'important');
                     } else {
                         btn.classList.remove('has-items');
-                        btn.style.setProperty('display', 'none', 'important');
                     }
+                    btn.style.removeProperty('display');
                 });
                 if (typeof renderCartDropdownPreview === 'function') {
                     renderCartDropdownPreview();
@@ -1880,6 +1970,8 @@
             }
         })();
     </script>
+    <script src="footer-sync.js" defer></script>
+    <script src="navbar-sync.js" defer></script>
 </body>
 
 </html>
