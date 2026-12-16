@@ -193,19 +193,19 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
          [INICIO SECCIÓN 0] METADATOS Y TÍTULO DE PESTAÑA (SEO / HEAD)
          ========================================================================= -->
     <!-- [EDITABLE] Título de la pestaña del navegador -->
-    <title>Estado Del Arte | Alta Confitería Bioinductiva</title>
+    <title>DOXA · I+D | Bombón Bloom Piel, Pelo &amp; Uñas · Próximo Lanzamiento</title>
     <link rel="icon" type="image/png" href="Doxa.png">
 
     <!-- [EDITABLE] Descripción para buscadores (Google SEO) -->
     <meta name="description"
-        content="Alta confitería bioinductiva de autor. Donde el capricho y el cuidado encuentran el mismo camino. Reserva preferente de Bombón Bloom.">
+        content="Proyecto en desarrollo (I+D) de Estado del Arte: Bombón Bloom Piel, Pelo &amp; Uñas. Confitería bioinductiva con activos en dosis clínicas reales.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="DOXA | Estado del Arte">
     <!-- [EDITABLE] Título para compartir en redes sociales (OpenGraph / WhatsApp) -->
-    <meta property="og:title" content="DOXA | Alta Repostería Funcional & Bioinductiva">
+    <meta property="og:title" content="DOXA · I+D | Bombón Bloom Piel, Pelo &amp; Uñas">
     <!-- [EDITABLE] Descripción para compartir en redes sociales -->
     <meta property="og:description"
-        content="Alta confitería bioinductiva de autor. Donde el capricho y el cuidado encuentran el mismo camino. Reserva preferente de Bombón Bloom.">
+        content="Proyecto en desarrollo (I+D): Bombón Bloom Piel, Pelo &amp; Uñas. Confitería bioinductiva con activos en dosis reales.">
     <!-- [EDITABLE] Imagen para compartir en redes sociales (1200x630 px recomendado) -->
     <meta property="og:image" content="cabecera_index.jpg">
     <!-- =========================================================================
@@ -1188,6 +1188,8 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
         .navbar-menu .navbar-link[data-visible="off"],
         .navbar-link[data-visible="off"],
         .navbar-item[data-visible="off"],
+        .navbar-cart-btn[data-visible="off"],
+        .navbar-cart-dropdown[data-visible="off"],
         .producto-sub-card[data-visible="off"],
         .cajas-activos-section[data-visible="off"],
         .product-wheel[data-visible="off"],
@@ -2460,14 +2462,16 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
             </div>
 
             <div class="navbar-menu" id="navbarMenu">
-                <!--=========================================================================
-                   [BOTÓN Y SUBMENÚ HORIZONTAL DE PRODUCTOS]
+                <!-- =========================================================================
+                   [MENÚ LANDING I+D / PRÓXIMAMENTE]
+                   Solo enlaces internos a las secciones del único bombón: Piel, Pelo & Uñas
                    ========================================================================= -->
-                <!-- [EDITABLE] Botón de menú: "Variedades" (desplaza al menú horizontal de presentación / rueda) -->
-                <a href="#menu-productos" class="navbar-link btn-productos">Variedades</a>
+                <a href="#rueda-activos-bbb" class="navbar-link btn-productos">Activos</a>
 
-                <!-- [EDITABLE] Botón de menú: "Reservas" (desplaza directamente a la sección de Reservas) -->
-                <a href="#reservasProductsNav" class="navbar-link btn-reservas">Reservas</a>
+                <a href="#sabor-bbb" class="navbar-link">El Sabor</a>
+
+                <!-- [EDITABLE] Botón de menú: "Haz tu reserva" (desplaza directamente a la sección de Reservas) -->
+                <a href="#la-coleccion" class="navbar-link btn-reservas">Haz tu reserva</a>
 
                 <!-- =========================================================================
                    [INTERRUPTORES DE BOTONES DEL MENÚ]
@@ -2475,18 +2479,18 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                    Para OCULTAR un botón de la web: pon data-visible="off"
                    ========================================================================= -->
                 <!-- [EDITABLE] Botón de menú: "La Colección" (data-visible="on" / "off") -->
-                <a href="coleccion.html" class="navbar-link btn-coleccion" data-visible="on"
+                <a href="coleccion.html" class="navbar-link btn-coleccion" data-visible="off"
                     style="display: none !important;">La Colección</a>
                 <!-- [EDITABLE] Botón de menú: "Galería" (data-visible="on" / "off") -->
-                <a href="galeria.html" class="navbar-link btn-gallery" data-visible="on"
+                <a href="galeria.html" class="navbar-link btn-gallery" data-visible="off"
                     style="display: none !important;">Galería</a>
                 <!-- [EDITABLE] Botón de menú: "Blog" (data-visible="on" / "off") -->
-                <a href="articulos.html" class="navbar-link btn-blog" data-visible="on"
+                <a href="articulos.html" class="navbar-link btn-blog" data-visible="off"
                     style="display: none !important;">Blog</a>
 
-                <!-- [EDITABLE] Botón de menú: "Cesta" (dentro del menú desplegado) -->
-                <a href="reservas.html" class="navbar-link navbar-menu-cart-link" id="navbarMenuCartBtn"
-                    aria-label="Cesta de la compra">
+                <!-- [EDITABLE] Botón de menú: "Cesta" (oculto en landing I+D) -->
+                <a href="#la-coleccion" class="navbar-link navbar-menu-cart-link" id="navbarMenuCartBtn"
+                    data-visible="off" style="display: none !important;" aria-label="Cesta de la compra">
                     <span class="navbar-menu-cart-text">Cesta</span>
                     <div class="cart-icon-wrapper">
                         <img src="Icono cesta.png" alt="Cesta" class="navbar-cart-icon">
@@ -2496,12 +2500,13 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
             </div>
 
             <!-- =========================================================================
-               [EDITABLE] Acciones de cabecera: Cesta exterior y Menú cuadrado amarillo
+               [EDITABLE] Acciones de cabecera: Cesta exterior (oculta en I+D) y Menú cuadrado amarillo
                ========================================================================= -->
             <div class="navbar-mobile-actions" id="navbarMobileActions">
-                <!-- [EDITABLE] Botón Cesta exterior (aparece automáticamente cuando hay productos en la cesta) -->
-                <a href="reservas.html" class="navbar-cart-btn navbar-cart-mobile navbar-cart-pc"
-                    id="navbarCartBtnMobile" aria-label="Cesta de la compra">
+                <!-- [EDITABLE] Botón Cesta exterior (oculto en landing I+D) -->
+                <a href="#la-coleccion" class="navbar-cart-btn navbar-cart-mobile navbar-cart-pc"
+                    id="navbarCartBtnMobile" data-visible="off" style="display: none !important;"
+                    aria-label="Cesta de la compra">
                     <div class="cart-icon-wrapper">
                         <!-- [EDITABLE] Icono de la cesta: "Icono cesta.png" -->
                         <img src="Icono cesta.png" alt="Cesta" class="navbar-cart-icon">
@@ -2512,8 +2517,8 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                 <button class="navbar-menu-square-btn" id="mobileToggle" aria-label="Desplegar menú"></button>
             </div>
 
-            <!-- DESPLEGABLE RESUMEN DE LA CESTA (HOJA DE PEDIDO RESUMIDA) -->
-            <div class="navbar-cart-dropdown" id="navbarCartDropdown">
+            <!-- DESPLEGABLE RESUMEN DE LA CESTA (oculto en landing I+D) -->
+            <div class="navbar-cart-dropdown" id="navbarCartDropdown" data-visible="off" style="display: none !important;">
                 <div class="cart-dropdown-items-wrap" id="cartDropdownItemsWrap">
                     <!-- Filas añadidas dinámicamente -->
                 </div>
@@ -2580,12 +2585,15 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                         <span>N</span><span>O</span><span></span><span>E</span><span>S</span><span></span><span>U</span><span>N</span><span></span><span>B</span><span>O</span><span>M</span><span>B</span><span>Ó</span><span>N.</span><span></span><span>E</span><span>S</span><span></span><span>U</span><span>N</span><span>A</span><span></span><span>F</span><span>Ó</span><span>R</span><span>M</span><span>U</span><span>L</span><span>A</span>
                     </span>
                 </h1>
-                <!-- [EDITABLE] Lema / Frase de portada: "Lo que antes era un esfuerzo... ahora es tu momento de placer" -->
-                <p class="hero-tagline"></p>
+                <!-- [EDITABLE] Lema / Estado I+D de portada -->
+                <p class="hero-tagline"
+                    style="font-family: 'Lato', sans-serif; font-size: 11px; font-weight: 400; letter-spacing: 3.5px; text-transform: uppercase; color: rgba(255, 255, 255, 0.88); margin-top: 18px; margin-bottom: 0;">
+                    En desarrollo (I+D) &nbsp;·&nbsp; Próximo lanzamiento
+                </p>
 
-                <!-- [EDITABLE] Botón CTA de portada: "HAZ TU SELECCIÓN" (desplaza directamente a Reservas) -->
-                <a href="#reservasProductsNav" class="btn-oro"
-                    onclick="if(typeof scrollToReservasProducts==='function'){scrollToReservasProducts(event);}">EXPLORAR</a>
+                <!-- [EDITABLE] Botón CTA de portada: "HAZ TU RESERVA" (desplaza directamente a Reservas) -->
+                <a href="#la-coleccion" class="btn-oro"
+                    onclick="if(typeof scrollToReservasProducts==='function'){scrollToReservasProducts(event);}">HAZ TU RESERVA</a>
 
             </div>
         </header>
@@ -2611,7 +2619,7 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                         <source src="tu_video_galleta.mp4" type="video/mp4">
                     </video>
                     -->
-                    <img src="Galle portada.png" alt="Doxa Galleta Portada" class="sobre-doxa-img">
+                    <img src="BBB 1.png" alt="Bombón Bloom Piel, Pelo y Uñas" class="sobre-doxa-img" style="max-width: 340px;">
                 </div>
 
                 <!-- [EDITABLE] Título: "LOS DESEOS SE CUMPLEN" -->
@@ -3667,7 +3675,7 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
            INTERRUPTOR ON/OFF: data-visible="on" / "off"
            ========================================================================= -->
         <section id="rueda-activos-doxa" class="cajas-activos-section product-wheel" data-product="doxa"
-            data-visible="on">
+            data-visible="off">
             <a id="rueda-doxa" style="position: absolute; top: 0; pointer-events: none;"></a>
             <a id="cajas-activos" style="position: absolute; top: 0; pointer-events: none;"></a>
             <!-- [EDITABLE] Imagen de fondo de la rueda: "piel negra.jpg" (Formato recomendado: JPG o WebP 1920x1080 px, < 250 KB) -->
@@ -3983,57 +3991,159 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
         </section>
 
         <!-- =========================================================================
-           [RUEDA DE ACTIVOS 3: BOMBÓN BLOOM]
+           [RUEDA DE ACTIVOS 3: BOMBÓN BLOOM — PIEL, PELO & UÑAS (I+D)]
            INTERRUPTOR ON/OFF: data-visible="on" / "off"
            ========================================================================= -->
         <section id="rueda-activos-bbb" class="cajas-activos-section product-wheel active-product-wheel"
             data-product="bbb" data-visible="on">
             <a id="rueda-activos" style="position: absolute; top: 0; pointer-events: none;"></a>
-            <!-- [EDITABLE] Imagen de fondo de la rueda: "piel negra.jpg" -->
-            <div class="bg-layer" id="caja-bg-bbb" style="background-image: url('piel negra.jpg');"></div>
+            <!-- [EDITABLE] Imagen de fondo de la rueda: "cabello y uñas.jpg" -->
+            <div class="bg-layer" id="caja-bg-bbb" style="background-image: url('cabello y uñas.jpg');"></div>
             <div class="bg-layer bg-layer-overlay" id="caja-bg-overlay-bbb"></div>
 
             <div class="content-grid">
                 <div class="wheel-column">
                     <div class="radial-wrapper" id="radialWrapper-bbb">
                         <!-- =========================================================================
-                             [EDITABLE] Imagen o Vídeo central fijo: "BBB.png"
-                             - FORMATO FOTO RECOMENDADO: PNG transparente o WebP (600x600 px u 800x800 px), < 200 KB.
-                             - FORMATO VÍDEO RECOMENDADO: MP4 (H.264), 1:1 cuadrado (600x600 px), loop muted playsinline, < 3 MB.
+                             [EDITABLE] Imagen o Vídeo central fijo: "BBB 1.png" (Bombón Piel, Pelo & Uñas)
                              ========================================================================= -->
-                        <!--
-                        <video class="galleta-fija" autoplay muted loop playsinline poster="BBB.png" style="object-fit: contain;">
-                            <source src="tu_video_centro_bbb.mp4" type="video/mp4">
-                        </video>
-                        -->
-                        <img src="BBB.png" class="galleta-fija" alt="Bombón Bloom" onerror="this.src='Galle choco.png'">
+                        <img src="BBB 1.png" class="galleta-fija" alt="Bombón Bloom Piel, Pelo y Uñas" onerror="this.src='BBB.png'">
                         <div id="rueda-fisica-bbb" class="rueda-giro"></div>
                     </div>
                 </div>
                 <div class="text-column">
                     <div class="text-box" id="caja-text-bbb">
+                        <!-- [EDITABLE] Distintivo I+D -->
+                        <div class="tagline-badge"
+                            style="display: inline-block; background: rgba(60, 51, 42, 0.12); color: #3C332A; padding: 4px 12px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; border-radius: 2px;">
+                            EN DESARROLLO (I+D) · PRÓXIMO LANZAMIENTO</div>
                         <!-- [EDITABLE] Tagline / Categoría superior: "BOMBÓN BLOOM" -->
                         <div class="tagline">BOMBÓN BLOOM</div>
-                        <!-- [EDITABLE] Título inicial de la rueda: "ARQUITECTURA DE ACTIVOS" -->
-                        <h3 class="variety-title" style="margin-bottom: 25px; line-height: 1.2;">ARQUITECTURA DE ACTIVOS
-                        </h3>
-                        <!-- [EDITABLE] Subtítulo inicial: "Repostería Nutricosmética" -->
-                        <p class="hero-value-prop-neg">Diez fórmulas. Un mismo vehículo.</p>
+                        <!-- [EDITABLE] Título del bombón único: "PIEL, PELO & UÑAS" -->
+                        <h3 class="variety-title" style="margin-bottom: 20px; line-height: 1.2;">PIEL, PELO &amp; UÑAS</h3>
+                        <!-- [EDITABLE] Subtítulo inicial -->
+                        <p class="hero-value-prop-neg">Regeneración celular, elasticidad y firmeza</p>
                         <!-- [EDITABLE] Descripción inicial del producto -->
                         <div class="hero-value-prop">
-                            Cada pieza responde a una diana biológica distinta.<br> Selecciona una fórmula para inspeccionar
-                            su composición activa y su mecanismo de acción.
-                            Verás tambíen sus tablas de VRN y DME.<br><br>
-                            VRN es el &ldquo;Valor de Referencia de Nutrientes&rdquo; establecido por la UE (solo
-                            aplicable a vitaminas y minerales).<br>
-                            DME es la &ldquo;Dosis Mínima Eficaz&rdquo;, la cantidad mínima respaldada por estudios
-                            clínicos en humanos para obtener un efecto fisiológico real y medible.
+                            Fórmula de alta biodisponibilidad para nutrir la piel desde el interior, fortalecer el folículo piloso y devolver la vitalidad a las uñas.<br><br>
+                            Selecciona cualquier activo alrededor del bombón para inspeccionar su mecanismo de acción y dosis clínica real, o consulta las tablas de VRN y DME:<br><br>
+                            VRN es el &ldquo;Valor de Referencia de Nutrientes&rdquo; establecido por la UE (solo aplicable a vitaminas y minerales).<br>
+                            DME es la &ldquo;Dosis Mínima Eficaz&rdquo;, la cantidad mínima respaldada por estudios clínicos en humanos para obtener un efecto fisiológico real y medible.
+                        </div>
+                        <div style="margin-top: 18px;">
+                            <div class="sheet-accordion-item sheet-dosis-accordion">
+                                <button type="button" class="sheet-accordion-header" onclick="toggleSheetAccordion(this)">
+                                    <span>DOSIS ACTIVAS</span>
+                                    <span class="sheet-accordion-icon">+</span>
+                                </button>
+                                <div class="sheet-accordion-body">
+                                    <div class="sheet-accordion-body-inner">
+                                        <div class="sheet-dosis-table-wrap">
+                                            <table class="sheet-nutrition-table sheet-dosis-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Ingrediente activo</th>
+                                                        <th>Por pieza</th>
+                                                        <th>% VRN*</th>
+                                                        <th>DME**</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td><span class="dosis-ingrediente-name">Ácido Hialurónico</span> <span class="dosis-ingrediente-sub">(Hialuronato sódico de bajo peso molecular, 5–50 kDa)</span></td>
+                                                        <td><span>120 mg</span></td>
+                                                        <td><span class="dosis-sub-note">Sin VRN establecido</span></td>
+                                                        <td><div class="dosis-dme-cell"><span class="dosis-dme-val">120 mg</span><span class="dosis-dme-cov">(Cobertura 100%)</span></div></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td><span class="dosis-ingrediente-name">Niacinamida pura</span> <span class="dosis-ingrediente-sub">(Vitamina B3)</span></td>
+                                                        <td><span>50 mg</span></td>
+                                                        <td><span>313 % VRN</span></td>
+                                                        <td><div class="dosis-dme-cell"><span class="dosis-dme-val">50 mg</span><span class="dosis-dme-cov">(Cobertura 100%)</span></div></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td><span class="dosis-ingrediente-name">D-Biotina</span> <span class="dosis-ingrediente-sub">(Vitamina B7 hidrosoluble)</span></td>
+                                                        <td><span>1.000 – 1.330 µg</span></td>
+                                                        <td><span>2.000 – 2.660 % VRN</span></td>
+                                                        <td><div class="dosis-dme-cell"><span class="dosis-dme-val">1.000 µg</span><span class="dosis-dme-cov">(Cobertura 100%)</span></div></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td><span class="dosis-ingrediente-name">Silicio biodisponible</span> <span class="dosis-ingrediente-sub">(ch-OSA · Ácido ortosilícico estabilizado con colina)</span></td>
+                                                        <td><span>6 mg</span><br><span class="dosis-sub-note">(Si elemental)</span></td>
+                                                        <td><span class="dosis-sub-note">Sin VRN establecido</span></td>
+                                                        <td><div class="dosis-dme-cell"><span class="dosis-dme-val">5 – 6 mg</span><span class="dosis-dme-cov">(Cobertura 100%)</span></div></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td><span class="dosis-ingrediente-name">Pro-Vitamina B5</span> <span class="dosis-ingrediente-sub">(D-Pantenol / D-Pantotenato cálcico)</span></td>
+                                                        <td><span>25 mg</span></td>
+                                                        <td><span>417 % VRN</span></td>
+                                                        <td><div class="dosis-dme-cell"><span class="dosis-dme-val">6 – 25 mg</span><span class="dosis-dme-cov">(Cobertura 100%)</span></div></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="sheet-dosis-table-footnotes">
+                                            <span>* (Ref. legal UE)</span>
+                                            <span>** (Dosis Mínima Eficaz)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sheet-accordion-item">
+                                <button type="button" class="sheet-accordion-header" onclick="toggleSheetAccordion(this)">
+                                    <span>VALORES NUTRICIONALES</span>
+                                    <span class="sheet-accordion-icon">+</span>
+                                </button>
+                                <div class="sheet-accordion-body">
+                                    <div class="sheet-accordion-body-inner">
+                                        <table class="sheet-nutrition-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Valores Nutricionales Medios</th>
+                                                    <th>Por pieza (15 g)</th>
+                                                    <th>Por 100 g</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr><td>Valor Energético</td><td>120 kcal (502 kJ)</td><td>600 kcal (2.510 kJ)</td></tr>
+                                                <tr><td>Grasas Totales</td><td>10 g (13% VRN)</td><td>50 g</td></tr>
+                                                <tr><td class="nutrition-sub-label">— de las cuales Saturadas</td><td>6 g (30% VRN)</td><td>30 g</td></tr>
+                                                <tr><td>Hidratos de Carbono</td><td>7 g (3% VRN)</td><td>35 g</td></tr>
+                                                <tr><td class="nutrition-sub-label">— de los cuales Azúcares</td><td>6 g (12% VRN)</td><td>30 g</td></tr>
+                                                <tr><td>Fibra Alimentaria</td><td>2 g (7% VRN)</td><td>10 g</td></tr>
+                                                <tr><td>Proteínas</td><td>1 g</td><td>5 g</td></tr>
+                                                <tr><td>Sal</td><td>&lt;0.01 g</td><td>0.04 g</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sheet-accordion-item sheet-pauta-accordion">
+                                <button type="button" class="sheet-accordion-header" onclick="toggleSheetAccordion(this)">
+                                    <span>PAUTA Y TIEMPOS DE ACCIÓN</span>
+                                    <span class="sheet-accordion-icon">+</span>
+                                </button>
+                                <div class="sheet-accordion-body">
+                                    <div class="sheet-accordion-body-inner">
+                                        <div class="sheet-pauta-list">
+                                            <div class="sheet-pauta-item">
+                                                <span class="sheet-pauta-title">Primeros efectos perceptibles</span>
+                                                <div class="sheet-pauta-text"><strong>2 – 4 semanas:</strong> Mayor hidratación, jugosidad y refuerzo de barrera en la piel (Ác. Hialurónico + Niacinamida).</div>
+                                            </div>
+                                            <div class="sheet-pauta-item">
+                                                <span class="sheet-pauta-title">Efecto pleno / estructural</span>
+                                                <div class="sheet-pauta-text"><strong>4 – 8 semanas</strong> en dureza de uñas y <strong>8 – 12 semanas</strong> en cabello (por el ciclo biológico de síntesis de queratina y colágeno).</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="rueda-cta-wrapper">
-                        <!-- [EDITABLE] Botón de acción: "RESERVA TU CAJA" -->
+                        <!-- [EDITABLE] Botón de acción: "HAZ TU RESERVA" -->
                         <a href="#la-coleccion" onclick="goToReservasProduct('bbb', event)" class="btn-reserva-rueda">
-                            RESERVA TU CAJA
+                            HAZ TU RESERVA
                             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
                                 viewBox="0 0 24 24" style="margin-left: 10px;">
                                 <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -4791,25 +4901,17 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
             ];
 
 
-            /* [EDITABLE] 3. Categorías de BOMBÓN BLOOMS (bbbCategorias) */
+            /* [EDITABLE] 3. Activos directos de BOMBÓN BLOOM PIEL, PELO & UÑAS (landing I+D) */
             const bbbCategorias = [
                 {
-                    n: "Bloom Piel,<br> Pelo & Uñas",
-                    title: "Bloom Piel, Pelo & Uñas",
-                    tagline: "BLOOM",
-                    img: "BBB 1.png",
+                    n: "Ácido<br>Hialurónico",
+                    title: "Ácido Hialurónico (Hialuronato sódico de bajo peso molecular, 5–50 kDa)",
+                    tagline: "PIEL, PELO & UÑAS",
                     bg: "cabello y uñas.jpg",
-                    neg: "Regeneración celular, elasticidad y firmeza",
-                    prop: "Fórmula de alta biodisponibilidad para nutrir la piel desde el interior, fortalecer el folículo piloso y devolver la vitalidad a las uñas.",
-                    subActivos: [
-                        { n: "Ácido<br>Hialurónico", dosisIndex: 0, title: "Ácido Hialurónico (Hialuronato sódico de bajo peso molecular, 5–50 kDa)", neg: "Hidratación celular profunda y tersura", prop: "Hialuronato sódico de bajo peso molecular (120 mg) que retiene agua en la matriz extracelular, mejorando la hidratación, elasticidad y firmeza de la piel desde el interior." },
-                        { n: "Niacinamida", dosisIndex: 1, title: "Niacinamida pura (Vitamina B3)", neg: "Luminosidad, barrera cutánea y equilibrio", prop: "Vitamina B3 pura (50 mg) que refuerza la barrera lipídica de la piel, unifica el tono y protege las células frente al estrés oxidativo." },
-                        { n: "D-Biotina", dosisIndex: 2, title: "D-Biotina (Vitamina B7 hidrosoluble)", neg: "Vigor capilar y dureza ungular", prop: "Vitamina hidrosoluble (1.000 – 1.330 µg) indispensable para estimular la síntesis de queratina, fortaleciendo el cabello y reduciendo la fragilidad de las uñas." },
-                        { n: "Silicio", dosisIndex: 3, title: "Silicio biodisponible (ch-OSA)", neg: "Síntesis de colágeno y estructura dérmica", prop: "Ácido ortosilícico estabilizado con colina (6 mg de Si elemental) de máxima biodisponibilidad para sostener la firmeza dérmica, el calibre capilar y la resistencia ungular." },
-                        { n: "Vitamina B5", dosisIndex: 4, title: "Pro-Vitamina B5 (D-Pantenol / D-Pantotenato cálcico)", neg: "Regeneración epitelial y elasticidad", prop: "Precursor de coenzima A (25 mg) esencial para la renovación celular de la piel, la hidratación de la fibra capilar y el metabolismo energético." }
-                    ],
-                    dosisActivas: {
-                        title: "DOSIS ACTIVAS",
+                    neg: "Hidratación celular profunda y tersura",
+                    prop: "Hialuronato sódico de bajo peso molecular (120 mg) que retiene agua en la matriz extracelular, mejorando la hidratación, elasticidad y firmeza de la piel desde el interior.",
+                    valoresNutricionales: false,
+                    dosisMini: {
                         rows: [
                             {
                                 ingrediente: "Ácido Hialurónico",
@@ -4819,7 +4921,20 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                                 vrnItalic: true,
                                 dme: "120 mg",
                                 cobertura: "(Cobertura 100%)"
-                            },
+                            }
+                        ]
+                    }
+                },
+                {
+                    n: "Niacinamida",
+                    title: "Niacinamida pura (Vitamina B3)",
+                    tagline: "PIEL, PELO & UÑAS",
+                    bg: "cabello y uñas.jpg",
+                    neg: "Luminosidad, barrera cutánea y equilibrio",
+                    prop: "Vitamina B3 pura (50 mg) que refuerza la barrera lipídica de la piel, unifica el tono y protege las células frente al estrés oxidativo.",
+                    valoresNutricionales: false,
+                    dosisMini: {
+                        rows: [
                             {
                                 ingrediente: "Niacinamida pura",
                                 ingredienteSub: "(Vitamina B3)",
@@ -4827,7 +4942,20 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                                 vrn: "313 % VRN",
                                 dme: "50 mg",
                                 cobertura: "(Cobertura 100%)"
-                            },
+                            }
+                        ]
+                    }
+                },
+                {
+                    n: "D-Biotina",
+                    title: "D-Biotina (Vitamina B7 hidrosoluble)",
+                    tagline: "PIEL, PELO & UÑAS",
+                    bg: "cabello y uñas.jpg",
+                    neg: "Vigor capilar y dureza ungular",
+                    prop: "Vitamina hidrosoluble (1.000 – 1.330 µg) indispensable para estimular la síntesis de queratina, fortaleciendo el cabello y reduciendo la fragilidad de las uñas.",
+                    valoresNutricionales: false,
+                    dosisMini: {
+                        rows: [
                             {
                                 ingrediente: "D-Biotina",
                                 ingredienteSub: "(Vitamina B7 hidrosoluble)",
@@ -4835,7 +4963,20 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                                 vrn: "2.000 – 2.660 % VRN",
                                 dme: "1.000 µg",
                                 cobertura: "(Cobertura 100%)"
-                            },
+                            }
+                        ]
+                    }
+                },
+                {
+                    n: "Silicio",
+                    title: "Silicio biodisponible (ch-OSA)",
+                    tagline: "PIEL, PELO & UÑAS",
+                    bg: "cabello y uñas.jpg",
+                    neg: "Síntesis de colágeno y estructura dérmica",
+                    prop: "Ácido ortosilícico estabilizado con colina (6 mg de Si elemental) de máxima biodisponibilidad para sostener la firmeza dérmica, el calibre capilar y la resistencia ungular.",
+                    valoresNutricionales: false,
+                    dosisMini: {
+                        rows: [
                             {
                                 ingrediente: "Silicio biodisponible",
                                 ingredienteSub: "(ch-OSA · Ácido ortosilícico estabilizado con colina)",
@@ -4845,7 +4986,20 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                                 vrnItalic: true,
                                 dme: "5 – 6 mg",
                                 cobertura: "(Cobertura 100%)"
-                            },
+                            }
+                        ]
+                    }
+                },
+                {
+                    n: "Vitamina B5",
+                    title: "Pro-Vitamina B5 (D-Pantenol / D-Pantotenato cálcico)",
+                    tagline: "PIEL, PELO & UÑAS",
+                    bg: "cabello y uñas.jpg",
+                    neg: "Regeneración epitelial y elasticidad",
+                    prop: "Precursor de coenzima A (25 mg) esencial para la renovación celular de la piel, la hidratación de la fibra capilar y el metabolismo energético.",
+                    valoresNutricionales: false,
+                    dosisMini: {
+                        rows: [
                             {
                                 ingrediente: "Pro-Vitamina B5",
                                 ingredienteSub: "(D-Pantenol / D-Pantotenato cálcico)",
@@ -4854,871 +5008,6 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                                 dme: "6 – 25 mg",
                                 cobertura: "(Cobertura 100%)"
                             }
-                        ]
-                    },
-                    valoresNutricionales: {
-                        title: "VALORES NUTRICIONALES",
-                        headers: ["Valores Nutricionales Medios", "Por pieza (15 g)", "Por 100 g"],
-                        rows: [
-                            { label: "Valor Energético", porPieza: "120 kcal (502 kJ)", por100g: "600 kcal (2.510 kJ)" },
-                            { label: "Grasas Totales", porPieza: "10 g (13% VRN)", por100g: "50 g" },
-                            { label: "— de las cuales Saturadas", porPieza: "6 g (30% VRN)", por100g: "30 g" },
-                            { label: "Hidratos de Carbono", porPieza: "7 g (3% VRN)", por100g: "35 g" },
-                            { label: "— de los cuales Azúcares", porPieza: "6 g (12% VRN)", por100g: "30 g" },
-                            { label: "Fibra Alimentaria", porPieza: "2 g (7% VRN)", por100g: "10 g" },
-                            { label: "Proteínas", porPieza: "1 g", por100g: "5 g" },
-                            { label: "Sal", porPieza: "<0.01 g", por100g: "0.04 g" }
-                        ]
-                    },
-                    pautaTiempos: {
-                        title: "PAUTA Y TIEMPOS DE ACCIÓN",
-                        items: [
-                            "<strong>2 – 4 semanas:</strong> Mayor hidratación, jugosidad y refuerzo de barrera en la piel (Ác. Hialurónico + Niacinamida).",
-                            "<strong>4 – 8 semanas</strong> en dureza de uñas y <strong>8 – 12 semanas</strong> en cabello (por el ciclo biológico de síntesis de queratina y colágeno)."
-                        ]
-                    }
-                },
-                {
-                    n: "Bloom<br>Capilar Mujer",
-                    title: "Bloom Capilar Mujer",
-                    tagline: "BLOOM",
-                    img: "BBB 2.png",
-                    bg: "Pelo y uñas.jpg",
-                    neg: "Anclaje folicular, nutrición y freno a la caída",
-                    prop: "Arquitectura nutracéutica diseñada específicamente para frenar la caída capilar femenina estacional u hormonal y reactivar el crecimiento.",
-                    subActivos: [
-                        { n: "Semilla<br>Calabaza", dosisIndex: 0, title: "Extracto de Semilla de Calabaza 20:1 (Cucurbita pepo)", neg: "Inhibición suave de la 5α-reductasa", prop: "Extracto concentrado (100 mg equiv. a 2.000 mg de semilla) rico en fitoesteroles que equilibran el impacto de andrógenos a nivel folicular en la mujer." },
-                        { n: "Brotes de<br>Guisante", dosisIndex: 1, title: "Extracto de Brotes de Guisante (AnaGain™ Nu)", neg: "Activación de la papila dérmica y fase anágena", prop: "Activo patentado de brotes orgánicos de guisante que estimula la señalización folicular para frenar la caída y reactivar el crecimiento capilar." },
-                        { n: "D-Biotina", dosisIndex: 2, title: "D-Biotina (Vitamina B7 hidrosoluble)", neg: "Vigor capilar y síntesis de queratina", prop: "Vitamina hidrosoluble indispensable para estimular la síntesis de queratina, mejorando de forma notable el grosor, brillo y resistencia del cabello." },
-                        { n: "Silicio", dosisIndex: 3, title: "Silicio biodisponible (ch-OSA)", neg: "Sílice orgánica y elasticidad capilar", prop: "Ácido ortosilícico estabilizado de alta biodisponibilidad que fortalece la matriz de colágeno y aporta resistencia y cuerpo a la fibra capilar." },
-                        { n: "Vitamina B6", dosisIndex: 4, title: "Vitamina B6 (Piridoxal-5-Fosfato, P-5-P)", neg: "Cofactor en el metabolismo de aminoácidos", prop: "Forma biológicamente activa de la vitamina B6 que interviene en la síntesis de cisteína y proteínas estructurales del folículo piloso." },
-                        { n: "Vitamina B9", dosisIndex: 5, title: "Vitamina B9 / Folato (L-Metilfolato activo)", neg: "División celular en la matriz folicular", prop: "Folato metilado directamente biodisponible que apoya la rápida renovación celular del bulbo piloso y la vitalidad de la raíz." },
-                        { n: "Vitamina B12", dosisIndex: 6, title: "Vitamina B12 (Metilcobalamina)", neg: "Oxigenación folicular y metabolismo celular", prop: "Forma activa de la vitamina B12 esencial para la formación de glóbulos rojos y el aporte óptimo de oxígeno y nutrientes al cuero cabelludo." }
-                    ],
-                    dosisActivas: {
-                        title: "DOSIS ACTIVAS",
-                        rows: [
-                            {
-                                ingrediente: "Extracto de Semilla de Calabaza 20:1",
-                                ingredienteSub: "(Cucurbita pepo)",
-                                aporte: "100 mg",
-                                aporteSub: "(equiv. 2.000 mg)",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "100 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Extracto de Brotes de Guisante",
-                                ingredienteSub: "(AnaGain™ Nu)",
-                                aporte: "100 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "100 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "D-Biotina",
-                                ingredienteSub: "(Vitamina B7 hidrosoluble)",
-                                aporte: "1.000 – 1.330 µg",
-                                vrn: "2.000 – 2.660 % VRN",
-                                dme: "1.000 µg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Silicio biodisponible",
-                                ingredienteSub: "(ch-OSA · Ácido ortosilícico estabilizado)",
-                                aporte: "6 mg",
-                                aporteSub: "(Si elemental)",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "5 – 6 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Vitamina B6",
-                                ingredienteSub: "(Piridoxal-5-Fosfato, P-5-P)",
-                                aporte: "5 mg",
-                                vrn: "357 % VRN",
-                                dme: "—"
-                            },
-                            {
-                                ingrediente: "Vitamina B9 / Folato",
-                                ingredienteSub: "(L-Metilfolato activo)",
-                                aporte: "80 µg",
-                                vrn: "40 % VRN",
-                                dme: "—"
-                            },
-                            {
-                                ingrediente: "Vitamina B12",
-                                ingredienteSub: "(Metilcobalamina)",
-                                aporte: "60 µg",
-                                vrn: "2.400 % VRN",
-                                dme: "—"
-                            }
-                        ]
-                    },
-                    valoresNutricionales: {
-                        title: "VALORES NUTRICIONALES",
-                        headers: ["Valores Nutricionales Medios", "Por pieza (15 g)", "Por 100 g"],
-                        rows: [
-                            { label: "Valor Energético", porPieza: "120 kcal (502 kJ)", por100g: "600 kcal (2.510 kJ)" },
-                            { label: "Grasas Totales", porPieza: "10 g (13% VRN)", por100g: "50 g" },
-                            { label: "— de las cuales Saturadas", porPieza: "6 g (30% VRN)", por100g: "30 g" },
-                            { label: "Hidratos de Carbono", porPieza: "7 g (3% VRN)", por100g: "35 g" },
-                            { label: "— de los cuales Azúcares", porPieza: "6 g (12% VRN)", por100g: "30 g" },
-                            { label: "Fibra Alimentaria", porPieza: "2 g (7% VRN)", por100g: "10 g" },
-                            { label: "Proteínas", porPieza: "1 g", por100g: "5 g" },
-                            { label: "Sal", porPieza: "<0.01 g", por100g: "0.04 g" }
-                        ]
-                    },
-                    pautaTiempos: {
-                        title: "PAUTA Y TIEMPOS DE ACCIÓN",
-                        items: [
-                            "<strong>4 – 6 semanas:</strong> Fortalecimiento de uñas y primeros signos de menor rotura de la fibra capilar (Silicio ch-OSA + Biotina).",
-                            "<strong>8 – 12 semanas (3 meses):</strong> Reactivación de la fase de crecimiento del folículo y reducción clara de la caída (<em>AnaGain™ Nu</em> + Semilla de Calabaza)."
-                        ]
-                    }
-                },
-                {
-                    n: "Bloom Menopausia",
-                    title: "Bloom Menopausia",
-                    tagline: "BLOOM",
-                    img: "BBB 3.png",
-                    bg: "respeto.jpg",
-                    neg: "Equilibrio hormonal, serenidad y soporte óseo",
-                    prop: "Sinergia botánica y micronutricional para acompañar la transición hormonal con confort, vitalidad y protección celular.",
-                    subActivos: [
-                        { n: "Cimicífuga", dosisIndex: 0, title: "Extracto de Cimicífuga (Black Cohosh)", neg: "Regulación neurovegetativa y alivio de sofocos", prop: "Extracto estandarizado al 2,5 % en glucósidos triterpénicos que modula la termorregulación hipotalámica, suaviza los cambios de humor y favorece el descanso reparador." },
-                        { n: "Ácido<br>Hialurónico", dosisIndex: 1, title: "Ácido Hialurónico (bajo peso molecular, 5–50 kDa)", neg: "Hidratación profunda de piel y mucosas", prop: "Hialuronato de bajo peso molecular que retiene el agua en la matriz extracelular, combatiendo la sequedad cutánea y mucosa asociada a la transición hormonal." },
-                        { n: "Silicio", dosisIndex: 2, title: "Silicio biodisponible (ch-OSA)", neg: "Soporte estructural de colágeno y densidad ósea", prop: "Ácido ortosilícico estabilizado de alta biodisponibilidad que estimula la síntesis de colágeno dérmico y contribuye al mantenimiento de huesos y tejidos conectivos." },
-                        { n: "Vitamina B6", dosisIndex: 3, title: "Vitamina B6 activa (Piridoxal-5-Fosfato, P-5-P)", neg: "Regulación hormonal y equilibrio anímico", prop: "Forma biológicamente activa de la vitamina B6 que contribuye a regular la actividad hormonal, sintetizar neurotransmisores y reducir el cansancio y la fatiga." },
-                        { n: "Vitamina B9", dosisIndex: 4, title: "Vitamina B9 / Folato (L-Metilfolato activo)", neg: "Función psicológica y renovación celular", prop: "Folato metilado directamente biodisponible que apoya el metabolismo de la homocisteína, la claridad mental y el bienestar celular en esta etapa." },
-                        { n: "Vitamina B12", dosisIndex: 5, title: "Vitamina B12 (Metilcobalamina)", neg: "Energía celular y sistema nervioso", prop: "Forma coenzimática activa de la vitamina B12 indispensable para el metabolismo energético normal, el sistema nervioso y la mitigación de la fatiga." },
-                        { n: "Vitamina C", dosisIndex: 6, title: "Vitamina C (Ascorbato de sodio en cobertura)", neg: "Síntesis de colágeno y protección antioxidante", prop: "Vitamina C no ácida integrada en la cobertura que favorece la formación normal de colágeno en piel y cartílagos y protege las células frente al estrés oxidativo." }
-                    ],
-                    dosisActivas: {
-                        title: "DOSIS ACTIVAS",
-                        rows: [
-                            {
-                                ingrediente: "Extracto de Cimicífuga",
-                                ingredienteSub: "(Black Cohosh · 2,5 % glucósidos triterpénicos)",
-                                aporte: "40 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "40 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Ácido Hialurónico",
-                                ingredienteSub: "(bajo peso molecular, 5–50 kDa)",
-                                aporte: "120 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "120 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Silicio biodisponible",
-                                ingredienteSub: "(ch-OSA · Ácido ortosilícico estabilizado)",
-                                aporte: "6 mg",
-                                aporteSub: "(Si elemental)",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "5 – 6 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Vitamina B6 activa",
-                                ingredienteSub: "(Piridoxal-5-Fosfato, P-5-P)",
-                                aporte: "5 mg",
-                                vrn: "357 % VRN",
-                                dme: "2 – 5 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Vitamina B9 / Folato",
-                                ingredienteSub: "(L-Metilfolato activo)",
-                                aporte: "80 µg",
-                                vrn: "40 % VRN",
-                                dme: "—"
-                            },
-                            {
-                                ingrediente: "Vitamina B12",
-                                ingredienteSub: "(Metilcobalamina)",
-                                aporte: "60 µg",
-                                vrn: "2.400 % VRN",
-                                dme: "—"
-                            },
-                            {
-                                ingrediente: "Vitamina C",
-                                ingredienteSub: "(vía 100 mg de Ascorbato de sodio en cobertura)",
-                                aporte: "~89 mg",
-                                vrn: "111 % VRN",
-                                dme: "—"
-                            }
-                        ]
-                    },
-                    valoresNutricionales: {
-                        title: "VALORES NUTRICIONALES",
-                        headers: ["Valores Nutricionales Medios", "Por pieza (15 g)", "Por 100 g"],
-                        rows: [
-                            { label: "Valor Energético", porPieza: "120 kcal (502 kJ)", por100g: "600 kcal (2.510 kJ)" },
-                            { label: "Grasas Totales", porPieza: "10 g (13% VRN)", por100g: "50 g" },
-                            { label: "— de las cuales Saturadas", porPieza: "6 g (30% VRN)", por100g: "30 g" },
-                            { label: "Hidratos de Carbono", porPieza: "7 g (3% VRN)", por100g: "35 g" },
-                            { label: "— de los cuales Azúcares", porPieza: "6 g (12% VRN)", por100g: "30 g" },
-                            { label: "Fibra Alimentaria", porPieza: "2 g (7% VRN)", por100g: "10 g" },
-                            { label: "Proteínas", porPieza: "1 g", por100g: "5 g" },
-                            { label: "Sal", porPieza: "<0.01 g", por100g: "0.04 g" }
-                        ]
-                    },
-                    pautaTiempos: {
-                        title: "PAUTA Y TIEMPOS DE ACCIÓN",
-                        items: [
-                            "<strong>2 – 4 semanas:</strong> Descenso progresivo en la frecuencia e intensidad de sofocos y sudores nocturnos (Cimicífuga).",
-                            "<strong>8 – 12 semanas:</strong> Máximo control vasomotor y mejora visible en elasticidad e hidratación dérmica (ch-OSA + Ác. Hialurónico)."
-                        ]
-                    }
-                },
-                {
-                    n: "Bloom Regla",
-                    title: "Bloom Regla",
-                    tagline: "BLOOM",
-                    img: "BBB 4.png",
-                    bg: "amazona.jpg",
-                    neg: "Alivio del SPM, equilibrio prostaglándico y bienestar",
-                    prop: "Fórmula reconfortante formulada para calmar los espasmos, reducir la inflamación y sostener un estado de ánimo estable durante el ciclo.",
-                    subActivos: [
-                        { n: "L-Teanina", dosisIndex: 0, title: "L-Teanina pura", neg: "Calma mental y relajación muscular", prop: "Aminoácido puro (200 mg) que promueve ondas cerebrales alfa de calma lúcida, modulando la tensión emocional y física propia de la fase premenstrual." },
-                        { n: "Jengibre", dosisIndex: 1, title: "Extracto concentrado de Jengibre (20 % gingeroles)", neg: "Inhibición de prostaglandinas proinflamatorias", prop: "Extracto altamente estandarizado al 20 % en gingeroles puros (47 mg) para aliviar el dolor espasmódico abdominal, la inflamación pélvica y las náuseas." },
-                        { n: "Azafrán", dosisIndex: 2, title: "Extracto de Azafrán (Crocus sativus concentrado)", neg: "Equilibrio anímico y confort en el síndrome premenstrual", prop: "Extracto concentrado (28 mg) con eficacia clínica en la modulación de serotonina para suavizar la irritabilidad, la fatiga y los cambios de humor cíclicos." },
-                        { n: "Pino Marítimo", dosisIndex: 3, title: "Extracto de Corteza de Pino Marítimo (Oligopin®)", neg: "Microcirculación y reducción de la inflamación cíclica", prop: "Polifenoles de corteza de pino marítimo francés (100 mg) que reducen el estrés oxidativo, mejoran la microcirculación y atenúan los calambres menstruales." },
-                        { n: "Vitamina B6", dosisIndex: 4, title: "Vitamina B6 activa (Piridoxal-5-Fosfato, P-5-P)", neg: "Regulación hormonal y síntesis de neurotransmisores", prop: "Forma biológicamente activa de la vitamina B6 (5 mg) que contribuye a regular la actividad hormonal, reducir la retención y estabilizar el estado de ánimo." }
-                    ],
-                    dosisActivas: {
-                        title: "DOSIS ACTIVAS",
-                        rows: [
-                            {
-                                ingrediente: "L-Teanina pura",
-                                aporte: "200 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "200 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Extracto concentrado de Jengibre",
-                                ingredienteSub: "(20 % gingeroles)",
-                                aporte: "47 mg",
-                                aporteSub: "(gingeroles puros)",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "40 – 50 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Extracto de Azafrán",
-                                ingredienteSub: "(Crocus sativus concentrado)",
-                                aporte: "28 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "15 – 28 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Extracto de Corteza de Pino Marítimo",
-                                ingredienteSub: "(Oligopin®)",
-                                aporte: "100 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "100 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Vitamina B6 activa",
-                                ingredienteSub: "(Piridoxal-5-Fosfato, P-5-P)",
-                                aporte: "5 mg",
-                                vrn: "357 % VRN",
-                                dme: "2 – 5 mg",
-                                cobertura: "(Cobertura 100%)"
-                            }
-                        ]
-                    },
-                    valoresNutricionales: {
-                        title: "VALORES NUTRICIONALES",
-                        headers: ["Valores Nutricionales Medios", "Por pieza (15 g)", "Por 100 g"],
-                        rows: [
-                            { label: "Valor Energético", porPieza: "120 kcal (502 kJ)", por100g: "600 kcal (2.510 kJ)" },
-                            { label: "Grasas Totales", porPieza: "10 g (13% VRN)", por100g: "50 g" },
-                            { label: "— de las cuales Saturadas", porPieza: "6 g (30% VRN)", por100g: "30 g" },
-                            { label: "Hidratos de Carbono", porPieza: "7 g (3% VRN)", por100g: "35 g" },
-                            { label: "— de los cuales Azúcares", porPieza: "6 g (12% VRN)", por100g: "30 g" },
-                            { label: "Fibra Alimentaria", porPieza: "2 g (7% VRN)", por100g: "10 g" },
-                            { label: "Proteínas", porPieza: "1 g", por100g: "5 g" },
-                            { label: "Sal", porPieza: "<0.01 g", por100g: "0.04 g" }
-                        ]
-                    },
-                    pautaTiempos: {
-                        title: "PAUTA Y TIEMPOS DE ACCIÓN",
-                        items: [
-                            "<strong>30 – 60 minutos:</strong> Alivio rápido de espasmos uterinos, inflamación pélvica y nerviosismo en días activos (Jengibre + Oligopin® + L-Teanina).",
-                            "<strong>1 ciclo (4 semanas)</strong> o iniciando la toma <strong>5 – 7 días</strong> antes de la regla para frenar el SPM y la irritabilidad (Azafrán + B6)."
-                        ]
-                    }
-                },
-                {
-                    n: "Bloom Rendimiento",
-                    title: "Bloom Rendimiento",
-                    tagline: "BLOOM",
-                    img: "BBB 5.png",
-                    bg: "Energía.jpg",
-                    neg: "Fuerza limpia, bombeo muscular y foco mental",
-                    prop: "Complejo ergogénico natural sin picos ni bajones, optimizado para elevar el rendimiento físico, la resistencia y la vascularización.",
-                    subActivos: [
-                        { n: "Cafeína", dosisIndex: 0, title: "Cafeína natural pura", neg: "Activación limpia y umbral de potencia", prop: "Cafeína natural (120 mg) que eleva el estado de alerta, reduce la percepción del esfuerzo y optimiza el rendimiento físico y cognitivo." },
-                        { n: "L-Teanina", dosisIndex: 1, title: "L-Teanina pura (ratio sinérgico con cafeína)", neg: "Foco sereno sin nerviosismo ni picos", prop: "Aminoácido puro (200 mg) en proporción sinérgica con la cafeína para sostener una concentración limpia y estable sin taquicardia ni bajones." },
-                        { n: "Rhodiola<br>rosea", dosisIndex: 2, title: "Extracto de Rhodiola rosea (3 % rosavinas, 1 % salidrósido)", neg: "Resistencia adaptogénica y retraso de la fatiga", prop: "Adaptógeno estandarizado (200 mg) que optimiza la respuesta al estrés físico, mejora la resistencia aeróbica y acelera la recuperación." },
-                        { n: "S7®", dosisIndex: 3, title: "S7® (concentrado polifenólico de 7 vegetales)", neg: "Óxido nítrico y vasodilatación muscular", prop: "Complejo patentado de 7 extractos vegetales ricos en polifenoles que estimula la producción endógena de óxido nítrico y mejora la perfusión muscular." },
-                        { n: "N-Acetil<br>L-Tirosina", dosisIndex: 4, title: "N-Acetil L-Tirosina (NALT)", neg: "Síntesis de catecolaminas y empuje mental", prop: "Forma acetilada de L-tirosina (350 mg) precursora directa de dopamina y noradrenalina para sostener la motivación, los reflejos y el foco bajo carga." },
-                        { n: "Vitamina B6", dosisIndex: 5, title: "Vitamina B6 (Piridoxal-5-Fosfato, P-5-P)", neg: "Metabolismo energético y glucógeno muscular", prop: "Forma activa de la vitamina B6 (5 mg) esencial para la obtención de energía a partir de proteínas y glucógeno y la reducción de la fatiga." },
-                        { n: "Vitamina B9", dosisIndex: 6, title: "Vitamina B9 / Folato (L-Metilfolato activo)", neg: "Hematopoyesis y transporte de oxígeno", prop: "Folato metilado activo (80 µg) que apoya la formación normal de células sanguíneas y la eficiencia metabólica durante el esfuerzo." },
-                        { n: "Vitamina B12", dosisIndex: 7, title: "Vitamina B12 (Metilcobalamina)", neg: "Energía celular y función neuromuscular", prop: "Forma activa de la vitamina B12 (60 µg) indispensable para el metabolismo energético normal, la transmisión nerviosa y la recuperación." },
-                        { n: "Vitamina C", dosisIndex: 8, title: "Vitamina C (Palmitato de ascorbilo en cobertura)", neg: "Defensa antioxidante frente al estrés del ejercicio", prop: "Vitamina C liposoluble integrada en cobertura (~85 mg) que protege las células del daño oxidativo inducido por el entrenamiento intenso." }
-                    ],
-                    dosisActivas: {
-                        title: "DOSIS ACTIVAS",
-                        rows: [
-                            {
-                                ingrediente: "Cafeína natural pura",
-                                aporte: "120 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "100 – 120 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "L-Teanina pura",
-                                ingredienteSub: "(ratio sinérgico con cafeína)",
-                                aporte: "200 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "100 – 200 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Extracto de Rhodiola rosea",
-                                ingredienteSub: "(3 % rosavinas, 1 % salidrósido)",
-                                aporte: "200 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "150 – 200 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "S7®",
-                                ingredienteSub: "(concentrado polifenólico de 7 vegetales)",
-                                aporte: "50 – 100 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "50 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "N-Acetil L-Tirosina",
-                                ingredienteSub: "(NALT)",
-                                aporte: "350 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "300 – 350 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Vitamina B6",
-                                ingredienteSub: "(Piridoxal-5-Fosfato, P-5-P)",
-                                aporte: "5 mg",
-                                vrn: "357 % VRN",
-                                dme: "—"
-                            },
-                            {
-                                ingrediente: "Vitamina B9 / Folato",
-                                ingredienteSub: "(L-Metilfolato activo)",
-                                aporte: "80 µg",
-                                vrn: "40 % VRN",
-                                dme: "—"
-                            },
-                            {
-                                ingrediente: "Vitamina B12",
-                                ingredienteSub: "(Metilcobalamina)",
-                                aporte: "60 µg",
-                                vrn: "2.400 % VRN",
-                                dme: "—"
-                            },
-                            {
-                                ingrediente: "Vitamina C",
-                                ingredienteSub: "(vía 200 mg de Palmitato de ascorbilo en cobertura)",
-                                aporte: "~85 mg",
-                                vrn: "106 % VRN",
-                                dme: "—"
-                            }
-                        ]
-                    },
-                    valoresNutricionales: {
-                        title: "VALORES NUTRICIONALES",
-                        headers: ["Valores Nutricionales Medios", "Por pieza (15 g)", "Por 100 g"],
-                        rows: [
-                            { label: "Valor Energético", porPieza: "120 kcal (502 kJ)", por100g: "600 kcal (2.510 kJ)" },
-                            { label: "Grasas Totales", porPieza: "10 g (13% VRN)", por100g: "50 g" },
-                            { label: "— de las cuales Saturadas", porPieza: "6 g (30% VRN)", por100g: "30 g" },
-                            { label: "Hidratos de Carbono", porPieza: "7 g (3% VRN)", por100g: "35 g" },
-                            { label: "— de los cuales Azúcares", porPieza: "6 g (12% VRN)", por100g: "30 g" },
-                            { label: "Fibra Alimentaria", porPieza: "2 g (7% VRN)", por100g: "10 g" },
-                            { label: "Proteínas", porPieza: "1 g", por100g: "5 g" },
-                            { label: "Sal", porPieza: "<0.01 g", por100g: "0.04 g" }
-                        ]
-                    },
-                    pautaTiempos: {
-                        title: "PAUTA Y TIEMPOS DE ACCIÓN",
-                        items: [
-                            "<strong>30 – 45 minutos:</strong> Efecto agudo inmediato (vasodilatación por S7®, foco limpio por Cafeína + L-Teanina + NALT y menor fatiga por <em>Rhodiola</em>).",
-                            "<strong>Toma puntual</strong> (no requiere acumulación previa, aunque el uso continuado mejora la adaptación al esfuerzo)."
-                        ]
-                    }
-                },
-                {
-                    n: "Bloom Relajación",
-                    title: "Bloom Relajación",
-                    tagline: "BLOOM",
-                    img: "BBB 6.png",
-                    bg: "Relajación.jpg",
-                    neg: "Calma lúcida, serenidad y equilibrio emocional",
-                    prop: "Fórmula adaptogénica y relajante para desconectar de la sobreestimulación diaria, modular el estrés y recuperar la serenidad sin somnolencia.",
-                    subActivos: [
-                        { n: "L-Teanina", dosisIndex: 0, title: "L-Teanina pura (micronizada)", neg: "Ondas cerebrales alfa y foco sereno", prop: "Aminoácido puro micronizado (200 mg) que promueve un estado de calma lúcida y serenidad mental frente al estrés diario, sin generar somnolencia." },
-                        { n: "Melisa", dosisIndex: 1, title: "Extracto de Melisa (Cyracos®)", neg: "Modulación del estrés y equilibrio emocional", prop: "Extracto patentado de melisa estandarizado en ácido rosmarínico (300 mg) que contribuye a mantener el bienestar emocional y la relajación diurna." },
-                        { n: "Azafrán", dosisIndex: 2, title: "Extracto de Azafrán (Crocus sativus concentrado)", neg: "Estado de ánimo positivo y serenidad", prop: "Extracto concentrado (28 mg) con eficacia clínica en la modulación de neurotransmisores para aliviar la tensión nerviosa y sostener un ánimo estable." },
-                        { n: "Vitamina B6", dosisIndex: 3, title: "Vitamina B6 activa (Piridoxal-5-Fosfato, P-5-P)", neg: "Sistema nervioso y función psicológica", prop: "Forma biológicamente activa de la vitamina B6 (5 mg) esencial para la síntesis equilibrada de serotonina y GABA y el funcionamiento normal del sistema nervioso." },
-                        { n: "Vitamina C", dosisIndex: 4, title: "Vitamina C (Ascorbato de sodio en cobertura)", neg: "Protección antioxidante y vitalidad serena", prop: "Vitamina C no ácida integrada en cobertura (~89 mg) que protege las células frente al estrés oxidativo y contribuye a la función psicológica normal." }
-                    ],
-                    dosisActivas: {
-                        title: "DOSIS ACTIVAS",
-                        rows: [
-                            {
-                                ingrediente: "L-Teanina pura",
-                                ingredienteSub: "(micronizada)",
-                                aporte: "200 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "200 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Extracto de Melisa",
-                                ingredienteSub: "(Cyracos® · estandarizado en ác. rosmarínico)",
-                                aporte: "300 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "300 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Extracto de Azafrán",
-                                ingredienteSub: "(Crocus sativus concentrado)",
-                                aporte: "28 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "15 – 28 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Vitamina B6 activa",
-                                ingredienteSub: "(Piridoxal-5-Fosfato, P-5-P)",
-                                aporte: "5 mg",
-                                vrn: "357 % VRN",
-                                dme: "2 – 5 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Vitamina C",
-                                ingredienteSub: "(vía 100 mg de Ascorbato de sodio en cobertura)",
-                                aporte: "~89 mg",
-                                vrn: "111 % VRN",
-                                dme: "—"
-                            }
-                        ]
-                    },
-                    valoresNutricionales: {
-                        title: "VALORES NUTRICIONALES",
-                        headers: ["Valores Nutricionales Medios", "Por pieza (15 g)", "Por 100 g"],
-                        rows: [
-                            { label: "Valor Energético", porPieza: "120 kcal (502 kJ)", por100g: "600 kcal (2.510 kJ)" },
-                            { label: "Grasas Totales", porPieza: "10 g (13% VRN)", por100g: "50 g" },
-                            { label: "— de las cuales Saturadas", porPieza: "6 g (30% VRN)", por100g: "30 g" },
-                            { label: "Hidratos de Carbono", porPieza: "7 g (3% VRN)", por100g: "35 g" },
-                            { label: "— de los cuales Azúcares", porPieza: "6 g (12% VRN)", por100g: "30 g" },
-                            { label: "Fibra Alimentaria", porPieza: "2 g (7% VRN)", por100g: "10 g" },
-                            { label: "Proteínas", porPieza: "1 g", por100g: "5 g" },
-                            { label: "Sal", porPieza: "<0.01 g", por100g: "0.04 g" }
-                        ]
-                    },
-                    pautaTiempos: {
-                        title: "PAUTA Y TIEMPOS DE ACCIÓN",
-                        items: [
-                            "<strong>30 – 60 minutos:</strong> Calma mental y reducción del estrés agudo (L-Teanina + Melisa Cyracos®).",
-                            "<strong>2 – 4 semanas:</strong> Estabilización del estado de ánimo y freno al antojo compulsivo de dulce (Azafrán + B6 P-5-P)."
-                        ]
-                    }
-                },
-                {
-                    n: "Bloom<br>Capilar Hombre",
-                    title: "Bloom Capilar Hombre",
-                    tagline: "BLOOM",
-                    img: "BBB 7.png",
-                    bg: "Creatina _ok.jpg",
-                    neg: "Inhibición de DHT, densidad y fortaleza folicular",
-                    prop: "Tratamiento nutracéutico masculino enfocado en combatir la miniaturización folicular androgénica y sostener la densidad del cabello.",
-                    subActivos: [
-                        { n: "Saw Palmetto", dosisIndex: 0, title: "Extracto liposoluble de Saw Palmetto (85–90 % ác. grasos)", neg: "Inhibidor natural de la 5α-reductasa", prop: "Extracto liposoluble altamente estandarizado (320 mg) que bloquea selectivamente la conversión de testosterona en dihidrotestosterona (DHT) para frenar la miniaturización folicular." },
-                        { n: "Ashwagandha", dosisIndex: 1, title: "Extracto de Ashwagandha concentrada (Shoden® / KSM-66®)", neg: "Modulación del cortisol y vitalidad masculina", prop: "Adaptógeno clínico concentrado (120 – 300 mg) que reduce el impacto del estrés oxidativo y el cortisol sobre el ciclo capilar mientras refuerza el vigor diario." },
-                        { n: "Panax<br>ginseng", dosisIndex: 2, title: "Extracto de Panax ginseng (estandarizado en ginsenósidos)", neg: "Microcirculación folicular y energía celular", prop: "Extracto estandarizado en ginsenósidos (125 mg) que estimula la irrigación sanguínea del cuero cabelludo y apoya el tono vital masculino." },
-                        { n: "D-Biotina", dosisIndex: 3, title: "D-Biotina hidrosoluble", neg: "Calibre y densidad de la hebra", prop: "Dosis de alta potencia (2.500 µg) indispensable para estimular la síntesis de queratina y reforzar el grosor y resistencia del cabello." },
-                        { n: "Zinc", dosisIndex: 4, title: "Zinc (Bisglicinato de Zinc)", neg: "Síntesis proteica y equilibrio sebáceo", prop: "Forma quelada de máxima biodisponibilidad (10 mg de Zn elemental) esencial para la división celular del folículo y el mantenimiento normal de cabello y testosterona." },
-                        { n: "Selenio", dosisIndex: 5, title: "Selenio (L-Selenometionina pura)", neg: "Defensa antioxidante y mantenimiento capilar", prop: "Selenio orgánico altamente asimilable (55 – 100 µg) que protege el folículo frente al estrés oxidativo y contribuye al mantenimiento del cabello en condiciones normales." },
-                        { n: "Vitamina C", dosisIndex: 6, title: "Vitamina C (Palmitato de ascorbilo en cobertura)", neg: "Síntesis de colágeno y protección celular", prop: "Vitamina C liposoluble integrada en cobertura (~85 mg) que favorece la formación normal de colágeno en el cuero cabelludo y protege frente al estrés oxidativo." }
-                    ],
-                    dosisActivas: {
-                        title: "DOSIS ACTIVAS",
-                        rows: [
-                            {
-                                ingrediente: "Extracto liposoluble de Saw Palmetto",
-                                ingredienteSub: "(85–90 % ác. grasos)",
-                                aporte: "320 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "320 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Extracto de Ashwagandha concentrada",
-                                ingredienteSub: "(Shoden® / KSM-66®)",
-                                aporte: "120 – 300 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "120 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Extracto de Panax ginseng",
-                                ingredienteSub: "(estandarizado en ginsenósidos)",
-                                aporte: "125 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "100 – 125 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "D-Biotina",
-                                ingredienteSub: "(Vitamina B7 hidrosoluble)",
-                                aporte: "2.500 µg",
-                                vrn: "5.000 % VRN",
-                                dme: "1.000 µg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Zinc",
-                                ingredienteSub: "(Bisglicinato de Zinc)",
-                                aporte: "10 mg",
-                                aporteSub: "(Zn elemental)",
-                                vrn: "100 % VRN",
-                                dme: "10 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Selenio",
-                                ingredienteSub: "(L-Selenometionina pura)",
-                                aporte: "55 – 100 µg",
-                                vrn: "100 – 182 % VRN",
-                                dme: "—"
-                            },
-                            {
-                                ingrediente: "Vitamina C",
-                                ingredienteSub: "(vía 200 mg de Palmitato de ascorbilo en cobertura)",
-                                aporte: "~85 mg",
-                                vrn: "106 % VRN",
-                                dme: "—"
-                            }
-                        ]
-                    },
-                    valoresNutricionales: {
-                        title: "VALORES NUTRICIONALES",
-                        headers: ["Valores Nutricionales Medios", "Por pieza (15 g)", "Por 100 g"],
-                        rows: [
-                            { label: "Valor Energético", porPieza: "120 kcal (502 kJ)", por100g: "600 kcal (2.510 kJ)" },
-                            { label: "Grasas Totales", porPieza: "10 g (13% VRN)", por100g: "50 g" },
-                            { label: "— de las cuales Saturadas", porPieza: "6 g (30% VRN)", por100g: "30 g" },
-                            { label: "Hidratos de Carbono", porPieza: "7 g (3% VRN)", por100g: "35 g" },
-                            { label: "— de los cuales Azúcares", porPieza: "6 g (12% VRN)", por100g: "30 g" },
-                            { label: "Fibra Alimentaria", porPieza: "2 g (7% VRN)", por100g: "10 g" },
-                            { label: "Proteínas", porPieza: "1 g", por100g: "5 g" },
-                            { label: "Sal", porPieza: "<0.01 g", por100g: "0.04 g" }
-                        ]
-                    },
-                    pautaTiempos: {
-                        title: "PAUTA Y TIEMPOS DE ACCIÓN",
-                        items: [
-                            "<strong>1 – 3 semanas:</strong> Mejora en vitalidad física, energía y gestión del estrés (<em>Panax ginseng</em> + Ashwagandha).",
-                            "<strong>8 – 12 semanas (3 meses):</strong> Freno visible de la caída capilar por bloqueo de DHT (<em>Saw Palmetto</em> + Zinc + Biotina + Selenio)."
-                        ]
-                    }
-                },
-                {
-                    n: "Bloom Articulaciones",
-                    title: "Bloom Articulaciones",
-                    tagline: "BLOOM",
-                    img: "BBB 1.png",
-                    bg: "articulaciones.jpg",
-                    neg: "Flexibilidad, regeneración articular y confort biomecánico",
-                    prop: "Arquitectura nutracéutica diseñada para preservar el cartílago, lubricar las articulaciones y mitigar la inflamación y rigidez articular.",
-                    subActivos: [
-                        { n: "Colágeno<br>Tipo II", dosisIndex: 0, title: "Colágeno No Desnaturalizado Tipo II (UC-II®)", neg: "Integridad estructural y regeneración del cartílago", prop: "Proteína nativa no desnaturalizada (40 mg) que actúa por tolerancia oral en las placas de Peyer, frenando la degradación del colágeno en las articulaciones." },
-                        { n: "Boswellia<br>serrata", dosisIndex: 1, title: "Extracto de Boswellia serrata (estandarizado)", neg: "Modulación antiinflamatoria y confort articular", prop: "Extracto botánico estandarizado (200 mg) que inhibe la enzima proinflamatoria 5-LOX, aliviando la rigidez y favoreciendo la movilidad articular." },
-                        { n: "Jengibre", dosisIndex: 2, title: "Extracto de Jengibre (20 % gingeroles)", neg: "Alivio de la inflamación y rigidez articular", prop: "Extracto concentrado al 20 % en gingeroles (50 mg) que modula las vías proinflamatorias articulares y mejora el confort biomecánico diario." },
-                        { n: "Ácido<br>Hialurónico", dosisIndex: 3, title: "Ácido Hialurónico (bajo peso molecular, 5–50 kDa)", neg: "Lubricación y viscosuplementación sinovial", prop: "Ácido hialurónico de bajo peso molecular (120 mg) que contribuye a mantener la hidratación y viscoelasticidad del líquido sinovial como amortiguador natural." },
-                        { n: "Vitamina C", dosisIndex: 4, title: "Palmitato de ascorbilo (Vitamina C liposoluble en cobertura)", neg: "Síntesis normal de colágeno en cartílagos", prop: "Vitamina C liposoluble (200 mg de palmitato de ascorbilo, ~85 mg Vit. C) indispensable para la formación normal de colágeno y el mantenimiento de los cartílagos." }
-                    ],
-                    dosisActivas: {
-                        title: "DOSIS ACTIVAS",
-                        rows: [
-                            {
-                                ingrediente: "Colágeno No Desnaturalizado Tipo II",
-                                ingredienteSub: "(UC-II®)",
-                                aporte: "40 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "40 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Extracto de Boswellia serrata",
-                                ingredienteSub: "(estandarizado)",
-                                aporte: "200 mg",
-                                aporteSub: "(hasta 400 mg)",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "200 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Extracto de Jengibre",
-                                ingredienteSub: "(20 % gingeroles)",
-                                aporte: "50 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "50 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Ácido Hialurónico",
-                                ingredienteSub: "(bajo peso molecular, 5–50 kDa)",
-                                aporte: "120 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "120 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Palmitato de ascorbilo",
-                                ingredienteSub: "(Vitamina C liposoluble en cobertura)",
-                                aporte: "200 mg",
-                                aporteSub: "(~85 mg Vit. C)",
-                                vrn: "106 % VRN",
-                                dme: "80 – 100 mg",
-                                cobertura: "(Cobertura 100%)"
-                            }
-                        ]
-                    },
-                    valoresNutricionales: {
-                        title: "VALORES NUTRICIONALES",
-                        headers: ["Valores Nutricionales Medios", "Por pieza (15 g)", "Por 100 g"],
-                        rows: [
-                            { label: "Valor Energético", porPieza: "120 kcal (502 kJ)", por100g: "600 kcal (2.510 kJ)" },
-                            { label: "Grasas Totales", porPieza: "10 g (13% VRN)", por100g: "50 g" },
-                            { label: "— de las cuales Saturadas", porPieza: "6 g (30% VRN)", por100g: "30 g" },
-                            { label: "Hidratos de Carbono", porPieza: "7 g (3% VRN)", por100g: "35 g" },
-                            { label: "— de los cuales Azúcares", porPieza: "6 g (12% VRN)", por100g: "30 g" },
-                            { label: "Fibra Alimentaria", porPieza: "2 g (7% VRN)", por100g: "10 g" },
-                            { label: "Proteínas", porPieza: "1 g", por100g: "5 g" },
-                            { label: "Sal", porPieza: "<0.01 g", por100g: "0.04 g" }
-                        ]
-                    },
-                    pautaTiempos: {
-                        title: "PAUTA Y TIEMPOS DE ACCIÓN",
-                        items: [
-                            "<strong>5 – 14 días:</strong> Alivio de rigidez y molestia aguda gracias al doble bloqueo 5-LOX / COX-2 (<em>Boswellia</em> + Jengibre).",
-                            "<strong>4 – 12 semanas:</strong> Lubricación sinovial (Ácido Hialurónico) y modulación/regeneración del cartílago (colágeno UC-II®)."
-                        ]
-                    }
-                },
-                {
-                    n: "PequeBloom<br>Defensas",
-                    title: "PequeBloom Defensas",
-                    tagline: "PEQUEBLOOM",
-                    img: "BBB 1.png",
-                    bg: "articulaciones.jpg",
-                    neg: "Refuerzo inmunitario, energía diaria y crecimiento sano",
-                    prop: "Fórmula infantil y juvenil en formato limpio para apoyar el funcionamiento normal del sistema inmunitario, el metabolismo energético y el desarrollo diario.",
-                    subActivos: [
-                        { n: "Vitamina C", dosisIndex: 0, title: "Vitamina C (Palmitato de ascorbilo en cobertura)", neg: "Defensas naturales y protección antioxidante", prop: "Vitamina C liposoluble (~113 mg de vitamina C activa) que contribuye al funcionamiento normal del sistema inmunitario y favorece la absorción de hierro." },
-                        { n: "Zinc", dosisIndex: 1, title: "Zinc (Bisglicinato de Zinc)", neg: "Respuesta inmunitaria y división celular", prop: "Forma quelada suave y altamente biodisponible (4,5 mg de Zn elemental) esencial para la función normal de las defensas y la protección celular." },
-                        { n: "Vitamina B6", dosisIndex: 2, title: "Vitamina B6 (Piridoxal-5-Fosfato, P-5-P)", neg: "Sistema inmunitario y metabolismo energético", prop: "Forma biológicamente activa de la vitamina B6 (1 mg) que apoya el funcionamiento normal del sistema inmunitario y ayuda a disminuir el cansancio." },
-                        { n: "Vitamina B9", dosisIndex: 3, title: "Vitamina B9 / Folato (L-Metilfolato activo)", neg: "Hematopoyesis y defensas en crecimiento", prop: "Folato metilado activo (100 µg) que contribuye al proceso de división celular, la formación normal de células sanguíneas y la función inmunitaria." },
-                        { n: "Vitamina B12", dosisIndex: 4, title: "Vitamina B12 (Metilcobalamina)", neg: "Vitalidad diaria y sistema nervioso", prop: "Forma activa de la vitamina B12 (1,5 µg) indispensable para el metabolismo energético normal, el sistema inmunitario y la formación de glóbulos rojos." },
-                        { n: "Yodo", dosisIndex: 5, title: "Yodo (Yoduro potásico)", neg: "Función cognitiva y crecimiento normal", prop: "Mineral esencial (75 µg) que contribuye al crecimiento normal de los niños, a la función tiroidea normal y al desarrollo cognitivo." }
-                    ],
-                    dosisActivas: {
-                        title: "DOSIS ACTIVAS",
-                        rows: [
-                            {
-                                ingrediente: "Vitamina C",
-                                ingredienteSub: "(vía Palmitato de ascorbilo en cobertura)",
-                                aporte: "~113 mg",
-                                aporteSub: "(Vit. C activa)",
-                                vrn: "141 % VRN",
-                                dme: "40 – 80 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Zinc",
-                                ingredienteSub: "(Bisglicinato de Zinc)",
-                                aporte: "4,5 mg",
-                                aporteSub: "(Zn elemental)",
-                                vrn: "45 % VRN",
-                                dme: "3 – 5 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Vitamina B6",
-                                ingredienteSub: "(Piridoxal-5-Fosfato, P-5-P)",
-                                aporte: "1 mg",
-                                vrn: "71 % VRN",
-                                dme: "—"
-                            },
-                            {
-                                ingrediente: "Vitamina B9 / Folato",
-                                ingredienteSub: "(L-Metilfolato activo)",
-                                aporte: "100 µg",
-                                vrn: "50 % VRN",
-                                dme: "—"
-                            },
-                            {
-                                ingrediente: "Vitamina B12",
-                                ingredienteSub: "(Metilcobalamina)",
-                                aporte: "1,5 µg",
-                                vrn: "60 % VRN",
-                                dme: "—"
-                            },
-                            {
-                                ingrediente: "Yodo",
-                                ingredienteSub: "(Yoduro potásico)",
-                                aporte: "75 µg",
-                                vrn: "50 % VRN",
-                                dme: "—"
-                            }
-                        ]
-                    },
-                    valoresNutricionales: {
-                        title: "VALORES NUTRICIONALES",
-                        headers: ["Valores Nutricionales Medios", "Por pieza (15 g)", "Por 100 g"],
-                        rows: [
-                            { label: "Valor Energético", porPieza: "120 kcal (502 kJ)", por100g: "600 kcal (2.510 kJ)" },
-                            { label: "Grasas Totales", porPieza: "10 g (13% VRN)", por100g: "50 g" },
-                            { label: "— de las cuales Saturadas", porPieza: "6 g (30% VRN)", por100g: "30 g" },
-                            { label: "Hidratos de Carbono", porPieza: "7 g (3% VRN)", por100g: "35 g" },
-                            { label: "— de los cuales Azúcares", porPieza: "6 g (12% VRN)", por100g: "30 g" },
-                            { label: "Fibra Alimentaria", porPieza: "2 g (7% VRN)", por100g: "10 g" },
-                            { label: "Proteínas", porPieza: "1 g", por100g: "5 g" },
-                            { label: "Sal", porPieza: "<0.01 g", por100g: "0.04 g" }
-                        ]
-                    },
-                    pautaTiempos: {
-                        title: "PAUTA Y TIEMPOS DE ACCIÓN",
-                        items: [
-                            "<strong>7 – 14 días:</strong> Saturación tisular y refuerzo de la barrera inmunitaria celular (Vitamina C + Zinc + Vitaminas B).",
-                            "<strong>Uso continuo (4+ semanas):</strong> Protección sostenida durante el curso escolar o cambios de estación."
-                        ]
-                    }
-                },
-                {
-                    n: "PequeBloom<br>Mente &<br>Desarrollo",
-                    title: "PequeBloom Mente & Desarrollo",
-                    tagline: "PEQUEBLOOM",
-                    img: "BBB 1.png",
-                    bg: "articulaciones.jpg",
-                    neg: "Desarrollo cerebral, visión y crecimiento óseo",
-                    prop: "Fórmula liposoluble infantil y juvenil con DHA puro de microalga y vitaminas D3, K2 y E para apoyar la función cerebral, visual y el desarrollo de los huesos.",
-                    subActivos: [
-                        { n: "Omega-3<br>DHA", dosisIndex: 0, title: "Omega-3 DHA puro (aceite de microalga Schizochytrium)", neg: "Función cerebral, memoria y desarrollo visual", prop: "Ácido docosahexaenoico vegetal puro (150 – 250 mg) procedente de microalga Schizochytrium, esencial para mantener el funcionamiento normal del cerebro y la visión." },
-                        { n: "Vitamina D3", dosisIndex: 1, title: "Vitamina D3 (Colecalciferol líquido)", neg: "Crecimiento óseo y sistema inmunitario", prop: "Vitamina D3 líquida de alta absorción (20 µg / 800 UI) necesaria para el crecimiento y desarrollo normales de los huesos en niños y la función inmunitaria." },
-                        { n: "Vitamina K2", dosisIndex: 2, title: "Vitamina K2 (Menaquinona-7, MK-7)", neg: "Fijación del calcio en el hueso", prop: "Menaquinona-7 natural (25 µg) que actúa en sinergia con la vitamina D3 para dirigir el calcio hacia la matriz ósea y favorecer el mantenimiento de los huesos." },
-                        { n: "Vitamina E", dosisIndex: 3, title: "Vitamina E (D-alfa-tocoferol natural)", neg: "Protección antioxidante y estabilidad lipídica", prop: "Tocoferol natural (6 mg) que protege las células y los ácidos grasos omega-3 frente al daño oxidativo, preservando la pureza de la fórmula." }
-                    ],
-                    dosisActivas: {
-                        title: "DOSIS ACTIVAS",
-                        rows: [
-                            {
-                                ingrediente: "Omega-3 DHA puro",
-                                ingredienteSub: "(aceite de microalga Schizochytrium)",
-                                aporte: "150 – 250 mg",
-                                vrn: "Sin VRN establecido",
-                                vrnItalic: true,
-                                dme: "100 – 250 mg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Vitamina D3",
-                                ingredienteSub: "(Colecalciferol líquido)",
-                                aporte: "20 µg",
-                                aporteSub: "(800 UI)",
-                                vrn: "400 % VRN",
-                                dme: "10 – 20 µg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Vitamina K2",
-                                ingredienteSub: "(Menaquinona-7, MK-7)",
-                                aporte: "25 µg",
-                                vrn: "33 % VRN",
-                                dme: "25 µg",
-                                cobertura: "(Cobertura 100%)"
-                            },
-                            {
-                                ingrediente: "Vitamina E",
-                                ingredienteSub: "(D-alfa-tocoferol natural)",
-                                aporte: "6 mg",
-                                vrn: "50 % VRN",
-                                dme: "—"
-                            }
-                        ]
-                    },
-                    valoresNutricionales: {
-                        title: "VALORES NUTRICIONALES",
-                        headers: ["Valores Nutricionales Medios", "Por pieza (15 g)", "Por 100 g"],
-                        rows: [
-                            { label: "Valor Energético", porPieza: "120 kcal (502 kJ)", por100g: "600 kcal (2.510 kJ)" },
-                            { label: "Grasas Totales", porPieza: "10 g (13% VRN)", por100g: "50 g" },
-                            { label: "— de las cuales Saturadas", porPieza: "6 g (30% VRN)", por100g: "30 g" },
-                            { label: "Hidratos de Carbono", porPieza: "7 g (3% VRN)", por100g: "35 g" },
-                            { label: "— de los cuales Azúcares", porPieza: "6 g (12% VRN)", por100g: "30 g" },
-                            { label: "Fibra Alimentaria", porPieza: "2 g (7% VRN)", por100g: "10 g" },
-                            { label: "Proteínas", porPieza: "1 g", por100g: "5 g" },
-                            { label: "Sal", porPieza: "<0.01 g", por100g: "0.04 g" }
-                        ]
-                    },
-                    pautaTiempos: {
-                        title: "PAUTA Y TIEMPOS DE ACCIÓN",
-                        items: [
-                            "<strong>3 – 4 semanas:</strong> Normalización de niveles séricos de Vitamina D3 y mejora del metabolismo energético.",
-                            "<strong>4 – 8 semanas:</strong> Incorporación del Omega-3 DHA a las membranas neuronales y retinianas para soporte cognitivo y visual."
                         ]
                     }
                 }
@@ -6505,6 +5794,8 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
 
                 const defaultImgSrc = galletaFija ? (galletaFija.getAttribute("src") || "BBB.png") : "BBB.png";
                 const defaultImgAlt = galletaFija ? (galletaFija.alt || "Bombon Bloom") : "Bombon Bloom";
+                const defaultBgMatch = cajaBg ? (cajaBg.style.backgroundImage || '').match(/url\(['"]?([^'"]+)['"]?\)/i) : null;
+                const defaultBgUrl = defaultBgMatch ? defaultBgMatch[1] : 'piel negra.jpg';
                 const defaultNeutralHTML = cajaText.innerHTML;
                 const nutritionAccordionEl = Array.from(cajaText.querySelectorAll('.sheet-accordion-item')).find(item => {
                     const hdr = item.querySelector('.sheet-accordion-header');
@@ -6583,11 +5874,19 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                 }
 
                 function getMobileParentAngle(idx) {
+                    if (bbbCategorias.length === 5) {
+                        const angles5 = [158, 124, 90, 56, 22];
+                        return angles5[idx] ?? 90;
+                    }
                     const angles = [162, 102, 122, 78, 18, 38, 58, 142];
                     return angles[idx];
                 }
 
                 function getMobileParentRadius(idx) {
+                    if (bbbCategorias.length === 5) {
+                        const radii5 = [146, 166, 150, 166, 146];
+                        return radii5[idx] ?? 155;
+                    }
                     const radii = [145, 172, 158, 172, 145, 150, 158, 150];
                     return radii[idx];
                 }
@@ -6627,10 +5926,11 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                                 if (line) line.style.opacity = String(op * 0.45);
                             }
                         } else if (isSel) {
+                            const hasChildren = !!(bbbCategorias[idx] && bbbCategorias[idx].subActivos && bbbCategorias[idx].subActivos.length);
                             nodo.style.opacity = '1';
                             nodo.style.scale = '1.08';
                             nodo.style.pointerEvents = 'auto';
-                            if (line) line.style.opacity = childrenVisible ? '0' : '0.85';
+                            if (line) line.style.opacity = (childrenVisible && hasChildren) ? '0' : '0.85';
                         } else {
                             nodo.style.opacity = '0';
                             nodo.style.pointerEvents = 'none';
@@ -6948,12 +6248,16 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                             ? renderValoresNutricionalesAccordion(a.valoresNutricionales)
                             : (defaultNutritionAccordionHTML || ''));
                     const pautaHTML = a.pautaTiempos ? renderPautaTiemposAccordion(a.pautaTiempos) : '';
+                    const miniDosisHTML = (a.dosisMini && Array.isArray(a.dosisMini.rows) && a.dosisMini.rows.length)
+                        ? `<div class="sheet-dosis-mini">${renderDosisTableHTML(a.dosisMini.rows, a.dosisMini.aporteHeader)}</div>`
+                        : '';
                     const accordionsHTML = (dosisHTML || nutritionHTML || pautaHTML) ? `<div style="margin-top: 18px;">${dosisHTML}${nutritionHTML}${pautaHTML}</div>` : '';
                     const newHTML = `
                         <div class="tagline" style="font-family:'Lexend',sans-serif;font-size:10.5px;font-weight:300;letter-spacing:2.5px;text-transform:uppercase;color:rgba(0,0,0,0.45);margin-bottom:8px;display:block;">${productPretitle}</div>
                         <h3 class="variety-title" style="margin-bottom: 20px; line-height: 1.2;">${formatConceptHeading(cleanTitle)}</h3>
                         ${a.neg ? `<p class="hero-value-prop-neg">${bindAtomicConcepts(a.neg, true)}</p>` : ''}
                         <div class="hero-value-prop">${bindAtomicConcepts(a.prop || '', true)}</div>
+                        ${miniDosisHTML}
                         ${accordionsHTML}
                     `;
                     transitionCajaText(newHTML);
@@ -7077,7 +6381,7 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                     }
 
                     // Resetear el fondo a neutral con desvanecimiento suave
-                    transitionBg('piel negra.jpg');
+                    transitionBg(defaultBgUrl);
 
                     transitionCajaText(defaultNeutralHTML);
                     renderRueda();
@@ -7181,8 +6485,9 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                         line.style.transform = `rotate(${gradosPadre}deg)`;
                         line.style.width = `${actualParentRadio}px`;
                         if (isSelected) {
+                            const hasChildren = !!(a.subActivos && a.subActivos.length);
                             line.style.background = 'linear-gradient(90deg, transparent 40%, rgba(193, 155, 118, 0.25) 42%, rgba(193, 155, 118, 0.95) 95%, transparent 100%)';
-                            line.style.opacity = childrenVisible ? '0' : '1';
+                            line.style.opacity = (childrenVisible && hasChildren) ? '0' : '1';
                         } else {
                             line.style.background = 'linear-gradient(90deg, transparent 55%, rgba(255, 255, 255, 0.05) 58%, rgba(255, 255, 255, 0.15) 95%, transparent 100%)';
                             line.style.opacity = isNeutral ? '0.75' : '0';
@@ -7262,10 +6567,11 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                                     if (line) line.style.opacity = String(op * 0.45);
                                 }
                             } else if (isSelected) {
+                                const hasChildren = !!(a.subActivos && a.subActivos.length);
                                 nodo.style.opacity = '1';
                                 nodo.style.scale = '1.08';
                                 nodo.style.pointerEvents = 'auto';
-                                if (line) line.style.opacity = childrenVisible ? '0' : '0.85';
+                                if (line) line.style.opacity = (childrenVisible && hasChildren) ? '0' : '0.85';
                             } else {
                                 nodo.style.opacity = '0';
                                 nodo.style.pointerEvents = 'none';
@@ -7277,7 +6583,8 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                             nodo.style.pointerEvents = isNeutral || isSelected ? 'auto' : 'none';
                             nodo.style.scale = isNeutral ? '1' : (isSelected ? '1.08' : '0.88');
                             if (line) {
-                                line.style.opacity = isNeutral ? '0.75' : (isSelected ? (childrenVisible ? '0' : '0.85') : '0');
+                                const hasChildren = !!(a.subActivos && a.subActivos.length);
+                                line.style.opacity = isNeutral ? '0.75' : (isSelected ? ((childrenVisible && hasChildren) ? '0' : '0.85') : '0');
                             }
                         }
 
@@ -8237,7 +7544,7 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
            Planos cercanos, texturas y galerías de producto (Fotos y Vídeos)
            ========================================================================= -->
         <!-- [INICIO EL SABOR: DOXA (TRUFAS PURAS)] -->
-        <section id="sabor-doxa" class="coleccion-section product-sabor" data-product="doxa" data-visible="on">
+        <section id="sabor-doxa" class="coleccion-section product-sabor" data-product="doxa" data-visible="off">
             <div class="container animate-appear">
                 <div class="sabor-section-header" style="text-align: center; margin-bottom: 60px;">
                     <h2 class="section-title">EL LADO GOLOSO</h2>
@@ -8497,15 +7804,15 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
             </div>
         </section>
 
-        <!-- [INICIO EL SABOR: BOMBÓN BLOOM] -->
+        <!-- [INICIO EL SABOR: BOMBÓN BLOOM — PIEL, PELO & UÑAS] -->
         <section id="sabor-bbb" class="coleccion-section product-sabor active-product-sabor" data-product="bbb"
             data-visible="on">
             <div class="container animate-appear">
                 <div class="sabor-section-header" style="text-align: center; margin-bottom: 60px;">
                     <h2 class="section-title">EL LADO HEDONISTA</h2>
                     <p class="section-lead-text" style="max-width: 600px;">
-                        Gelée de frutos rojos o crema de avellana sosteniendo la fórmula.</br>
-                        Una cobertura de chocolate negro 80 % que rompe en seco al morderla.</br>
+                        Gelée de frutos rojos sosteniendo la fórmula.<br>
+                        Una cobertura de chocolate negro 80 % que rompe en seco al morderla.<br>
                         Y cero rastro de lo que ocurre por dentro.</p>
                 </div>
                 <div class="product-info-grid">
@@ -8517,48 +7824,15 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                                     class="placer-cookie-img"
                                     style="width: 100%; max-width: 480px; height: auto; filter: drop-shadow(0px 20px 30px rgba(0,0,0,0.3)); border-radius: 0;">
                             </div>
-                            <div class="sabor-variants-strip" id="sabor-variants-bbb">
-                                <button type="button" class="sabor-variant-thumb active"
-                                    onclick="switchSaborVariant('bbb', 0)"
-                                    title="GELÉE DE FRUTOS ROJOS & CHOCOLATE NEGRO 80%">
-                                    <img src="BBB_Gelée+chocoNegro.png" alt="Gelée de frutos rojos y chocolate negro">
-                                    <span class="sabor-variant-name">Frutos rojos · negro</span>
-                                </button>
-                                <button type="button" class="sabor-variant-thumb"
-                                    onclick="switchSaborVariant('bbb', 1)"
-                                    title="GELÉE DE FRESA Y CÍTRICOS & COBERTURA MARFIL">
-                                    <img src="BBB_Gelée+chocoBlanco.png" alt="Gelée de fresa y cítricos con cobertura marfil">
-                                    <span class="sabor-variant-name">Fresa cítrica · marfil</span>
-                                </button>
-                                <button type="button" class="sabor-variant-thumb"
-                                    onclick="switchSaborVariant('bbb', 2)"
-                                    title="CREMA DE AVELLANA & CHOCOLATE NEGRO 80%">
-                                    <img src="BBB_Crema+chocoNegro.png" alt="Crema de avellana con chocolate negro">
-                                    <span class="sabor-variant-name">Avellana · negro</span>
-                                </button>
-                                <button type="button" class="sabor-variant-thumb"
-                                    onclick="switchSaborVariant('bbb', 3)"
-                                    title="GELÉE DE FRESA & COBERTURA DE AVENA Y ALGARROBA (con leche)">
-                                    <img src="BBB_Gelée+chocoLeche.png" alt="Gelée de fresa con cobertura de avena y algarroba">
-                                    <span class="sabor-variant-name">Fresa · con leche</span>
-                                </button>
-                                <button type="button" class="sabor-variant-thumb"
-                                    onclick="switchSaborVariant('bbb', 4)"
-                                    title="CREMA DE AVELLANA & COBERTURA AVENA Y ALGARROBA">
-                                    <img src="BBB_Crema+chocoLeche.png" alt="Crema de avellana con cobertura de avena y algarroba">
-                                    <span class="sabor-variant-name">Avellana · con leche</span>
-                                </button>
-                            </div>
                         </div>
                     </div>
                     <div class="column-text" style="flex: 1; display: flex; flex-direction: column;">
-                        <h3 class="variety-title" id="sabor-title-bbb" style="margin-bottom: 25px;">01 · GELÉE DE&nbsp;FRUTOS&nbsp;ROJOS &amp; CHOCOLATE&nbsp;NEGRO&nbsp;80&nbsp;%</h3>
+                        <h3 class="variety-title" id="sabor-title-bbb" style="margin-bottom: 25px;">GELÉE DE&nbsp;FRUTOS&nbsp;ROJOS &amp; CHOCOLATE&nbsp;NEGRO&nbsp;80&nbsp;%</h3>
                         <div class="variety-desc" id="sabor-desc-bbb" style="margin-bottom: 25px; line-height: 1.6;">
                             Una camisa fina de cacao al 80 % que quiebra en seco para abrir paso a un corazón ácido,
                             limpio y elástico de fruta natural. Diseñada como matriz acuosa de rápida liberación para
-                            activos hidrosolubles y extractos botánicos que exigen precisión sin pesadez.<br><br>
-                            Fórmulas en ésta base:<br><span class="sabor-formula-names">Articulaciones · Menopausia · Piel,
-                            Pelo y Uñas<br>Rendimiento · Regla · Capilar Mujer.</span>
+                            activos hidrosolubles y extractos que exigen precisión sin pesadez.<br><br>
+                            Fórmula en ésta base:<br><span class="sabor-formula-names">Bloom Piel, Pelo &amp; Uñas.</span>
                         </div>
 
                         <div class="sheet-accordion-item">
@@ -8581,13 +7855,12 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                             </button>
                             <div class="sheet-accordion-body">
                                 <div class="sheet-accordion-body-inner">
-                                    <p style="margin:0 0 10px 0;"><strong>Ingredientes:</strong> Chocolate belga 70%
-                                        (pasta de cacao, manteca de cacao), pasta pura de pistacho de Bronte 35%,
-                                        péptidos bioactivos de colágeno marino hidrolizado, ácido hialurónico vegetal,
-                                        coenzima Q10, tocoferol (vitamina E natural).</p>
+                                    <p style="margin:0 0 10px 0;"><strong>Ingredientes:</strong> Cobertura de chocolate negro 80 %
+                                        (pasta de cacao, manteca de cacao), gelée natural de frutos rojos, ácido hialurónico
+                                        de bajo peso molecular, niacinamida pura (vitamina B3), D-biotina, silicio biodisponible
+                                        (ch-OSA) y pro-vitamina B5.</p>
                                     <p style="margin:0 0 14px 0; font-size: 13px; color: rgba(60,51,42,0.8);">Sin
-                                        gluten, sin
-                                        azúcares refinados, formulado con biodisponibilidad verificada.</p>
+                                        gluten, sin azúcares refinados, formulado con biodisponibilidad verificada.</p>
                                 </div>
                             </div>
                         </div>
@@ -8599,10 +7872,10 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                             </button>
                             <div class="sheet-accordion-body">
                                 <div class="sheet-accordion-body-inner">
-                                    <p style="margin:0 0 10px 0;"><strong>Contiene:</strong> Pescado (colágeno marino) y
-                                        frutos de cáscara (pistacho).</p>
+                                    <p style="margin:0 0 10px 0;"><strong>Alérgenos:</strong> Elaborado en obrador con
+                                        ingredientes naturalmente libres de gluten.</p>
                                     <p style="margin:0; font-size: 13px; color: rgba(60,51,42,0.8);">Puede contener
-                                        trazas de leche y soja.</p>
+                                        trazas de frutos de cáscara, leche y soja.</p>
                                 </div>
                             </div>
                         </div>
@@ -8611,7 +7884,7 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                         <div class="sabor-cta-wrapper" style="margin-top: 40px; padding-top: 10px;">
                             <a href="#la-coleccion" onclick="goToReservasProduct('bbb', event)"
                                 class="btn-reserva-rueda">
-                                RESERVA TU CAJA
+                                HAZ TU RESERVA
                                 <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
                                     viewBox="0 0 24 24" style="margin-left: 10px;">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -11130,26 +10403,25 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
         </style>
 
         <!-- =========================================================================
-           [INICIO SECCIÓN 6] RESERVAS / TIENDA DE PRODUCTOS
+           [INICIO SECCIÓN 6] HAZ TU RESERVA (LANDING I+D · PIEL, PELO & UÑAS)
            ========================================================================= -->
         <section id="la-coleccion" class="alma-section" style="position: relative;">
             <a id="el-alma" style="position: absolute; top: 0; pointer-events: none;"></a>
             <a id="reserva" style="position: absolute; top: 0; pointer-events: none;"></a>
             <div class="container animate-appear">
-                <!-- [EDITABLE] Título principal de la sección: "RESERVAS" -->
+                <!-- [EDITABLE] Título principal de la sección: "HAZ TU RESERVA" -->
                 <div style="text-align: center; margin-bottom: 32px;">
                     <h2 class="section-title" style="color: var(--text-dark); margin-bottom: clamp(24px, 4vw, 45px);">
-                        RESERVAS
+                        HAZ TU RESERVA
                     </h2>
 
                     <div class="section-lead-text"
                         style="max-width: 660px; margin: 0 auto; color: var(--text-dark, #3C332A); line-height: 1.9;">
                         <p style="margin-bottom: 24px;">
-                            Estás ante el primer lanzamiento de los<br class="desktop-only">
-                            productos <span style="white-space: nowrap;">Estado del Arte</span>, por tanto los primeros<br class="desktop-only">
-                            lotes van a ser en número muy reducido.<br>
-                            Debes hacer una reserva para asegurarte tu plaza<br class="desktop-only">
-                            y recibir las primeras unidades por vía preferente.
+                            Estás ante el primer desarrollo (I+D) de<br class="desktop-only">
+                            <span style="white-space: nowrap;">Estado del Arte</span>: nuestro bombón nutricosmético
+                            <strong>Bloom Piel, Pelo &amp; Uñas</strong>.<br>
+                            Los primeros lotes de obrador serán en número muy reducido.
                         </p>
 
                         <p style="margin-bottom: 24px;">
@@ -11158,22 +10430,18 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
 
                         <p style="margin-bottom: 24px;">
                             <strong>Paso 1: RESERVA TU PLAZA</strong><br>
-                            Haces tu reserva de los productos que hayas seleccionado<br class="desktop-only">
-                            y activas el botón &ldquo;RESERVAR ÉSTE PEDIDO&rdquo;.<br>
-                            No tienes que pagar nada en éste punto.
+                            Registra tu reserva preferente sin compromiso ni pago previo.<br class="desktop-only">
+                            No tienes que abonar nada en este punto.
                         </p>
 
                         <p style="margin-bottom: 28px;">
-                            <strong>Paso 2: AVISO Y PAGO FORMAL</strong><br>
-                            Cuando estemos listos para elaborar tus productos, te avisaremos<br
-                                class="desktop-only">
-                            por correo y por mensaje al móvil.<br>
-                            En ese momento es cuando ya puedes rellenar la ficha con todos tus datos y realizar el pago
-                            para formalizar el pedido.
+                            <strong>Paso 2: AVISO PRIORITARIO DE LANZAMIENTO</strong><br>
+                            Cuando estemos listos para elaborar el primer lote,<br class="desktop-only">
+                            te avisaremos de forma preferente por correo o teléfono.
                         </p>
 
                         <p id="reservasSeleccionaCajas" style="margin-top: clamp(52px, 6vw, 72px); margin-bottom: 0; font-weight: 500; letter-spacing: 0.5px;">
-                            Selecciona tus cajas:
+                            Reserva preferente · Piel, Pelo &amp; Uñas:
                         </p>
                     </div>
                 </div>
@@ -11254,304 +10522,143 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                      ========================================================================= -->
                 <div class="product-sheet-container">
 
-                    <!-- TÍTULO DINÁMICO DEL PRODUCTO ANTES DEL CARRUSEL DE FOTOS (ESTILO BÉSAME CHOCO: MAYÚSCULAS) -->
+                    <!-- TÍTULO DINÁMICO DEL PRODUCTO ANTES DEL CARRUSEL DE FOTOS -->
                     <div class="product-carousel-title" id="productCarouselTitle">
-                        CAJA <strong>PISTACHO</strong> <span class="format-pieces-sub">PELA &amp; PALO (10 UDS)</span>
+                        ESTUCHE <strong>PIEL, PELO &amp; UÑAS</strong> <span class="format-pieces-sub">(10 UDS)</span>
                     </div>
 
                     <!-- SLIDER PROTAGONISTA A TODO LO ANCHO (SCROLL CON EL DEDO, SIN FLECHAS) -->
                     <div class="product-slider-wrapper">
                         <!-- Carrusel swipeable nativo (deslizable con el dedo) -->
                         <div class="product-gallery-slider" id="productGallerySlider">
-                            <!-- Slide 0: Pistacho (por defecto) -->
-                            <div class="product-slide-item" data-index="0" data-format="pist">
-                                <img src="BBB 1.png" alt="Caja Bombón Bloom Pistacho — 10 piezas (150 g)">
+                            <!-- Slide 0: Pieza entera -->
+                            <div class="product-slide-item" data-index="0" data-format="piel-pelo-unas">
+                                <img src="BBB 1.png" alt="Bombón Bloom Piel, Pelo y Uñas — Pieza entera">
                             </div>
-                            <!-- Slide 1: Maracuyá -->
-                            <div class="product-slide-item" data-index="1" data-format="maracuya">
-                                <img src="BBB 2.png" alt="Caja Bombón Bloom Maracuyá — 10 piezas (150 g)"
+                            <!-- Slide 1: Detalle corte interior -->
+                            <div class="product-slide-item" data-index="1" data-format="piel-pelo-unas">
+                                <img src="BBB_Gelée+chocoNegro.png" alt="Bombón Bloom Piel, Pelo y Uñas — Corte interior"
                                     loading="lazy">
-                            </div>
-                            <!-- Slide 2: Colección -->
-                            <div class="product-slide-item" data-index="2" data-format="coleccion">
-                                <img src="BBB 3.png" alt="Caja Bombón Bloom Colección Completa (150 g)" loading="lazy">
                             </div>
                         </div>
 
                         <!-- Miniaturas flotantes (SIN MARCOS NI CAJA BLANCA) -->
                         <div class="product-thumbs-strip" id="productThumbsStrip">
-                            <button type="button" class="product-thumb-btn active" data-index="0" data-format="pist"
-                                title="Caja Bombón Bloom Pistacho — 10 piezas (150 g)">
-                                <img src="BBB 1.png" alt="BLOOM PISTACHO">
+                            <button type="button" class="product-thumb-btn active" data-index="0"
+                                title="Bombón Bloom Piel, Pelo &amp; Uñas — Pieza entera">
+                                <img src="BBB 1.png" alt="BLOOM PIEL, PELO Y UÑAS">
                             </button>
-                            <button type="button" class="product-thumb-btn" data-index="1" data-format="maracuya"
-                                title="Caja Bombón Bloom Maracuyá — 10 piezas (150 g)">
-                                <img src="BBB 2.png" alt="BLOOM MARACUYÁ">
-                            </button>
-                            <button type="button" class="product-thumb-btn" data-index="2" data-format="coleccion"
-                                title="Caja Bombón Bloom Colección Completa (150 g)">
-                                <img src="BBB 3.png" alt="BLOOM COLECCIÓN">
+                            <button type="button" class="product-thumb-btn" data-index="1"
+                                title="Bombón Bloom Piel, Pelo &amp; Uñas — Corte interior">
+                                <img src="BBB_Gelée+chocoNegro.png" alt="CORTE INTERIOR">
                             </button>
                         </div>
                     </div>
 
-                    <!-- CAJA DE COMPRA Y DETALLES (SIN MARCO BLANCO: LETRAS DIRECTAS SOBRE EL FONDO) -->
+                    <!-- CAJA DE RESERVA I+D (SIN COMPRA NI PRECIOS) -->
                     <div class="product-buy-box">
-                        <div class="product-pretitle" id="productPretitle">Repostería Nutricosmética Bioactiva</div>
-                        <h3 class="product-main-title" id="productMainTitle">Caja Bombón Bloom Pistacho — 10 piezas (150
-                            g)
-                        </h3>
+                        <div class="product-pretitle" id="productPretitle">En desarrollo (I+D) &nbsp;·&nbsp; Próximo lanzamiento</div>
+                        <h3 class="product-main-title" id="productMainTitle">Bombón Bloom Piel, Pelo &amp; Uñas — 10 piezas (150 g)</h3>
 
-                        <!-- =========================================================================
-                             SISTEMA ON / OFF DE VALORACIONES (ESTRELLAS):
-                             -------------------------------------------------------------------------
-                             Para MOSTRAR las valoraciones (ON):  cambia data-visible="off" a data-visible="on"
-                             Para OCULTAR las valoraciones (OFF): cambia data-visible="on" a data-visible="off"
-                             (Actualmente: OFF / Oculto a petición del cliente)
-                             ========================================================================= -->
                         <div class="product-rating-row" id="productRatingRow" data-visible="off">
                             <span class="product-stars">★★★★★</span>
                             <span class="product-rating-text">4.9 / 5 &nbsp;·&nbsp; 56 valoraciones verificadas</span>
                         </div>
 
                         <p class="product-short-desc" id="productShortDesc">
-                            Bombones nutricosméticos de alta biodisponibilidad formulados para nutrir desde el interior.
-                            Arquitectura de capas activas protegidas por una cobertura crujiente de chocolate belga puro
-                            y cacao fino.
+                            Bombón nutricosmético de alta biodisponibilidad formulado con Ácido Hialurónico (120 mg),
+                            Niacinamida (50 mg), D-Biotina (1.000–1.330 µg), Silicio ch-OSA (6 mg) y Pro-Vitamina B5 (25 mg)
+                            en gelée natural de frutos rojos y cobertura de chocolate negro 80 %.
                         </p>
 
-                        <!-- SELECTOR DE FORMATOS DISPONIBLES (ENTRE DESCRIPCIÓN Y PRECIO) -->
-                        <div class="product-formats-top">
-                            <div class="product-formats-top-label">Formatos disponibles:</div>
-                            <div class="product-formats-top-grid" id="productFormatsTopGrid">
-                                <!-- Formato 1: Pistacho -->
-                                <button type="button" class="product-format-option active" data-key="pist">
-                                    <span class="format-opt-title">Caja</span>
-                                    <span class="format-opt-sub">Pistacho</span>
-                                </button>
-
-                                <!-- Formato 2: Maracuyá -->
-                                <button type="button" class="product-format-option" data-key="maracuya">
-                                    <span class="format-opt-title">Caja</span>
-                                    <span class="format-opt-sub">Maracuyá</span>
-                                </button>
-
-                                <!-- Formato 3: Colección -->
-                                <button type="button" class="product-format-option" data-key="coleccion">
-                                    <span class="format-opt-title">Caja</span>
-                                    <span class="format-opt-sub">Colección</span>
-                                </button>
-                            </div>
+                        <!-- Ocultos en landing I+D: selector multi-formato, precio, cesta y regalo -->
+                        <div class="product-formats-top" style="display: none !important;">
+                            <div class="product-formats-top-grid" id="productFormatsTopGrid"></div>
                         </div>
 
-                        <!-- PRECIO DINÁMICO -->
-                        <div class="product-price-row">
-                            <span class="product-main-price" id="productDisplayPrice">120,00 €</span>
-                            <span class="product-price-kilo" id="productDisplayKilo">800,00 € / kg · Peso: 150 g</span>
-                        </div>
-
-                        <!-- ACCIONES: STEPPER DE CANTIDAD + BOTÓN RESERVA/COMPRA -->
-                        <div class="product-actions-row">
-                            <div class="product-qty-stepper">
-                                <button type="button" class="qty-btn" id="qtyMinusBtn"
-                                    aria-label="Reducir cantidad">−</button>
-                                <input type="text" class="qty-input" id="productQtyInput" value="1" readonly>
-                                <button type="button" class="qty-btn" id="qtyPlusBtn"
-                                    aria-label="Aumentar cantidad">+</button>
-                            </div>
-                            <button type="button" class="btn-add-cart" id="btnAddToCart">
-                                <span>Añadir a la Cesta — 120,00 €</span>
+                        <div class="checkout-btn-wrap" style="text-align: center; margin-top: 34px;">
+                            <button type="button" class="btn-checkout-link" id="btnToggleIdReserva"
+                                onclick="toggleIdReservaPanel(event)">
+                                HAZ TU RESERVA &rarr;
                             </button>
                         </div>
 
-                        <!-- FEEDBACK DE ADICIÓN AL PEDIDO -->
-                        <div class="product-cart-feedback" id="productCartFeedback" style="display: none;">
-                            SE HA AÑADIDO A TU PEDIDO <span id="cartFeedbackQty">1</span> CAJA DE "<span
-                                id="cartFeedbackProduct">BLOOM PISTACHO</span>"
-                        </div>
-
-                        <!-- [EDITABLE] Tarjeta de Regalo / Envío a un tercero -->
-                        <div class="gift-container-box">
-                            <div class="gift-header-title">
-                                <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"
-                                    style="color: #3C332A; flex-shrink: 0;">
-                                    <path
-                                        d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.65-.5-.65C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1h-2.22l.85-1.14c.26-.36.69-.86 1.37-.86zM9 4c.68 0 1.11.5 1.37.86L11.22 6H9c-.55 0-1-.45-1-1s.45-1 1-1zm11 15H4V8h7v13h2V8h7v11z" />
-                                </svg>
-                                <!-- [EDITABLE] Título de la opción regalo: "¿QUIERES ENVIAR BOMBÓN BLOOMS COMO REGALO?" -->
-                                <span id="giftHeaderTitleText">¿QUIERES ENVIAR BOMBÓN BLOOMS COMO REGALO?</span>
-                            </div>
-                            <p class="gift-header-desc">
-                                Sorprende a alguien especial. Añade uno o varios destinatarios en este mismo pedido con
-                                su propia dirección y dedicatoria personalizada.
-                            </p>
-                            <!-- [EDITABLE] Botón activación regalo: "SÍ, QUIERO REGALAR BOMBÓN BLOOMS" -->
-                            <button type="button" class="btn-gift-trigger" id="btnGiftRegalo">
-                                SÍ, QUIERO REGALAR BOMBÓN BLOOMS
-                            </button>
-
-                            <!-- LISTA DE REGALOS AÑADIDOS -->
-                            <div class="reservas-gifts-list" id="reservasGiftsList"></div>
-
-                            <!-- PESTAÑA / PANEL DE REGALO DESPLEGABLE -->
-                            <div class="reservas-gift-panel" id="reservasGiftPanel" style="display: none;">
-                                <div class="card-gift-header">
-                                    <div class="card-gift-title">
-                                        <img src="Icono regalo.png" alt="" class="card-gift-header-icon">
-                                        <span id="reservasGiftPanelTitle">ENVIAR DOXA COMO REGALO</span>
-                                    </div>
-                                    <button type="button" class="card-gift-close-btn"
-                                        onclick="closeReservasGiftPanel(event)" title="Cerrar">&times;</button>
+                        <!-- PANEL / FORMULARIO DE RESERVA PREFERENTE I+D (SIN COBRO NI COMPRA) -->
+                        <div class="reservas-gift-panel" id="idReservaPanel" style="display: none; margin-top: 28px; text-align: left;">
+                            <div class="card-gift-header">
+                                <div class="card-gift-title">
+                                    <span>SOLICITUD DE RESERVA PREFERENTE · I+D</span>
                                 </div>
-                                <div class="card-gift-quote">
-                                    &ldquo;Un regalo está en camino hacia tí... Te hemos enviado un correo y SMS con el
-                                    enlace de seguimiento en tiempo real. Si algo se dificultase para entregártelo
-                                    podrían llamarte.<br>
-                                    Espero que sea de tu agrado. Alguien te aprecia mucho...&rdquo;
+                                <button type="button" class="card-gift-close-btn"
+                                    onclick="toggleIdReservaPanel(event, false)" title="Cerrar">&times;</button>
+                            </div>
+                            <div class="card-gift-quote">
+                                Déjanos tus datos para reservar plaza preferente en el primer lote de
+                                <strong>Bombón Bloom Piel, Pelo &amp; Uñas</strong> (sin pago ni compromiso en esta fase).
+                            </div>
+                            <form class="card-gift-form" id="idReservaForm" name="reserva-id-piel-pelo-unas" method="POST"
+                                data-netlify="true" onsubmit="submitIdReserva(event)">
+                                <input type="hidden" name="form-name" value="reserva-id-piel-pelo-unas">
+                                <input type="hidden" name="producto" value="Bombón Bloom Piel, Pelo & Uñas (10 piezas · 150 g)">
+
+                                <div class="card-gift-grid-2-1">
+                                    <div class="card-gift-field">
+                                        <label class="card-gift-label" for="idResName">NOMBRE Y APELLIDOS *</label>
+                                        <input class="card-gift-input" type="text" id="idResName" name="nombre"
+                                            placeholder="Tu nombre completo" required>
+                                    </div>
+                                    <div class="card-gift-field">
+                                        <label class="card-gift-label" for="idResQty">CAJAS ESTIMADAS</label>
+                                        <input class="card-gift-input" type="number" id="idResQty" name="cajas" min="1"
+                                            max="50" value="1" required>
+                                    </div>
                                 </div>
-                                <form class="card-gift-form" id="reservasGiftForm" onsubmit="submitReservasGift(event)">
-                                    <div class="card-gift-grid-2-1">
-                                        <div class="card-gift-field">
-                                            <label class="card-gift-label" for="resGiftVarietySelect">VARIEDAD DE
-                                                CAJA</label>
-                                            <div class="card-gift-custom-select-wrap" id="resGiftCustomSelectWrap">
-                                                <select class="card-gift-input card-gift-native-select-hidden"
-                                                    id="resGiftVarietySelect" required></select>
-                                                <button type="button" class="card-gift-select-trigger"
-                                                    id="resGiftCustomTrigger"
-                                                    onclick="toggleResGiftCustomDropdown(event)">
-                                                    <span class="card-gift-trigger-text"
-                                                        id="resGiftTriggerText">Selecciona una variedad</span>
-                                                    <svg class="card-gift-trigger-arrow" width="10" height="6"
-                                                        viewBox="0 0 10 6" fill="none">
-                                                        <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.4"
-                                                            stroke-linecap="round" stroke-linejoin="round" />
-                                                    </svg>
-                                                </button>
-                                                <div class="card-gift-select-dropdown" id="resGiftCustomDropdown"></div>
-                                            </div>
-                                        </div>
-                                        <div class="card-gift-field">
-                                            <label class="card-gift-label" for="resGiftQtyInput">CANTIDAD</label>
-                                            <input class="card-gift-input" type="number" id="resGiftQtyInput" min="1"
-                                                max="50" value="1" required>
-                                        </div>
-                                    </div>
 
+                                <div class="card-gift-field">
+                                    <label class="card-gift-label" for="idResCompany">LABORATORIO / EMPRESA (OPCIONAL)</label>
+                                    <input class="card-gift-input" type="text" id="idResCompany" name="laboratorio"
+                                        placeholder="Nombre del laboratorio o entidad">
+                                </div>
+
+                                <div class="card-gift-grid-1-1">
                                     <div class="card-gift-field">
-                                        <label class="card-gift-label" for="resGiftRecipientName">NOMBRE DEL
-                                            DESTINATARIO</label>
-                                        <input class="card-gift-input" type="text" id="resGiftRecipientName"
-                                            placeholder="Nombre y apellidos de quien recibe el regalo" required>
+                                        <label class="card-gift-label" for="idResEmail">CORREO ELECTRÓNICO *</label>
+                                        <input class="card-gift-input" type="email" id="idResEmail" name="email"
+                                            placeholder="nombre@correo.com" required>
                                     </div>
-
                                     <div class="card-gift-field">
-                                        <label class="card-gift-label" for="resGiftRecipientPhone">TELÉFONO DEL
-                                            DESTINATARIO</label>
-                                        <input class="card-gift-input" type="tel" id="resGiftRecipientPhone"
-                                            placeholder="Para el transportista y aviso de entrega por SMS" required>
-                                        <span class="card-gift-help">Necesario para que la mensajería pueda coordinar la
-                                            entrega.</span>
+                                        <label class="card-gift-label" for="idResPhone">TELÉFONO (OPCIONAL)</label>
+                                        <input class="card-gift-input" type="tel" id="idResPhone" name="telefono"
+                                            placeholder="Para aviso prioritario">
                                     </div>
+                                </div>
 
-                                    <div class="card-gift-field">
-                                        <label class="card-gift-label" for="resGiftRecipientAddress">DIRECCIÓN DE
-                                            ENTREGA DEL DESTINATARIO</label>
-                                        <input class="card-gift-input" type="text" id="resGiftRecipientAddress"
-                                            placeholder="Calle, número, piso, puerta..." required>
-                                    </div>
+                                <div class="card-gift-field">
+                                    <label class="card-gift-label" for="idResNotes">COMENTARIOS O CONSULTA TÉCNICA (OPCIONAL)</label>
+                                    <textarea class="card-gift-input card-gift-textarea" id="idResNotes" name="notas"
+                                        rows="3"
+                                        placeholder="Indica si deseas dossier técnico, muestra de validación o aviso de lanzamiento..."></textarea>
+                                </div>
 
-                                    <div class="card-gift-grid-1-1">
-                                        <div class="card-gift-field">
-                                            <label class="card-gift-label" for="resGiftRecipientZip">CÓDIGO
-                                                POSTAL</label>
-                                            <input class="card-gift-input" type="text" id="resGiftRecipientZip"
-                                                placeholder="número del cp" required>
-                                        </div>
-                                        <div class="card-gift-field">
-                                            <label class="card-gift-label" for="resGiftRecipientCity">CIUDAD</label>
-                                            <input class="card-gift-input" type="text" id="resGiftRecipientCity"
-                                                placeholder="nombre de la ciudad destino" required>
-                                        </div>
-                                    </div>
-
-                                    <div class="card-gift-field">
-                                        <label class="card-gift-label" for="resGiftMessage">DEDICATORIA / MENSAJE EN LA
-                                            CAJA (OPCIONAL)</label>
-                                        <textarea class="card-gift-input card-gift-textarea" id="resGiftMessage"
-                                            rows="3"
-                                            placeholder="Escribe un mensaje para que lo incluyamos en una elegante tarjeta de regalo..."></textarea>
-                                    </div>
-
-                                    <div class="card-gift-actions">
-                                        <button type="submit" class="btn-card-gift-submit" id="btnSubmitResGift">AÑADIR
-                                            REGALO AL PEDIDO</button>
-                                        <button type="button" class="btn-card-gift-cancel"
-                                            onclick="closeReservasGiftPanel(event)">CANCELAR</button>
-                                    </div>
-                                </form>
+                                <div class="card-gift-actions">
+                                    <button type="submit" class="btn-card-gift-submit" id="btnSubmitIdReserva">
+                                        CONFIRMAR RESERVA
+                                    </button>
+                                    <button type="button" class="btn-card-gift-cancel"
+                                        onclick="toggleIdReservaPanel(event, false)">CANCELAR</button>
+                                </div>
+                            </form>
+                            <div id="idReservaSuccess" style="display: none; padding: 18px 0 6px 0; text-align: center; font-family: 'Lexend', sans-serif; color: #3C332A;">
+                                <p style="font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px;">
+                                    ✓ Reserva preferente registrada
+                                </p>
+                                <p style="font-size: 13.5px; font-weight: 300; line-height: 1.7; opacity: 0.9;">
+                                    Hemos anotado tu solicitud para el primer lote de <strong>Bombón Bloom Piel, Pelo &amp; Uñas</strong>. Te avisaremos en cuanto esté listo.
+                                </p>
                             </div>
                         </div>
 
-                        <!-- DESGLOSE DE TOTALES EN VIVO (ORDER BREAKDOWN) -->
-                        <div class="product-order-breakdown" id="productOrderBreakdown">
-                            <div class="order-breakdown-row">
-                                <span class="breakdown-label" id="summaryItemsLabel">Artículos (1 caja):</span>
-                                <span class="breakdown-value" id="summaryItemsSubtotal">10,00 €</span>
-                            </div>
-                            <div class="order-breakdown-row">
-                                <span class="breakdown-label">Gastos de Envío:</span>
-                                <span class="breakdown-value" id="summaryShipping">6,00 €</span>
-                            </div>
-                            <div class="order-breakdown-row breakdown-row-tax">
-                                <span class="breakdown-label">Impuestos (10% IVA Incl.):</span>
-                                <span class="breakdown-value" id="summaryTax">1,45 €</span>
-                            </div>
-                            <div class="order-breakdown-row breakdown-row-total">
-                                <span class="breakdown-label-total">Total General:</span>
-                                <span class="breakdown-value-total" id="summaryTotal">16,00 €</span>
-                            </div>
-                            <p class="breakdown-footnote">
-                                * Los impuestos aplicables (10% de IVA) y transporte refrigerado están detallados en el
-                                total.
-                            </p>
-                            <div class="checkout-btn-wrap" style="text-align: center; margin-top: 100px;">
-                                <!-- =========================================================================
-                                     [INTERRUPTOR: BOTÓN IR A LA HOJA DE PAGO]
-                                     Identificador en código: "Botón ir a la hoja de pago"
-                                     Destino: compras.html (Venta directa con pago)
-                                     ESTADO ACTUAL: APAGADO (style="display: none;")
-                                     -------------------------------------------------------------------------
-                                     Para ENCENDER este botón y pasar a Venta Directa con pago:
-                                     1. Quita style="display: none;" (o cambia a style="display: inline-flex;")
-                                     2. Oculta el botón "Ir a la hoja de reservas" añadiéndole style="display: none;"
-                                     ========================================================================= -->
-                                <a href="compras.html" class="btn-checkout-link" id="btnGoToCheckout"
-                                    name="Botón ir a la hoja de pago" data-button-name="Botón ir a la hoja de pago"
-                                    data-visible="off" style="display: none;">
-                                    IR A LA HOJA DE PAGO &rarr;
-                                </a>
-
-                                <!-- =========================================================================
-                                     [INTERRUPTOR: IR A LA HOJA DE RESERVAS / HACER MI RESERVA]
-                                     Identificador en código: "Ir a la hoja de reservas"
-                                     Texto para el usuario: "Hacer mi reserva"
-                                     Destino: reservas.html (Registro de reserva preferente sin cobro previo)
-                                     ESTADO ACTUAL: ENCENDIDO (Activo durante la fase provisional de reservas)
-                                     -------------------------------------------------------------------------
-                                     Para APAGAR este botón cuando abra la venta oficial:
-                                     1. Añade style="display: none;" (o pon data-visible="off")
-                                     2. Enciende el "Botón ir a la hoja de pago" quitándole style="display: none;"
-                                     ========================================================================= -->
-                                <a href="reservas.html" class="btn-checkout-link" id="btnGoToReservas"
-                                    name="Ir a la hoja de reservas" data-button-name="Ir a la hoja de reservas"
-                                    data-visible="on">
-                                    Hacer mi reserva &rarr;
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- SELLOS DE GARANTÍA Y ENVÍO -->
+                        <!-- SELLOS DE CALIDAD Y FABRICACIÓN -->
                         <div class="product-shipping-badges">
                             <div class="shipping-badge-item">
                                 <svg width="22" height="22" fill="none" stroke-width="1.8" viewBox="0 0 24 24">
@@ -11560,20 +10667,20 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                                     <circle cx="5.5" cy="18.5" r="2.5"></circle>
                                     <circle cx="18.5" cy="18.5" r="2.5"></circle>
                                 </svg>
-                                Envío Exprés 24-48h
+                                Transporte Refrigerado Controlado
                             </div>
                             <div class="shipping-badge-item">
                                 <svg width="22" height="22" fill="none" stroke-width="1.8" viewBox="0 0 24 24">
                                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                                 </svg>
-                                Embalaje Isotérmico Protector
+                                Estabilidad y Biodisponibilidad I+D
                             </div>
                             <div class="shipping-badge-item">
                                 <svg width="22" height="22" fill="none" stroke-width="1.8" viewBox="0 0 24 24">
                                     <circle cx="12" cy="12" r="10"></circle>
                                     <polyline points="12 6 12 12 14 14"></polyline>
                                 </svg>
-                                Garantía de Frescura Artesanal
+                                Elaboración Artesanal en Lotes Reducidos
                             </div>
                         </div>
                     </div>
@@ -11599,258 +10706,93 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                            6. 'pequebloom' (Peque Bloom)
                            - FORMATO FOTO CAJAS RECOMENDADO: PNG transparente o WebP 1000x1000 px (< 250 KB). */
                         const RESERVAS_CATALOG = {
-                            'doxa': {
-                                id: 'doxa',
-                                name: 'Doxas',
-                                menuTitle: 'DOXA',
-                                pretitle: 'Colección Alta Confitería Bioinductiva',
-                                shortDesc: 'Las trufas de chocolate negro de DOXA ofrecen una sensación cremosa y fundente única, combinando una ganache batida de textura aérea con una fina capa de chocolate crujiente y un delicado velo de cacao puro amargo en polvo.',
-                                giftName: 'DOXAS',
-                                defaultFormat: '2',
-                                formats: [
-                                    {
-                                        key: '2',
-                                        optTitle: 'Caja',
-                                        optSub: '2 piezas',
-                                        carouselTitle: 'CAJITA <strong>DÚO</strong> <span class="format-pieces-sub">(2 PIEZAS)</span>',
-                                        title: 'Estuche de Trufas Puras — 2 piezas (15 g)',
-                                        feedbackName: 'DOXAS DÚO',
-                                        price: 10.00,
-                                        kilo: '666,67 € / kg · Peso: 15 g',
-                                        image: 'trufas-2.png'
-                                    },
-                                    {
-                                        key: '7',
-                                        optTitle: 'Caja',
-                                        optSub: '7 piezas',
-                                        carouselTitle: 'CAJA <strong>MI SEMANA</strong> <span class="format-pieces-sub">(7 PIEZAS)</span>',
-                                        title: 'Estuche de Trufas Puras — 7 piezas (90 g)',
-                                        feedbackName: 'MI SEMANA',
-                                        price: 57.00,
-                                        kilo: '633,33 € / kg · Peso: 90 g',
-                                        image: 'trufas-13.png'
-                                    },
-                                    {
-                                        key: '28',
-                                        optTitle: 'Caja',
-                                        optSub: '28 piezas',
-                                        carouselTitle: 'CAJA <strong>MI MES</strong> <span class="format-pieces-sub">(28 PIEZAS)</span>',
-                                        title: 'Estuche de Trufas Puras — 28 piezas (245 g)',
-                                        feedbackName: 'MI MES',
-                                        price: 117.00,
-                                        kilo: '477,55 € / kg · Peso: 245 g',
-                                        image: 'trufas-35.png'
-                                    },
-                                    {
-                                        key: '58',
-                                        optTitle: 'Caja',
-                                        optSub: '58 piezas',
-                                        carouselTitle: 'CAJA <strong>GRAN RESERVA</strong> <span class="format-pieces-sub">(58 PIEZAS)</span>',
-                                        title: 'Estuche de Trufas Puras — 58 piezas (405 g)',
-                                        feedbackName: 'GRAN RESERVA',
-                                        price: 185.00,
-                                        kilo: '456,79 € / kg · Peso: 405 g',
-                                        image: 'trufas-58.png'
-                                    },
-                                    {
-                                        key: 'proto',
-                                        optTitle: 'Caja',
-                                        optSub: 'Escultórica',
-                                        carouselTitle: 'CAJA <strong>ESCULTÓRICA</strong> <span class="format-pieces-sub">COLECCIÓN DOXA</span>',
-                                        title: 'Caja Escultórica DOXA — Pieza de Autor',
-                                        feedbackName: 'ESCULTÓRICA DOXA',
-                                        price: 240.00,
-                                        kilo: 'Edición Especial Limitada · 500 g',
-                                        image: 'ProtoDoxa.png'
-                                    }
-                                ]
-                            },
-                            'cookie': {
-                                id: 'cookie',
-                                name: 'Doxa Cookie',
-                                menuTitle: 'DOXA COOKIE',
-                                pretitle: 'Repostería Bioinductiva de Autor',
-                                shortDesc: 'Pepitas de cacao puro fundidas en una masa crujiente por fuera y tierna en su núcleo, donde un corazón cremoso de cacao puro, almendra y triglicéridos MCT cede lentamente a cada bocado.',
-                                giftName: 'DOXA COOKIES',
-                                defaultFormat: 'regular',
-                                formats: [
-                                    {
-                                        key: 'semanal',
-                                        optTitle: 'Caja',
-                                        optSub: '4 unidades',
-                                        carouselTitle: 'CAJA <strong>MI SEMANA</strong> <span class="format-pieces-sub">(4 COOKIES)</span>',
-                                        title: 'Caja Semanal DOXA Cookie — 4 unidades (320 g)',
-                                        feedbackName: 'DOXA COOKIE SEMANAL',
-                                        price: 48.00,
-                                        kilo: '150,00 € / kg · Peso: 320 g',
-                                        image: 'Galle choco.png'
-                                    },
-                                    {
-                                        key: 'regular',
-                                        optTitle: 'Caja',
-                                        optSub: '10 unidades',
-                                        carouselTitle: 'CAJA <strong>REGULAR</strong> <span class="format-pieces-sub">(10 COOKIES)</span>',
-                                        title: 'Caja DOXA Cookie Regular — 10 unidades (800 g)',
-                                        feedbackName: 'DOXA COOKIE REGULAR',
-                                        price: 120.00,
-                                        kilo: '150,00 € / kg · Peso: 800 g',
-                                        image: 'Cookie.png'
-                                    },
-                                    {
-                                        key: 'coleccion',
-                                        optTitle: 'Caja',
-                                        optSub: 'Colección',
-                                        carouselTitle: 'CAJA <strong>COLECCIÓN</strong> <span class="format-pieces-sub">(10 COOKIES)</span>',
-                                        title: 'Caja DOXA Cookie Colección — Edición Numerada (800 g)',
-                                        feedbackName: 'DOXA COOKIE COLECCIÓN',
-                                        price: 180.00,
-                                        kilo: 'Edición Limitada Numerada · 800 g',
-                                        image: 'Galle portada.png'
-                                    }
-                                ]
-                            },
                             'bbb': {
                                 id: 'bbb',
-                                name: 'Bombón Blooms',
-                                menuTitle: 'BLOOM',
-                                pretitle: 'Repostería Nutricosmética Bioactiva',
-                                shortDesc: 'Bombones nutricosméticos de alta biodisponibilidad formulados para nutrir desde el interior. Arquitectura de capas activas protegidas por una cobertura crujiente de chocolate belga puro y cacao fino.',
-                                giftName: 'BOMBÓN BLOOMS',
-                                defaultFormat: 'pist',
+                                name: 'Bombón Bloom Piel, Pelo & Uñas',
+                                menuTitle: 'PIEL, PELO & UÑAS',
+                                pretitle: 'En desarrollo (I+D) · Próximo lanzamiento',
+                                shortDesc: 'Bombón nutricosmético de alta biodisponibilidad formulado con Ácido Hialurónico (120 mg), Niacinamida (50 mg), D-Biotina (1.000–1.330 µg), Silicio ch-OSA (6 mg) y Pro-Vitamina B5 (25 mg) en gelée natural de frutos rojos y cobertura de chocolate negro 80 %.',
+                                giftName: 'BOMBÓN BLOOM PIEL, PELO & UÑAS',
+                                defaultFormat: 'piel-pelo-unas',
+                                gallery: [
+                                    { image: 'BBB 1.png', alt: 'Bombón Bloom Piel, Pelo y Uñas — Pieza entera' },
+                                    { image: 'BBB_Gelée+chocoNegro.png', alt: 'Bombón Bloom Piel, Pelo y Uñas — Corte interior' }
+                                ],
                                 formats: [
                                     {
-                                        key: 'pist',
-                                        optTitle: 'Caja',
-                                        optSub: 'Pistacho',
-                                        carouselTitle: 'CAJA <strong>PISTACHO</strong> <span class="format-pieces-sub">PELA & PALO (10 UDS)</span>',
-                                        title: 'Caja Bombón Bloom Pistacho — 10 piezas (150 g)',
-                                        feedbackName: 'BLOOM PISTACHO',
-                                        price: 120.00,
-                                        kilo: '800,00 € / kg · Peso: 150 g',
+                                        key: 'piel-pelo-unas',
+                                        optTitle: 'Estuche',
+                                        optSub: '10 piezas',
+                                        carouselTitle: 'ESTUCHE <strong>PIEL, PELO &amp; UÑAS</strong> <span class="format-pieces-sub">(10 UDS)</span>',
+                                        title: 'Bombón Bloom Piel, Pelo & Uñas — 10 piezas (150 g)',
+                                        feedbackName: 'BLOOM PIEL, PELO & UÑAS',
+                                        price: 0,
+                                        kilo: 'Peso neto: 150 g',
                                         image: 'BBB 1.png'
-                                    },
-                                    {
-                                        key: 'maracuya',
-                                        optTitle: 'Caja',
-                                        optSub: 'Maracuyá',
-                                        carouselTitle: 'CAJA <strong>MARACUYÁ</strong> <span class="format-pieces-sub">TROPICAL (10 UDS)</span>',
-                                        title: 'Caja Bombón Bloom Maracuyá — 10 piezas (150 g)',
-                                        feedbackName: 'BLOOM MARACUYÁ',
-                                        price: 120.00,
-                                        kilo: '800,00 € / kg · Peso: 150 g',
-                                        image: 'BBB 2.png'
-                                    },
-                                    {
-                                        key: 'coleccion',
-                                        optTitle: 'Caja',
-                                        optSub: 'Colección',
-                                        carouselTitle: 'CAJA <strong>COLECCIÓN</strong> <span class="format-pieces-sub">8 VARIEDADES (10 UDS)</span>',
-                                        title: 'Caja Bombón Bloom Colección Completa (150 g)',
-                                        feedbackName: 'BLOOM COLECCIÓN',
-                                        price: 180.00,
-                                        kilo: 'Selección de Autor · 150 g',
-                                        image: 'BBB 3.png'
                                     }
                                 ]
-                            },
-                            'lingote': {
-                                id: 'lingote',
-                                name: 'Lingotes',
-                                menuTitle: 'LINGOTE PISTACHO',
-                                pretitle: 'Alta Confitería Funcional',
-                                shortDesc: 'Una pieza densa, untuosa y elegante nacida del pistacho seleccionado y tostado en frío, fundido en una estructura de chocolate negro puro y activos bioactivos que sacia y nutre profundamente.',
-                                giftName: 'LINGOTES',
-                                defaultFormat: 'regular',
-                                formats: [
-                                    {
-                                        key: 'regular',
-                                        optTitle: 'Caja',
-                                        optSub: '10 piezas',
-                                        carouselTitle: 'CAJA <strong>REGULAR</strong> <span class="format-pieces-sub">(10 PIEZAS)</span>',
-                                        title: 'Caja Lingote Pistacho Regular — 10 piezas (200 g)',
-                                        feedbackName: 'LINGOTE REGULAR',
-                                        price: 120.00,
-                                        kilo: '600,00 € / kg · Peso: 200 g',
-                                        image: 'Lingote.png'
-                                    },
-                                    {
-                                        key: 'coleccion',
-                                        optTitle: 'Caja',
-                                        optSub: 'Colección',
-                                        carouselTitle: 'CAJA <strong>COLECCIÓN</strong> <span class="format-pieces-sub">(10 PIEZAS)</span>',
-                                        title: 'Caja Lingote Pistacho Colección — Edición de Autor (200 g)',
-                                        feedbackName: 'LINGOTE COLECCIÓN',
-                                        price: 180.00,
-                                        kilo: 'Edición Exclusiva · 200 g',
-                                        image: 'Lingote.png'
-                                    }
-                                ]
-                            },
-                            'oblea': {
-                                id: 'oblea',
-                                name: 'Crujiente de Almendra',
-                                menuTitle: 'CRUJIENTE ALMENDRA',
-                                pretitle: 'Oblea Bioinductiva Artesanal',
-                                shortDesc: 'Láminas crujientes de extrema ligereza donde la almendra tostada y el cacao fino de aroma se entrelazan para crear un bocado adictivo, sutil y consciente.',
-                                giftName: 'CRUJIENTES DE ALMENDRA',
-                                defaultFormat: 'regular',
-                                formats: [
-                                    {
-                                        key: 'regular',
-                                        optTitle: 'Caja',
-                                        optSub: '10 piezas',
-                                        carouselTitle: 'CAJA <strong>REGULAR</strong> <span class="format-pieces-sub">(10 PIEZAS)</span>',
-                                        title: 'Caja Crujiente de Almendra Regular — 10 piezas (180 g)',
-                                        feedbackName: 'CRUJIENTE REGULAR',
-                                        price: 120.00,
-                                        kilo: '666,67 € / kg · Peso: 180 g',
-                                        image: 'Oblea.png'
-                                    },
-                                    {
-                                        key: 'coleccion',
-                                        optTitle: 'Caja',
-                                        optSub: 'Colección',
-                                        carouselTitle: 'CAJA <strong>COLECCIÓN</strong> <span class="format-pieces-sub">(10 PIEZAS)</span>',
-                                        title: 'Caja Crujiente de Almendra Colección — Edición de Autor (180 g)',
-                                        feedbackName: 'CRUJIENTE COLECCIÓN',
-                                        price: 180.00,
-                                        kilo: 'Edición Exclusiva · 180 g',
-                                        image: 'Oblea.png'
-                                    }
-                                ]
-                            },
-                            'pequebloom': {
-                                id: 'pequebloom',
-                                name: 'PequeBlooms',
-                                menuTitle: 'PEQUE BLOOM',
-                                pretitle: 'Mini Bombones Funcionales',
-                                shortDesc: 'La máxima concentración de bioactivos en una versión pequeña y exquisita. Diseñada para llevar siempre contigo y disfrutar en cualquier momento de pausa activa.',
-                                giftName: 'PEQUEBLOOMS',
-                                defaultFormat: 'regular',
-                                formats: [
-                                    {
-                                        key: 'regular',
-                                        optTitle: 'Caja',
-                                        optSub: '10 piezas',
-                                        carouselTitle: 'CAJA <strong>REGULAR</strong> <span class="format-pieces-sub">(10 PIEZAS)</span>',
-                                        title: 'Caja PequeBloom Regular — 10 piezas (100 g)',
-                                        feedbackName: 'PEQUEBLOOM REGULAR',
-                                        price: 120.00,
-                                        kilo: '1.200,00 € / kg · Peso: 100 g',
-                                        image: 'Pequebloom.png'
-                                    },
-                                    {
-                                        key: 'coleccion',
-                                        optTitle: 'Caja',
-                                        optSub: 'Colección',
-                                        carouselTitle: 'CAJA <strong>COLECCIÓN</strong> <span class="format-pieces-sub">(10 PIEZAS)</span>',
-                                        title: 'Caja PequeBloom Colección — Edición Especial (100 g)',
-                                        feedbackName: 'PEQUEBLOOM COLECCIÓN',
-                                        price: 180.00,
-                                        kilo: 'Edición Exclusiva · 100 g',
-                                        image: 'Pequebloom.png'
-                                    }
-                                ]
+                            }
+                        };
+
+                        window.toggleIdReservaPanel = function (e, forceState) {
+                            if (e && typeof e.preventDefault === 'function') e.preventDefault();
+                            const panel = document.getElementById('idReservaPanel');
+                            const btn = document.getElementById('btnToggleIdReserva');
+                            const form = document.getElementById('idReservaForm');
+                            const success = document.getElementById('idReservaSuccess');
+                            if (!panel) return;
+                            const isHidden = panel.style.display === 'none' || panel.style.display === '';
+                            const show = typeof forceState === 'boolean' ? forceState : isHidden;
+                            panel.style.display = show ? 'block' : 'none';
+                            if (btn) btn.style.display = show ? 'none' : 'inline-flex';
+                            if (show) {
+                                if (form && success && success.style.display !== 'block') {
+                                    form.style.display = 'block';
+                                }
+                                setTimeout(() => {
+                                    try {
+                                        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                                    } catch (err) { }
+                                }, 40);
+                            }
+                        };
+
+                        window.submitIdReserva = function (e) {
+                            if (e && typeof e.preventDefault === 'function') e.preventDefault();
+                            const form = document.getElementById('idReservaForm');
+                            const success = document.getElementById('idReservaSuccess');
+                            const submitBtn = document.getElementById('btnSubmitIdReserva');
+                            if (!form) return;
+
+                            const showDone = () => {
+                                form.style.display = 'none';
+                                if (success) success.style.display = 'block';
+                                try {
+                                    localStorage.setItem('doxa_id_reserva_enviada', JSON.stringify({
+                                        nombre: (document.getElementById('idResName') || {}).value || '',
+                                        laboratorio: (document.getElementById('idResCompany') || {}).value || '',
+                                        email: (document.getElementById('idResEmail') || {}).value || '',
+                                        cajas: (document.getElementById('idResQty') || {}).value || '1',
+                                        fecha: new Date().toISOString()
+                                    }));
+                                } catch (err) { }
+                            };
+
+                            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                                if (submitBtn) {
+                                    submitBtn.disabled = true;
+                                    submitBtn.innerText = 'ENVIANDO...';
+                                }
+                                const formData = new FormData(form);
+                                fetch('/', {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                                    body: new URLSearchParams(formData).toString()
+                                })
+                                    .then(() => showDone())
+                                    .catch(() => showDone());
+                            } else {
+                                showDone();
                             }
                         };
 
@@ -12531,14 +11473,15 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                                 }
 
                                 // 4. Renderizar slides del carrusel con carga inmediata de la foto
+                                const galleryItems = (prod.gallery && prod.gallery.length) ? prod.gallery : prod.formats;
                                 if (slider) {
                                     slider.innerHTML = '';
-                                    prod.formats.forEach((fmt, idx) => {
+                                    galleryItems.forEach((item, idx) => {
                                         const slide = document.createElement('div');
                                         slide.className = 'product-slide-item';
                                         slide.setAttribute('data-index', idx);
-                                        slide.setAttribute('data-key', fmt.key);
-                                        slide.innerHTML = `<img src="${fmt.image}" alt="${fmt.title}">`;
+                                        slide.setAttribute('data-key', item.key || targetFormatKey);
+                                        slide.innerHTML = `<img src="${item.image}" alt="${item.alt || item.title || prod.name}">`;
                                         slider.appendChild(slide);
                                     });
                                     slider.scrollLeft = 0;
@@ -12547,17 +11490,17 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                                 // 5. Renderizar miniaturas
                                 if (thumbsStrip) {
                                     thumbsStrip.innerHTML = '';
-                                    prod.formats.forEach((fmt, idx) => {
+                                    galleryItems.forEach((item, idx) => {
                                         const tbtn = document.createElement('button');
                                         tbtn.type = 'button';
-                                        tbtn.className = 'product-thumb-btn' + (fmt.key === targetFormatKey ? ' active' : '');
+                                        tbtn.className = 'product-thumb-btn' + (idx === 0 ? ' active' : '');
                                         tbtn.setAttribute('data-index', idx);
-                                        tbtn.setAttribute('data-key', fmt.key);
-                                        tbtn.title = fmt.title;
-                                        tbtn.innerHTML = `<img src="${fmt.image}" alt="${fmt.feedbackName}">`;
+                                        tbtn.setAttribute('data-key', item.key || targetFormatKey);
+                                        tbtn.title = item.alt || item.title || prod.name;
+                                        tbtn.innerHTML = `<img src="${item.image}" alt="${item.alt || item.feedbackName || prod.name}">`;
                                         tbtn.onclick = (e) => {
                                             if (e && typeof e.preventDefault === 'function') e.preventDefault();
-                                            applyFormatData(fmt.key, true);
+                                            scrollToSlide(idx, true);
                                         };
                                         thumbsStrip.appendChild(tbtn);
                                     });
@@ -12605,16 +11548,17 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                                 scrollTimeout = setTimeout(() => {
                                     if (_isSwitchingProduct || _isProgrammaticScroll) return;
                                     const prod = getCurrentProduct();
+                                    const galleryItems = (prod.gallery && prod.gallery.length) ? prod.gallery : prod.formats;
                                     const scrollLeft = slider.scrollLeft;
                                     const slideWidth = slider.clientWidth;
-                                    if (slideWidth > 0 && prod.formats && prod.formats.length > 0) {
+                                    if (slideWidth > 0 && galleryItems && galleryItems.length > 0) {
                                         const curIdx = Math.min(
                                             Math.max(0, Math.round(scrollLeft / slideWidth)),
-                                            prod.formats.length - 1
+                                            galleryItems.length - 1
                                         );
-                                        const fmt = prod.formats[curIdx];
-                                        if (fmt && fmt.key !== activeFormatKey) {
-                                            applyFormatData(fmt.key, false);
+                                        updateActiveThumb(curIdx);
+                                        if (prod.formats && prod.formats[curIdx] && prod.formats[curIdx].key !== activeFormatKey) {
+                                            applyFormatData(prod.formats[curIdx].key, false);
                                         }
                                     }
                                 }, 80);
@@ -13094,7 +12038,7 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
 
             .footer-columns-row {
                 display: grid;
-                grid-template-columns: repeat(5, 1fr);
+                grid-template-columns: repeat(4, 1fr);
                 /* Columnas perfectamente equidistantes */
                 gap: 30px;
                 /* Mayor espacio entre columnas */
@@ -13336,14 +12280,14 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                         </div>
                     </div>
 
-                    <!-- [EDITABLE] Columna 2: Mis Pedidos (enlaces de ayuda) — Interruptor on/off en columna y cada botón -->
-                    <div class="footer-column" data-visible="on">
-                        <h4 class="footer-column-title" data-visible="on">Mis Pedidos</h4>
+                    <!-- [EDITABLE] Columna 2: Mis Pedidos (apagada en fase I+D / Próximamente) -->
+                    <div class="footer-column" data-visible="off">
+                        <h4 class="footer-column-title" data-visible="off">Mis Pedidos</h4>
                         <div class="footer-column-links">
-                            <a href="ayuda.html#pagos" class="footer-link" data-visible="on">Opciones de pago</a>
-                            <a href="ayuda.html#entregas" class="footer-link" data-visible="on">Opciones de entrega</a>
-                            <a href="ayuda.html#seguimiento" class="footer-link" data-visible="on">Seguimiento de pedidos</a>
-                            <a href="ayuda.html#devoluciones" class="footer-link" data-visible="on">Cambios y devoluciones</a>
+                            <a href="ayuda.html#pagos" class="footer-link" data-visible="off">Opciones de pago</a>
+                            <a href="ayuda.html#entregas" class="footer-link" data-visible="off">Opciones de entrega</a>
+                            <a href="ayuda.html#seguimiento" class="footer-link" data-visible="off">Seguimiento de pedidos</a>
+                            <a href="ayuda.html#devoluciones" class="footer-link" data-visible="off">Cambios y devoluciones</a>
                         </div>
                     </div>
 
@@ -13371,7 +12315,7 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                     <div class="footer-column" data-visible="on">
                         <h4 class="footer-column-title" data-visible="on">Aviso Legal</h4>
                         <div class="footer-column-links">
-                            <a href="ayuda.html#condiciones-venta" class="footer-link" data-visible="on">Condiciones de
+                            <a href="ayuda.html#condiciones-venta" class="footer-link" data-visible="off">Condiciones de
                                 venta</a>
                             <a href="ayuda.html#privacidad" class="footer-link" data-visible="on">Política de privacidad</a>
                             <a href="ayuda.html#cookies" class="footer-link" data-visible="on">Cookies</a>
@@ -13474,8 +12418,13 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                             badge.textContent = count > 0 ? count : '';
                         });
 
-                        // La cesta sólo aparece en pantalla cuando se seleccionan productos (count > 0)
+                        // La cesta sólo aparece en pantalla cuando se seleccionan productos (count > 0) y no está apagada
                         document.querySelectorAll('.navbar-cart-btn').forEach(btn => {
+                            if (btn.getAttribute('data-visible') === 'off') {
+                                btn.classList.remove('has-items');
+                                btn.style.setProperty('display', 'none', 'important');
+                                return;
+                            }
                             if (count > 0) {
                                 btn.classList.add('has-items');
                             } else {
@@ -13674,7 +12623,7 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                             behavior: 'smooth'
                         });
                         if (window.history.pushState) {
-                            window.history.pushState(null, '', '#reservasProductsNav');
+                            window.history.pushState(null, '', isResNavVisible ? '#reservasProductsNav' : '#la-coleccion');
                         }
                         navLinks.forEach(l => l.classList.remove('active'));
                         const navResBtn = document.querySelector('.navbar-link.btn-reservas');
@@ -13723,7 +12672,7 @@ Para activar cualquiera de estos elementos, cambia data-visible="off" a "on" (o 
                             behavior: 'smooth'
                         });
                         if (window.history.pushState) {
-                            window.history.pushState(null, '', '#menu-productos');
+                            window.history.pushState(null, '', isMenuVisible ? '#menu-productos' : '#rueda-activos-bbb');
                         }
                         navLinks.forEach(l => l.classList.remove('active'));
                         if (activeBtn) activeBtn.classList.add('active');
