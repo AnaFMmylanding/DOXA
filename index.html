@@ -4798,7 +4798,7 @@ Este índice recoge únicamente las secciones y elementos visibles en esta landi
                     const accordionsHTML = (dosisHTML || nutritionHTML || pautaHTML) ? `<div style="margin-top: 18px;">${dosisHTML}${nutritionHTML}${pautaHTML}</div>` : '';
                     const badgeText = a.badge || 'Activos y cantidades planificadas';
                     const newHTML = `
-                        <div class="tagline-badge" style="display: inline-block; background: rgba(60, 51, 42, 0.12); color: #3C332A; padding: 4px 12px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; border-radius: 2px;">${badgeText}</div>
+                        <div class="tagline-badge" style="display: inline-block; background: rgba(60, 51, 42, 0.12); color: #3C332A; padding: 4px 12px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; margin-bottom: 24px; border-radius: 2px;">${badgeText}</div>
                         <div class="tagline" style="font-family:'Lexend',sans-serif;font-size:10.5px;font-weight:300;letter-spacing:2.5px;text-transform:uppercase;color:rgba(0,0,0,0.45);margin-bottom:8px;display:block;">${productPretitle}</div>
                         <h3 class="variety-title" style="margin-bottom: 20px; line-height: 1.2;">${formatConceptHeading(cleanTitle)}</h3>
                         ${a.neg ? `<p class="hero-value-prop-neg">${bindAtomicConcepts(a.neg, true)}</p>` : ''}
