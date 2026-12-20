@@ -4418,7 +4418,7 @@ Este índice recoge únicamente las secciones y elementos visibles en esta landi
                     bgCrossfader.transitionBg(newBgUrl);
                 }
 
-                const getRadioCategorias = () => (window.innerWidth <= 768 ? 185 : 210);
+                const getRadioCategorias = () => (window.innerWidth <= 768 ? 152 : 210);
                 const isFlatActivesWheel = !bbbCategorias.some(c => c && c.subActivos && c.subActivos.length);
                 let rotacionActual = 0;
                 let selectedCategoryIndex = -1;
@@ -4434,7 +4434,7 @@ Este índice recoge únicamente las secciones y elementos visibles en esta landi
 
                 function getMobileParentAngle(idx) {
                     if (bbbCategorias.length === 7) {
-                        const angles7 = [155, 134, 112, 90, 68, 46, 25];
+                        const angles7 = [142, 128, 110, 90, 70, 52, 34];
                         return angles7[idx] ?? 90;
                     }
                     if (bbbCategorias.length === 5) {
@@ -4447,8 +4447,8 @@ Este índice recoge únicamente las secciones y elementos visibles en esta landi
 
                 function getMobileParentRadius(idx) {
                     if (bbbCategorias.length === 7) {
-                        const radii7 = [160, 194, 176, 202, 176, 194, 168];
-                        return radii7[idx] ?? 185;
+                        const radii7 = [156, 168, 190, 166, 190, 168, 148];
+                        return radii7[idx] ?? 152;
                     }
                     if (bbbCategorias.length === 5) {
                         const radii5 = [176, 196, 180, 196, 176];
@@ -5046,7 +5046,7 @@ Este índice recoge únicamente las secciones y elementos visibles en esta landi
 
                         let actualParentRadio;
                         if (isSelected) {
-                            actualParentRadio = isMobile ? 180 : (radioCategorias + 12);
+                            actualParentRadio = isMobile ? 148 : (radioCategorias + 12);
                         } else {
                             if (isMobile) {
                                 actualParentRadio = getMobileParentRadius(i);
