@@ -2181,6 +2181,10 @@ Atajo rápido: mantén Ctrl y haz Clic en el enlace.
     <script>
         (function () {
             var navbar = document.getElementById('mainNavbar');
+            var mobileToggle = document.getElementById('mobileToggle');
+            var navbarMenu = document.getElementById('navbarMenu');
+            var navbarOverlay = document.getElementById('navbarOverlay');
+
             function updateScrolled() {
                 if (!navbar) return;
                 if (window.scrollY > 40) navbar.classList.add('scrolled');
@@ -2188,6 +2192,34 @@ Atajo rápido: mantén Ctrl y haz Clic en el enlace.
             }
             updateScrolled();
             window.addEventListener('scroll', updateScrolled);
+
+            function toggleMobileMenu() {
+                if (!navbarMenu) return;
+                var isOpen = navbarMenu.classList.toggle('active');
+                if (mobileToggle) mobileToggle.classList.toggle('active', isOpen);
+                if (navbarOverlay) navbarOverlay.classList.toggle('active', isOpen);
+                document.body.classList.toggle('menu-open', isOpen);
+            }
+
+            function closeMobileMenu() {
+                if (navbarMenu) navbarMenu.classList.remove('active');
+                if (mobileToggle) mobileToggle.classList.remove('active');
+                if (navbarOverlay) navbarOverlay.classList.remove('active');
+                document.body.classList.remove('menu-open');
+            }
+
+            if (mobileToggle) {
+                mobileToggle.addEventListener('click', toggleMobileMenu);
+            }
+            if (navbarOverlay) {
+                navbarOverlay.addEventListener('click', closeMobileMenu);
+            }
+            document.querySelectorAll('.navbar-link').forEach(function (link) {
+                link.addEventListener('click', closeMobileMenu);
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeMobileMenu();
+            });
         })();
     </script>
 
