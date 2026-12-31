@@ -8493,28 +8493,14 @@ EXTRAS: BANNER DE COOKIES Y "NUESTRO CRITERIO" (criterio.html)
                     <div class="product-slider-wrapper">
                         <!-- Carrusel swipeable nativo (deslizable con el dedo) -->
                         <div class="product-gallery-slider" id="productGallerySlider">
-                            <!-- Slide 0: Pieza entera -->
+                            <!-- Slide 0: Estuche de 7 bombones -->
                             <div class="product-slide-item" data-index="0" data-format="piel-pelo-unas">
-                                <img src="BBB 1.png" alt="Bombón Bloom Piel, Pelo y Uñas — Pieza entera">
-                            </div>
-                            <!-- Slide 1: Detalle corte interior -->
-                            <div class="product-slide-item" data-index="1" data-format="piel-pelo-unas">
-                                <img src="BBB_Gelée+chocoNegro.png" alt="Bombón Bloom Piel, Pelo y Uñas — Corte interior"
-                                    loading="lazy">
+                                <img src="estuche_bombones.png" alt="Estuche Bloom Piel, Pelo &amp; Uñas (7 piezas)">
                             </div>
                         </div>
 
-                        <!-- Miniaturas flotantes (SIN MARCOS NI CAJA BLANCA) -->
-                        <div class="product-thumbs-strip" id="productThumbsStrip">
-                            <button type="button" class="product-thumb-btn active" data-index="0"
-                                title="Bombón Bloom Piel, Pelo &amp; Uñas — Pieza entera">
-                                <img src="BBB 1.png" alt="BLOOM PIEL, PELO Y UÑAS">
-                            </button>
-                            <button type="button" class="product-thumb-btn" data-index="1"
-                                title="Bombón Bloom Piel, Pelo &amp; Uñas — Corte interior">
-                                <img src="BBB_Gelée+chocoNegro.png" alt="CORTE INTERIOR">
-                            </button>
-                        </div>
+                        <!-- Miniaturas flotantes (ocultas automáticamente mientras haya solo 1 foto) -->
+                        <div class="product-thumbs-strip" id="productThumbsStrip" style="display: none;"></div>
                     </div>
 
                     <!-- CAJA DE RESERVA I+D (SIN COMPRA NI PRECIOS) -->
@@ -8677,8 +8663,7 @@ EXTRAS: BANNER DE COOKIES Y "NUESTRO CRITERIO" (criterio.html)
                                 giftName: 'BOMBÓN BLOOM PIEL, PELO & UÑAS',
                                 defaultFormat: 'piel-pelo-unas',
                                 gallery: [
-                                    { image: 'BBB 1.png', alt: 'Bombón Bloom Piel, Pelo y Uñas — Pieza entera' },
-                                    { image: 'BBB_Gelée+chocoNegro.png', alt: 'Bombón Bloom Piel, Pelo y Uñas — Corte interior' }
+                                    { image: 'estuche_bombones.png', alt: 'Estuche Bloom Piel, Pelo & Uñas (7 piezas)' }
                                 ],
                                 formats: [
                                     {
@@ -8690,7 +8675,7 @@ EXTRAS: BANNER DE COOKIES Y "NUESTRO CRITERIO" (criterio.html)
                                         feedbackName: 'BLOOM PIEL, PELO & UÑAS',
                                         price: 0,
                                         kilo: 'Peso neto: 105 g',
-                                        image: 'BBB 1.png'
+                                        image: 'estuche_bombones.png'
                                     }
                                 ]
                             }
@@ -9471,23 +9456,28 @@ EXTRAS: BANNER DE COOKIES Y "NUESTRO CRITERIO" (criterio.html)
                                     slider.scrollLeft = 0;
                                 }
 
-                                // 5. Renderizar miniaturas
+                                // 5. Renderizar miniaturas (ocultar la tira si solo hay 1 foto)
                                 if (thumbsStrip) {
                                     thumbsStrip.innerHTML = '';
-                                    galleryItems.forEach((item, idx) => {
-                                        const tbtn = document.createElement('button');
-                                        tbtn.type = 'button';
-                                        tbtn.className = 'product-thumb-btn' + (idx === 0 ? ' active' : '');
-                                        tbtn.setAttribute('data-index', idx);
-                                        tbtn.setAttribute('data-key', item.key || targetFormatKey);
-                                        tbtn.title = item.alt || item.title || prod.name;
-                                        tbtn.innerHTML = `<img src="${item.image}" alt="${item.alt || item.feedbackName || prod.name}">`;
-                                        tbtn.onclick = (e) => {
-                                            if (e && typeof e.preventDefault === 'function') e.preventDefault();
-                                            scrollToSlide(idx, true);
-                                        };
-                                        thumbsStrip.appendChild(tbtn);
-                                    });
+                                    if (galleryItems.length <= 1) {
+                                        thumbsStrip.style.display = 'none';
+                                    } else {
+                                        thumbsStrip.style.display = '';
+                                        galleryItems.forEach((item, idx) => {
+                                            const tbtn = document.createElement('button');
+                                            tbtn.type = 'button';
+                                            tbtn.className = 'product-thumb-btn' + (idx === 0 ? ' active' : '');
+                                            tbtn.setAttribute('data-index', idx);
+                                            tbtn.setAttribute('data-key', item.key || targetFormatKey);
+                                            tbtn.title = item.alt || item.title || prod.name;
+                                            tbtn.innerHTML = `<img src="${item.image}" alt="${item.alt || item.feedbackName || prod.name}">`;
+                                            tbtn.onclick = (e) => {
+                                                if (e && typeof e.preventDefault === 'function') e.preventDefault();
+                                                scrollToSlide(idx, true);
+                                            };
+                                            thumbsStrip.appendChild(tbtn);
+                                        });
+                                    }
                                 }
 
                                 // 6. Actualizar enlaces y textos de regalo y checkout
