@@ -5995,7 +5995,8 @@ EXTRAS: BANNER DE COOKIES Y "NUESTRO CRITERIO" (criterio.html)
                 <div class="sabor-section-header" style="text-align: center; margin-bottom: 60px;">
                     <h2 class="section-title">EL LADO HEDONISTA</h2>
                     <p class="section-lead-text" style="max-width: 680px;">
-                        El lado que enciende tu deseo, que elimina la fricción, que ayuda a que no abandones, viene en forma de alta confitería<br>
+                        El lado que enciende tu deseo, que elimina la fricción, que ayuda<br>
+                        a que no abandones, viene en forma de alta confitería<br>
                         Porque la constancia, con un bombón, es más fácil.</p>
                 </div>
                 <div class="product-info-grid">
@@ -6505,6 +6506,12 @@ EXTRAS: BANNER DE COOKIES Y "NUESTRO CRITERIO" (criterio.html)
             .product-slide-item img:hover {
                 transform: scale(1.025);
                 filter: drop-shadow(0 30px 48px rgba(60, 51, 42, 0.28));
+            }
+
+            /* Sin sombra CSS adicional para la foto del estuche (ya incluye su propia sombra real) */
+            .product-slide-item img[src*="estuche_7bombones.png"],
+            .product-slide-item img[src*="estuche_7bombones.png"]:hover {
+                filter: none !important;
             }
 
             /* Flechas de navegación lateral (< y >) estilo DOXA */
@@ -8495,7 +8502,7 @@ EXTRAS: BANNER DE COOKIES Y "NUESTRO CRITERIO" (criterio.html)
                         <div class="product-gallery-slider" id="productGallerySlider">
                             <!-- Slide 0: Estuche de 7 bombones -->
                             <div class="product-slide-item" data-index="0" data-format="piel-pelo-unas">
-                                <img src="estuche_7 bombones.png" alt="Estuche Bloom Piel, Pelo &amp; Uñas (7 piezas)">
+                                <img src="estuche_7bombones.png" alt="Estuche Bloom Piel, Pelo &amp; Uñas (7 piezas)">
                             </div>
                         </div>
 
@@ -8663,7 +8670,7 @@ EXTRAS: BANNER DE COOKIES Y "NUESTRO CRITERIO" (criterio.html)
                                 giftName: 'BOMBÓN BLOOM PIEL, PELO & UÑAS',
                                 defaultFormat: 'piel-pelo-unas',
                                 gallery: [
-                                    { image: 'estuche_7 bombones.png', alt: 'Estuche Bloom Piel, Pelo & Uñas (7 piezas)' }
+                                    { image: 'estuche_7bombones.png', alt: 'Estuche Bloom Piel, Pelo & Uñas (7 piezas)' }
                                 ],
                                 formats: [
                                     {
@@ -8675,7 +8682,7 @@ EXTRAS: BANNER DE COOKIES Y "NUESTRO CRITERIO" (criterio.html)
                                         feedbackName: 'BLOOM PIEL, PELO & UÑAS',
                                         price: 0,
                                         kilo: 'Peso neto: 105 g',
-                                        image: 'estuche_7 bombones.png'
+                                        image: 'estuche_7bombones.png'
                                     }
                                 ]
                             }
